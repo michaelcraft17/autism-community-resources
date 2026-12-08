@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Wales -- Welsh Government "Address list of schools" (ODS, Open Government Licence v3), April 2026:
-    https://www.gov.wales/sites/default/files/publications/2026-04/address-list-schools-values.ods
+Wales -- Welsh Government "Address list of schools" (ODS, Open Government Licence v3), found on
+    https://www.gov.wales/address-list-schools  (the workbook moves to a new dated path with every edition, e.g.
+    publications/2026-04/... then 2026-12/...; the old file is taken down, so the link is read from the page each run)
 Core: maintained schools with Sector "Special" (day and boarding special schools). Broad: the PRU sheet (pupil referral
 units, owner-approved). Independent sheet: only the 23 schools hand-checked against Estyn (INDEP below; 17 core where autism is
 a named main need, 6 broad for other additional learning needs). The other independent schools are not built. Schools are premises: full-postcode ONS centroids
@@ -18,7 +19,8 @@ import registry_common as rc  # noqa: E402
 from oscr_fetch import postcode_lookup, norm_pc, smart  # noqa: E402
 
 SCRATCH = os.path.join(rc.REPO, "tools", "uk_schools_scratch")
-URL = "https://www.gov.wales/sites/default/files/publications/2026-04/address-list-schools-values.ods"
+PAGE = "https://www.gov.wales/address-list-schools"
+URL = "https://www.gov.wales/sites/default/files/publications/2026-12/address-list-schools-values.ods"  # fallback only
 SOURCE = "Wales Welsh Government address list of schools (special schools)"
 INDEP_SOURCE = "Wales Welsh Government address list of schools (independent schools, SEN-checked)"
 # school number -> (breadth, who the school is for per Estyn, checked 2026-10-25)
@@ -66,11 +68,27 @@ def sheet(root, name):
     raise SystemExit(f"sheet {name} not found")
 
 
+def current_url():
+    """The workbook link on the landing page (newest dated path), else the pinned URL."""
+    try:
+        page = rc.get(PAGE, timeout=60).decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        print(f"could not read {PAGE} ({e}); using the pinned URL")
+        return URL
+    links = re.findall(r'href="((?:https://www\.gov\.wales)?/sites/default/files/publications/(\d{4}-\d{2})/'
+                       r'address-list-schools[^"]*\.ods)"', page)
+    if not links:
+        print(f"no address-list-schools .ods link on {PAGE}; using the pinned URL")
+        return URL
+    href = max(links, key=lambda m: m[1])[0]
+    return href if href.startswith("http") else "https://www.gov.wales" + href
+
+
 def main():
     path = os.path.join(SCRATCH, "wales.ods")
-    if not os.path.exists(path):
-        rc.download(URL, path)
-    rc.STATUS["input"] = "gov.wales address-list-schools 2026-04"
+    url = current_url()
+    rc.download(url, path)
+    rc.STATUS["input"] = "gov.wales address-list-schools " + (re.search(r"/(\d{4}-\d{2})/", url) or [None, "?"])[1]
     rows = sheet(ET.fromstring(zipfile.ZipFile(path).read("content.xml")), "Maintained")
     hdr = rows[0]
     ix = {h: i for i, h in enumerate(hdr)}

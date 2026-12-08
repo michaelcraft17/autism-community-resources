@@ -56,10 +56,8 @@ def landline(s):
 
 
 def page():
-    p = os.path.join(SCRATCH, "entidades.html")
-    if not os.path.exists(p):
-        os.makedirs(SCRATCH, exist_ok=True)
-        open(p, "wb").write(rc.get(URL, timeout=60))
+    # rc.download writes through a .part file, so a failed request never leaves an empty page that a rerun would parse
+    p = rc.download(URL, os.path.join(SCRATCH, "entidades.html"), timeout=60)
     return open(p, encoding="utf-8", errors="replace").read()
 
 

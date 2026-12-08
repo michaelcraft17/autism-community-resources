@@ -544,6 +544,7 @@ class Refresh:
 
         fresh_by_id = {e["external_id"]: e for e in self.fresh}
         O, S = set(self.old_by_id), set(fresh_by_id)
+        self.keep_pins(O & S, fresh_by_id)
         F = {e.get("external_id") for e in self.fetched}
         result = []
         for e in self.d0:
@@ -602,6 +603,25 @@ class Refresh:
                       removed_ids=sorted(removed)[:200], added_ids=sorted(added)[:200], total_after=len(result))
         log(f"diff: +{len(added)} added, -{len(removed)} removed ({len(O - F)} gone upstream, {len(dropped)} skipped by "
             f"the merge, {rekeyed} re-keyed), ~{len(changed)} changed {dict(by_field)}")
+
+    def keep_pins(self, ids, fresh_by_id):
+        """A row whose address text is unchanged keeps the coordinates the dataset already holds when the fresh
+        point is within keep_coords_m of them. Nominatim and the other geocoders answer the same query a few metres
+        to ~1.5 km differently from one month to the next (and a cold CI cache re-asks every query), which made
+        refreshes commit pure jitter and tripped the changed-rows guard (autismo_espana: 51 of 158 rows, median
+        22 m). A real move changes the address or lands farther away, so it still goes through."""
+        lim, kept = self.src["keep_coords_m"], 0
+        if lim > 0:
+            for i in ids:
+                old, new = self.old_by_id[i], fresh_by_id[i]
+                oc, nc = old.get("coordinates"), new.get("coordinates")
+                if (oc and nc and oc != nc and old.get("address") and old.get("address") == new.get("address")
+                        and haversine_m(oc, nc) <= lim):
+                    new["coordinates"] = dict(oc)
+                    kept += 1
+        self.o["coords_kept"] = kept
+        if kept:
+            log(f"kept the stored coordinates of {kept} row(s) whose address is unchanged (fresh point <= {lim} m away)")
 
     def explain_drops(self, ids):
         """Why the merge/dedupe skipped fetched rows that are in the dataset today (rename, move, hand edit)."""

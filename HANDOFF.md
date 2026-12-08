@@ -1319,6 +1319,12 @@ per day, refreshed in place, committed only when every guard passes.
    - **Merge:** the source's old rows (by `external_id` prefix) are removed, then
      `merge_new_resources.py <outputs>` runs, plus `dedupe_registry_vs_manual.py <prefixes>` for
      OSCR, ACNC and NZ. An identity check proves no other row changed.
+   - **Keep pins:** a row whose address text is unchanged keeps its stored coordinates when the
+     fresh point is within `keep_coords_m` (default 2,000 m; 0 turns it off, as for Argentina).
+     Geocoders answer the same query a little differently from month to month, and a cold CI cache
+     re-asks every query: before this step `autismo_espana` failed the changed-rows guard three
+     times (51 of 158 rows, median shift 22 m), and Czech RPSS, Austria and Bosnia committed
+     hundreds of coordinate-only changes. It runs before the diff and the guards.
    - **Reorder:** fresh rows go back into their old slots by `external_id`, and new ids go at the
      end. An unchanged source therefore gives a zero diff (verified: 0/0/0 for all 14 sources).
    - **Split:** `split_by_region.py` runs in `tools/refresh_scratch/split/` (as cwd), and the shard
@@ -1420,6 +1426,10 @@ switch; locally, `--max-total-drop-pct` and `--max-shard-mb` override them.
 - **Brazil, Florida Sunbiz:** Brazil-sized geocoding, and ids not in `prefix:id` form.
 - **Every source without `external_id`s** (NPI, France RNA, CQC, Head Start, Ukraine, ...): it
   needs an id backfill before it can be refreshed by prefix.
+
+The Wales schools workbook is republished under a new dated path (`2026-04`, then `2026-12`) and the
+old file is taken down, so `wales_schools_fetch.py` reads the link from gov.wales/address-list-schools
+each run; the pinned URL is only a fallback.
 
 Known pinned input: ACNC selects charities with the AIS **2024** programs file (`AIS_URL` in
 `acnc_fetch.py`). Bump it by hand when data.gov.au publishes a newer statement year.
