@@ -225,13 +225,28 @@ def get_json(url, **kw):
     return json.loads(get(url, **kw))
 
 
-def download(url, path, **kw):
-    """Download to `path` once (cached); returns the path."""
+def download(url, path, *, maintenance_marker=None, **kw):
+    """Cache a complete download. Bulk registers can opt in to reporting a publisher outage.
+
+    Only an exhausted HTTP 503 or the publisher's known HTML closure page qualifies.
+    Never cache the notice as CSV/JSON, even when it was served with HTTP 200.
+    """
     if not os.path.exists(path) or os.path.getsize(path) == 0:
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        try:
+            body = get(url, timeout=kw.pop("timeout", 600), **kw)
+        except urllib.error.HTTPError as e:
+            if not maintenance_marker or e.code != 503:
+                raise
+            STATUS["unavailable"] = f"{urllib.parse.urlsplit(url).hostname} returned HTTP 503 after retries"
+            raise SystemExit(STATUS["unavailable"]) from None
+        if (maintenance_marker and body[:256].lstrip().lower().startswith((b"<!doctype html", b"<html"))
+                and maintenance_marker in body):
+            STATUS["unavailable"] = f"{urllib.parse.urlsplit(url).hostname} returned its maintenance page"
+            raise SystemExit(STATUS["unavailable"])
         tmp = path + ".part"
         with open(tmp, "wb") as f:
-            f.write(get(url, timeout=kw.pop("timeout", 600), **kw))
+            f.write(body)
         os.replace(tmp, path)
     return path
 

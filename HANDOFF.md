@@ -1304,6 +1304,12 @@ per day, refreshed in place, committed only when every guard passes.
      first days after the merge, every source runs once in registry order. That is harmless
      because refreshes are idempotent.
    - Days with nothing due exit in seconds.
+   - In the scheduled rotation, an ACNC or STIL bulk download that still returns HTTP 503
+     after retries, or serves its known maintenance page, is marked `unavailable`. The job
+     warns, keeps the existing rows and last success, and tries the next due source once per
+     candidate. The unavailable source becomes eligible again the next UTC day. If none can
+     run, the job fails. The final source is used for the commit and rotation record.
+     Named runs, guard overrides, refusals, other errors and guard failures never switch sources.
 3. `--source NAME`:
    - **Join:** `join_regions.py --force`. It refuses first if `community_resources.json` holds
      rows that are not in `data/`, since that means unsplit local work.

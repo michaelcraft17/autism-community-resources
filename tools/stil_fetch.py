@@ -36,7 +36,8 @@ ACTIVE = {0, 1, 2, 4}
 
 
 def main():
-    path = rc.download(BASE + "Institutions", os.path.join(SCRATCH, "institutions.json"))
+    path = rc.download(BASE + "Institutions", os.path.join(SCRATCH, "institutions.json"),
+                       maintenance_marker=b"Systemet er pt. lukket")
     rows = json.load(open(path))
     entries, nocoord = [], 0
     for r in rows:

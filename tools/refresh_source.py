@@ -7,6 +7,7 @@ Refresh ONE registry source in the committed dataset (the data/ shards), or refu
     python3 tools/refresh_source.py --list                  the registry and the next 28 days of picks
     python3 tools/refresh_source.py --pick [NAME|scheduled] which source runs today ('' = scheduled)
     python3 tools/refresh_source.py --source NAME [--skip-fetch] [--dry-run] [--allow-drop] [--allow-change] [--force]
+    python3 tools/refresh_source.py --source NAME --try-next-on-outage   scheduled rotation only
     python3 tools/refresh_source.py --record --picked NAME --push-result success|failure|skipped   rotation state
 
 --source does, in order (the existing tools run as subprocesses):
@@ -434,6 +435,8 @@ class Refresh:
                 raise Fail(1, f"refused by {hosts}: a block, WAF, CAPTCHA or rate-limit ban is reported, not worked "
                               "around. Nothing was merged.", status="refused")
             if r.returncode:
+                if st and st.get("unavailable"):
+                    raise Fail(1, st["unavailable"], status="unavailable")
                 raise Fail(1, f"{cmd[0]} exited with code {r.returncode}")
         for ex in agg["transient_examples"][:10]:   # the log is the only place a CI failure can be read
             print(f"[refresh] transient failure: {ex}", flush=True)
@@ -836,7 +839,7 @@ class Refresh:
                                stdout=subprocess.DEVNULL)
             shutil.rmtree(os.path.join(SCRATCH, "split"), ignore_errors=True)
 
-    def report(self, code):
+    def report(self, code, *, continuing=False):
         o = self.o
         o["exit_code"] = code
         o["duration_s"] = round(time.monotonic() - self.t0)
@@ -859,7 +862,7 @@ class Refresh:
             line += " · ⚠ " + "; ".join(self.warnings)
         step_summary(line)
         if os.environ.get("GITHUB_ACTIONS"):   # an annotation on the run page (also readable through the API)
-            kind = "notice" if code == 0 else "error"
+            kind = "warning" if continuing else ("notice" if code == 0 else "error")
             print(f"::{kind} title=Registry refresh {o['source']}{tag}::" + line.replace("**", "").replace("\n", " "), flush=True)
         gh_output(status=st, dry_run=str(o["dry_run"]).lower(), count_bump=str(bool(o.get("count_copy"))).lower())
         log(f"{st}: {detail}")
@@ -1012,6 +1015,9 @@ def cmd_record(push_result, dry_run, picked=None):
         s.pop("cooldown_until", None)
     elif status == "warming":
         s["warm_attempts"] = s.get("warm_attempts", 0) + 1
+    elif status == "unavailable":
+        # Check again on the next UTC day without advancing last_success or growing the failure backoff.
+        s["cooldown_until"] = (day + dt.timedelta(days=1)).isoformat()
     else:
         s["fails"] = s.get("fails", 0) + 1
         s["warm_attempts"] = 0
@@ -1022,6 +1028,30 @@ def cmd_record(push_result, dry_run, picked=None):
     return 0
 
 
+def cmd_source(args):
+    """Only a confirmed bulk download outage may yield the scheduled slot to another due source."""
+    name = args.source.strip()
+    attempted = set()
+    while True:
+        refresh = Refresh(get_source(name), args)
+        gh_output(source=name)  # also identifies the right source if the step is killed mid-fetch
+        attempted.add(name)
+        code = refresh.execute()
+        following = "none"
+        if args.try_next_on_outage and refresh.o["status"] == "unavailable":
+            _, sources = load_registry()
+            following = choose([s for s in sources if s["name"] not in attempted], load_state(), today())
+            if following != "none":
+                refresh.o["message"] += f". Keeping existing rows and trying {following} instead."
+        refresh.report(code, continuing=following != "none")
+        if following == "none":
+            return code
+        # The workflow records the final source after the optional push. Record this one before
+        # the next attempt replaces outcome.json. Dry runs leave the rotation state untouched.
+        cmd_record("skipped", args.dry_run, name)
+        name = following
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True)
@@ -1030,6 +1060,8 @@ def main():
     g.add_argument("--pick", nargs="?", const="scheduled", metavar="NAME")
     g.add_argument("--source", metavar="NAME")
     g.add_argument("--record", action="store_true")
+    ap.add_argument("--try-next-on-outage", action="store_true",
+                    help="scheduled rotation: try the next due source during a publisher outage")
     ap.add_argument("--skip-fetch", action="store_true", help="reuse the new_resources_*.json files already on disk")
     ap.add_argument("--dry-run", action="store_true", help="run every step and guard but leave data/ untouched")
     ap.add_argument("--allow-drop", action="store_true", help="relax the row-count floors (min_rows, max drop, survivors)")
@@ -1041,6 +1073,9 @@ def main():
     ap.add_argument("--push-result", default="skipped", help="--record: outcome of the commit/push step")
     ap.add_argument("--picked", help="--record: the source the pick step chose")
     a = ap.parse_args()
+    if a.try_next_on_outage and (not a.source or a.skip_fetch or a.allow_drop or a.allow_change or a.force
+                                 or a.max_shard_mb is not None or a.max_total_drop_pct is not None):
+        ap.error("--try-next-on-outage requires a fresh --source run with all guards enabled")
     try:
         if a.check:
             return cmd_check()
@@ -1050,10 +1085,7 @@ def main():
             return cmd_pick(a.pick)
         if a.record:
             return cmd_record(a.push_result, a.dry_run, a.picked)
-        r = Refresh(get_source(a.source.strip()), a)
-        code = r.execute()
-        r.report(code)
-        return code
+        return cmd_source(a)
     except Fail as f:
         log(f"FAILED: {f}")
         step_summary(f"**Registry refresh** · **failed** · {f}")

@@ -92,6 +92,9 @@ jobs:
           PICKED: ${{ steps.pick.outputs.source }}
         run: |
           args=(--source "$PICKED")
+          if [ "$SOURCE" = scheduled ] && [ "$ALLOW_DROP" != true ] && [ "$ALLOW_CHANGE" != true ]; then
+            args+=(--try-next-on-outage)
+          fi
           if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
           if [ "$ALLOW_DROP" = true ]; then args+=(--allow-drop); fi
           if [ "$ALLOW_CHANGE" = true ]; then args+=(--allow-change); fi
@@ -101,7 +104,7 @@ jobs:
         id: commit
         if: steps.refresh.outputs.status == 'changed' && env.DRY_RUN != 'true' && github.ref_type == 'branch'
         env:
-          PICKED: ${{ steps.pick.outputs.source }}
+          PICKED: ${{ steps.refresh.outputs.source }}
         run: bash tools/refresh_commit.sh
 
       - name: Make sure GitHub Pages rebuilds
@@ -124,7 +127,7 @@ jobs:
       - name: Record the outcome in the rotation state
         if: always() && steps.pick.outputs.source != '' && steps.pick.outputs.source != 'none'
         env:
-          PICKED: ${{ steps.pick.outputs.source }}
+          PICKED: ${{ steps.refresh.outputs.source || steps.pick.outputs.source }}
           PUSH_RESULT: ${{ steps.commit.outcome }}
         run: |
           args=(--record --picked "$PICKED" --push-result "${PUSH_RESULT:-skipped}")

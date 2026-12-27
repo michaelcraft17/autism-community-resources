@@ -48,7 +48,7 @@ STATE_NAME = {"NSW": "New South Wales", "VIC": "Victoria", "QLD": "Queensland", 
 def need(path, url):
     if not os.path.exists(path):
         os.makedirs(SCRATCH, exist_ok=True)
-        rc.download(url, path)
+        rc.download(url, path, maintenance_marker=b"The Data.gov.au website is currently down")
 
 
 def main():
