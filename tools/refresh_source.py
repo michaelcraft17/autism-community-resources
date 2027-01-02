@@ -43,6 +43,7 @@ from collections import Counter, defaultdict
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
+import build_listing_info  # noqa: E402
 import registry_common as rc  # noqa: E402
 
 REGISTRY = os.path.join(TOOLS, "refresh_sources.json")
@@ -548,6 +549,7 @@ class Refresh:
         fresh_by_id = {e["external_id"]: e for e in self.fresh}
         O, S = set(self.old_by_id), set(fresh_by_id)
         self.keep_pins(O & S, fresh_by_id)
+        self.keep_cats(O & S, fresh_by_id)
         F = {e.get("external_id") for e in self.fetched}
         result = []
         for e in self.d0:
@@ -625,6 +627,15 @@ class Refresh:
         self.o["coords_kept"] = kept
         if kept:
             log(f"kept the stored coordinates of {kept} row(s) whose address is unchanged (fresh point <= {lim} m away)")
+
+    def keep_cats(self, ids, fresh_by_id):
+        """`cats` (the site's eight categories, main one first) were sorted by hand for US rows and no fetcher
+        knows them, so a refreshed row takes them over from the row it replaces. A row that is new in the register
+        has none until someone sorts it; the site then goes by its `type`."""
+        for i in ids:
+            old, new = self.old_by_id[i], fresh_by_id[i]
+            if old.get("cats") and "cats" not in new:
+                new["cats"] = list(old["cats"])
 
     def explain_drops(self, ids):
         """Why the merge/dedupe skipped fetched rows that are in the dataset today (rename, move, hand edit)."""
@@ -726,6 +737,10 @@ class Refresh:
             shutil.copy2(os.path.join(DATA, f), os.path.join(backup, f))
         for path in edits:
             shutil.copy2(path, os.path.join(backup, "_copy_" + os.path.basename(path)))
+        info = build_listing_info.PATH
+        had_info = os.path.exists(info)
+        if had_info:
+            shutil.copy2(info, os.path.join(backup, "listing_info.json"))
         try:
             for f in sorted(changed | added):
                 os.makedirs(os.path.dirname(os.path.join(DATA, f)), exist_ok=True)
@@ -742,6 +757,8 @@ class Refresh:
                 with open(path + ".tmp", "w", encoding="utf-8") as f:
                     f.write(text)
                 os.replace(path + ".tmp", path)
+            # The site shows this date as "Last checked" on every listing of the source.
+            build_listing_info.stamp({g["prefix"] for g in self.src["groups"]}, today().isoformat(), info)
         except BaseException as e:  # noqa: BLE001 -- restore on any error or interruption, then report
             for f in added:
                 if os.path.exists(os.path.join(DATA, f)):
@@ -750,6 +767,10 @@ class Refresh:
                 shutil.copyfile(os.path.join(backup, f), os.path.join(DATA, f))
             for path in edits:
                 shutil.copyfile(os.path.join(backup, "_copy_" + os.path.basename(path)), path)
+            if had_info:
+                shutil.copyfile(os.path.join(backup, "listing_info.json"), info)
+            elif os.path.exists(info):
+                os.remove(info)
             if not isinstance(e, Exception):
                 raise
             raise Fail(1, f"copying into data/ failed ({e}); data/ restored from the backup") from None

@@ -53,6 +53,18 @@ LABEL_TO_TYPE = {
     "social": "social",
     "general support": "general_support",
 }
+# The categories the form offers since January 2027: label -> (type, category key in TYPE_META).
+LABEL_TO_CATEGORY = {
+    "diagnosis & health care": ("medical", "medical"),
+    "therapy & early intervention": ("therapy", "therapy"),
+    "school & learning": ("education", "education"),
+    "recreation & friendship": ("social", "recreation"),
+    "family & peer support": ("general_support", "family"),
+    "home & daily living": ("general_support", "home"),
+    "jobs & day programs": ("general_support", "jobs"),
+    "rights & advocacy": ("advocacy", "advocacy"),
+    "community organizations": ("general_support", "community"),
+}
 
 FIELD_RE = re.compile(r"^\*\*([^:*]+):\*\*\s*(.*)$")
 
@@ -81,7 +93,7 @@ def to_resource(fields, issue_number):
         address = country
 
     type_label = fields.get("type", "").strip().lower()
-    rtype = LABEL_TO_TYPE.get(type_label, "general_support")
+    rtype, cat = LABEL_TO_CATEGORY.get(type_label, (LABEL_TO_TYPE.get(type_label, "general_support"), None))
 
     website = fields.get("website", "").strip()
     phone = fields.get("phone", "").strip()
@@ -94,6 +106,8 @@ def to_resource(fields, issue_number):
         "description": description,
         "address": address,
     }
+    if cat:
+        resource["cats"] = [cat]
     if website:
         resource["website"] = website
     if phone:

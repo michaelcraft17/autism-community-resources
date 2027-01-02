@@ -6,13 +6,18 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // The part of the address after "#" holds the current search, and the tab title can name an open listing.
+  // gtag drops the "#" part by itself (checked 2026-12-22); setting both here makes sure neither a place, a
+  // search nor a listing reaches Google Analytics. Off on localhost.
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) window['ga-disable-G-H4SP4JSEDW'] = true;
+  gtag('set', { page_location: location.origin + location.pathname + location.search, page_title: 'Accessibility Mapper' });
   gtag('js', new Date());
 
   gtag('config', 'G-H4SP4JSEDW');
 </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="250,000+ autism and special needs resources worldwide — therapy, advocacy, education, and medical providers. Every listing comes from an official registry or verified source, not user submissions."/>
+<meta name="description" content="250,000+ autism and special needs resources worldwide — therapy, advocacy, education, and medical providers. Most listings come from official registries, not user submissions, and each one names its source."/>
 <title>Accessibility Mapper — Autism &amp; Special Needs Directory</title>
 <link rel="canonical" href="https://autismcommunityorg.org/"/>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
@@ -22,12 +27,12 @@
 <meta property="og:url" content="https://autismcommunityorg.org/"/>
 <meta property="og:site_name" content="Accessibility Mapper"/>
 <meta property="og:title" content="Accessibility Mapper — Autism &amp; Special Needs Directory"/>
-<meta property="og:description" content="250,000+ autism and special needs resources worldwide, all sourced from official registries and verified organizations — not user submissions."/>
+<meta property="og:description" content="250,000+ autism and special needs resources worldwide. Most come from official registries, not user submissions, and each one names its source."/>
 <meta property="og:image" content="https://autismcommunityorg.org/assets/card-data.jpg"/>
 
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Accessibility Mapper — Autism &amp; Special Needs Directory"/>
-<meta name="twitter:description" content="250,000+ autism and special needs resources worldwide, all sourced from official registries and verified organizations — not user submissions."/>
+<meta name="twitter:description" content="250,000+ autism and special needs resources worldwide. Most come from official registries, not user submissions, and each one names its source."/>
 <meta name="twitter:image" content="https://autismcommunityorg.org/assets/card-data.jpg"/>
 
 <script type="application/ld+json">
@@ -37,7 +42,7 @@
   "name": "Accessibility Mapper",
   "alternateName": "Autism Community Resources",
   "url": "https://autismcommunityorg.org/",
-  "description": "A free directory of autism and special needs resources worldwide, sourced from official government registries and verified organizations."
+  "description": "A free directory of autism and special needs resources worldwide. Most listings come from official registries, and each one names its source."
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -53,7 +58,7 @@
   --cardinal-50:#fdf0f0;--cardinal-100:#fadcdc;--cardinal-200:#f3b8b8;--cardinal-300:#e98a8a;--cardinal-400:#d65a5a;--cardinal-500:#b4232a;--cardinal-600:#8c1515;--cardinal-700:#6e1010;--cardinal-800:#520c0c;--cardinal-900:#380808;
   --stone-0:#ffffff;--stone-50:#faf7f2;--stone-100:#f4f0e9;--stone-200:#eae3d8;--stone-300:#d8cebf;--stone-400:#bcaf9c;--stone-500:#9a8c77;--stone-600:#7a6e5c;--stone-700:#5c5345;--stone-800:#3a352b;--stone-900:#2a261e;
   --success-bg:#e6f0e2;--success:#4f9a52;--success-fg:#2f6a36;--warning-bg:#f7ecd6;--warning:#c68a1a;--warning-fg:#7f5a10;--error-bg:#f4e4e1;--error:#c0564b;--error-fg:#8a3a31;--info-bg:#e2eef4;--info:#3a7ca5;--info-fg:#265775;
-  --type-advocacy-bg:#e2eef2;--type-advocacy-fg:#2c6e8a;--type-therapy-bg:#ece6f2;--type-therapy-fg:#6a5191;--type-education-bg:#e6f0e2;--type-education-fg:#3e7a45;--type-medical-bg:#f4e5e2;--type-medical-fg:#a85a4c;--type-social-bg:#fceee9;--type-social-fg:#c06044;--type-general-bg:#ece7de;--type-general-fg:#6b5f4d;
+  --type-advocacy-bg:#e2eef2;--type-advocacy-fg:#2c6e8a;--type-therapy-bg:#ece6f2;--type-therapy-fg:#6a5191;--type-education-bg:#e6f0e2;--type-education-fg:#3e7a45;--type-medical-bg:#f4e5e2;--type-medical-fg:#a85a4c;--type-social-bg:#fceee9;--type-social-fg:#c06044;--type-recreation-bg:#fdf1dc;--type-recreation-fg:#8a5200;--type-home-bg:#e7f7f4;--type-home-fg:#1f6a5e;--type-jobs-bg:#e8f1fb;--type-jobs-fg:#1f5fae;--type-general-bg:#ece7de;--type-general-fg:#6b5f4d;
   --brand:var(--harbor-600);--brand-hover:var(--harbor-700);--brand-active:var(--harbor-800);--brand-subtle:var(--harbor-50);--brand-on:var(--stone-0);
   --bg:#ffffff;--bg-sunken:#f4f6f6;--surface:var(--stone-0);--surface-raised:var(--stone-0);--surface-subtle:#f4f6f6;--overlay:rgba(9,42,38,0.46);
   --text:#111315;--text-secondary:#33383b;--text-muted:#575d61;--text-desc:#6b6d6f;--text-on-brand:var(--stone-0);--text-link:#111315;
@@ -140,6 +145,29 @@ body.cursor-black,body.cursor-black *{cursor:url("data:image/svg+xml,%3Csvg xmln
 .detail-head .dlg-title{padding-top:5px;overflow-wrap:anywhere;}
 .detail-body{flex:1;overflow-y:auto;padding:16px 20px 32px;display:flex;flex-direction:column;gap:var(--sp-4);}
 .detail-section-title{margin:0 0 var(--sp-2);font-size:var(--fs-sm);font-weight:700;color:var(--text);}
+.no-results{padding:28px 16px;margin:14px 0;text-align:center;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-subtle);}
+.no-results.docked{margin:0 12px 12px;padding:14px;background:var(--surface);}
+.no-results h2{margin:0;font-family:var(--font-sans);font-size:var(--fs-lg);font-weight:700;line-height:1.35;color:var(--text);}
+.no-results.docked h2{font-size:var(--fs-md);}
+.no-results p{margin:6px 0 0;font-size:var(--fs-sm);color:var(--text-muted);}
+.no-results-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;}
+.no-results-actions button{white-space:normal;height:auto;min-height:44px;padding:8px 18px;line-height:1.3;}
+[data-results-heading]:focus,main:focus{outline:none;}
+[data-results-heading]:focus-visible{outline:2px solid var(--border-focus);outline-offset:4px;border-radius:2px;}
+.loc-privacy{margin:8px auto 0;max-width:560px;font-size:var(--fs-sm);line-height:1.5;color:var(--text-secondary);text-align:left;}
+.loc-privacy summary{width:fit-content;margin:0 auto;padding:5px 8px;cursor:pointer;font-weight:600;color:var(--text-link);text-decoration:underline;text-underline-offset:3px;border-radius:var(--r-sm);}
+.loc-privacy summary:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;}
+.loc-privacy ul{margin:6px 0 0;padding:12px 16px 12px 32px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);display:flex;flex-direction:column;gap:6px;}
+.a11y-panel .loc-privacy{margin:0 0 12px;font-size:var(--fs-xs);}
+.a11y-panel .loc-privacy summary{margin:0;padding:5px 0;}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:10000;padding:10px 16px;border-radius:var(--r-sm);background:var(--brand);color:var(--brand-on);font-size:var(--fs-sm);font-weight:700;}
+.skip-link:focus{top:10px;outline:2px solid var(--border-focus);outline-offset:2px;}
+.scope-tag{font-size:var(--fs-xs);font-weight:700;color:var(--info-fg);background:var(--info-bg);padding:1px 9px;border-radius:var(--r-pill);}
+.scope-tag.plain{color:var(--text-muted);background:var(--bg-sunken);}
+.facts{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;font-size:var(--fs-sm);line-height:1.5;color:var(--text-secondary);}
+.facts dt{font-weight:700;color:var(--text);}
+.facts dd{margin:0;overflow-wrap:anywhere;}
+.facts-note{display:block;font-size:var(--fs-xs);color:var(--text-muted);}
 .detail-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--r-sm);font-size:var(--fs-sm);font-weight:700;white-space:nowrap;}
 @media (max-width:640px){.detail-panel{border-left:none;}}
 
@@ -264,19 +292,20 @@ body:not(.contrast-dark):not(.contrast-light) .pc:focus-visible{outline:2px soli
 .hdr-search-field:last-of-type{border-bottom:none;}
 .hdr-search-field:first-child{flex:1.2 1 0;}
 .hdr-search-field input{flex:1;min-width:0;height:100%;border:none;outline:none;font-size:var(--fs-sm);background:transparent;color:var(--text);font-family:var(--font-sans);}
+.hdr-search-field:focus-within:has(input:focus-visible){box-shadow:inset 0 0 0 2px var(--border-focus);border-radius:var(--r-pill);}
 .hdr-search-field input::placeholder{color:var(--text-muted);}
 .hdr-search-icon{flex-shrink:0;display:flex;color:var(--text-muted);}
 /* The "where" field's leading icon doubles as the "use my current location" button (a real
    <button>, styled to look like the plain decorative icon the other field has) rather than a
    second separate control -- one tap target per field instead of icon-plus-button clutter. */
-button.hdr-search-icon{border:none;background:transparent;cursor:pointer;color:var(--brand);padding:0;}
+button.hdr-search-icon{border:none;background:transparent;cursor:pointer;color:var(--brand);padding:0;width:30px;height:30px;margin:0 -7px 0 -8px;align-items:center;justify-content:center;}
 button.hdr-search-icon:hover{color:var(--brand-hover);}
 button.hdr-search-icon:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;border-radius:50%;}
 button.hdr-search-icon:disabled{cursor:wait;opacity:.6;}
 .hdr-search-btn{flex-shrink:0;width:30px;height:30px;margin:0 2px 0 4px;border-radius:50%;background:var(--brand);color:var(--brand-on);border:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;align-self:center;}
 .hdr-search-btn:hover{background:var(--brand-hover);}
 .hdr-search-btn:disabled{opacity:.7;cursor:wait;}
-@media (max-width:640px){.hdr-search{position:relative;}.hdr-search-field{padding-right:44px;height:34px;}.hdr-search-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;margin:0;}}
+@media (max-width:640px){.hdr-search{position:relative;}/* flex-basis auto: with 0 the stacked fields collapsed to 19px tall, too small to tap */.hdr-search .hdr-search-field{flex:0 0 auto;padding-right:44px;height:38px;}.hdr-search-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;margin:0;}}
 @media (min-width:641px){.hdr-search{flex-direction:row;border-radius:var(--r-pill);}.hdr-search-field{border-bottom:none;}.hdr-search-field:first-child{border-right:1px solid var(--border);}}
 .sortsel-wrap{position:relative;display:inline-flex;align-items:center;}
 .sortsel{height:34px;padding:0 26px 0 8px;border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:var(--fs-sm);font-weight:600;font-family:var(--font-sans);cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;}
@@ -309,11 +338,11 @@ button.hdr-search-icon:disabled{cursor:wait;opacity:.6;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .fsheet-fieldset{border:none;margin:0 0 20px;padding:0;}
 .fsheet-fieldset legend{padding:0;font-size:var(--fs-sm);font-weight:700;color:var(--text);margin:0 0 8px;}
-.afchip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;border:1px solid var(--border-strong);border-radius:var(--r-pill);background:var(--surface-subtle);color:var(--text);font-size:var(--fs-sm);font-weight:600;white-space:nowrap;}
-.afchip button{width:20px;height:20px;border-radius:50%;border:none;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
+.afchip{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 3px 0 12px;border:1px solid var(--border-strong);border-radius:var(--r-pill);background:var(--surface-subtle);color:var(--text);font-size:var(--fs-sm);font-weight:600;white-space:nowrap;}
+.afchip button{width:26px;height:26px;flex-shrink:0;border-radius:50%;border:none;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
 .afchip button:hover{background:var(--bg-sunken);color:var(--text);}
-.card-action-btn{height:30px;padding:0 12px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;}
-.card-icon-btn{width:30px;height:30px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;}
+.card-action-btn{height:34px;padding:0 12px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;}
+.card-icon-btn{width:34px;height:34px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;}
 .card-action-btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--border-strong);}
 .card-action-btn.secondary:hover{background:var(--bg-sunken);}
 .card-action-btn:focus-visible,.card-icon-btn:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;}
@@ -442,6 +471,7 @@ body.contrast-dark .feat-tile,body.contrast-light .feat-tile{background:transpar
 .sec-h3 .sec-sub{font-size:var(--fs-sm);}
 /* Calm "not an emergency service" note under the searches */
 .urgent-note{font-size:var(--fs-xs);line-height:1.5;color:var(--text-muted);}
+.urgent-note a{color:var(--text-link);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 /* Scrolling project-card row: native touch/trackpad/wheel scroll + snap, with prev/next buttons for pointer users */
 .carousel-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 12px;scrollbar-width:thin;}
 .carousel-track::-webkit-scrollbar{height:7px;width:auto;}
@@ -456,6 +486,7 @@ body.contrast-dark .carousel-nav,body.contrast-light .carousel-nav{background:tr
 .hero2-search{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-md);overflow:hidden;padding:5px;gap:0;}
 .hero2-field{flex:1 1 auto;display:flex;align-items:center;gap:10px;padding:0 16px;min-width:0;height:48px;border-bottom:1px solid var(--border);}
 .hero2-field input{flex:1;min-width:0;height:100%;border:none;outline:none;font-size:var(--fs-md);background:transparent;color:var(--text);font-family:var(--font-sans);}
+.hero2-field:has(input:focus-visible){box-shadow:inset 0 0 0 2px var(--border-focus);border-radius:var(--r-sm);}
 .hero2-field input::placeholder{color:var(--text-muted);}
 .hero2-icon{color:var(--text-muted);flex-shrink:0;display:flex;}
 .hero2-btn{flex:0 0 auto;height:48px;min-width:48px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:var(--brand-on);border:none;border-radius:var(--r-sm);font-size:var(--fs-md);font-weight:700;font-family:var(--font-sans);cursor:pointer;white-space:nowrap;}
@@ -514,6 +545,7 @@ body.contrast-dark .cat-line,body.contrast-light .cat-line{display:inline-flex;}
 }
 /* ─── City loader (directory loading state) ─────────────────────
    A tilted 3D city flattens into a 2D map, a route draws itself, then a pin drops.
+   It plays once and then stays still: a looping animation is hard to ignore while waiting.
    Base styles ARE the final frame, so OS reduced-motion users (no animation) and the
    "Pause Animations" toggle (body.reduce-motion, which shortens animations to one
    near-instant cycle with no fill) both get a still, finished map. */
@@ -531,12 +563,12 @@ body.contrast-dark .cat-line,body.contrast-light .cat-line{display:inline-flex;}
 .city-pin-dot{fill:var(--pin-fill-on);}
 .city-ripple{fill:none;stroke:var(--pin-fill);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;}
 @media (prefers-reduced-motion:no-preference){
-  .city-tile{animation:cityTilt 3.8s cubic-bezier(.45,0,.25,1) infinite;}
-  .city-wall{animation:cityWall 3.8s cubic-bezier(.45,0,.25,1) infinite;}
-  .city-roof{animation:cityRoof 3.8s cubic-bezier(.45,0,.25,1) infinite;}
-  .city-road{animation:cityRoad 3.8s ease-in-out infinite;}
-  .city-pin{animation:cityPin 3.8s ease-out infinite;}
-  .city-ripple{animation:cityRipple 3.8s ease-out infinite;}
+  .city-tile{animation:cityTilt 3.8s cubic-bezier(.45,0,.25,1) 1 both;}
+  .city-wall{animation:cityWall 3.8s cubic-bezier(.45,0,.25,1) 1 both;}
+  .city-roof{animation:cityRoof 3.8s cubic-bezier(.45,0,.25,1) 1 both;}
+  .city-road{animation:cityRoad 3.8s ease-in-out 1 both;}
+  .city-pin{animation:cityPin 3.8s ease-out 1 both;}
+  .city-ripple{animation:cityRipple 3.8s ease-out 1 both;}
 }
 @keyframes cityTilt{0%{opacity:0;transform:rotateX(58deg) scale(.9);}8%,12%{opacity:1;transform:rotateX(58deg) scale(.9);}38%{transform:rotateX(0deg) scale(1);}90%{opacity:1;transform:rotateX(0deg) scale(1);}100%{opacity:0;transform:rotateX(0deg) scale(1);}}
 @keyframes cityWall{0%,12%{transform:scaleY(1);}38%,100%{transform:scaleY(0);}}
@@ -568,13 +600,25 @@ const RESOURCES = [
 ];
 
 const TYPE_META = {
-  advocacy:        { label:'Advocacy',       bg:'var(--type-advocacy-bg)',  fg:'var(--type-advocacy-fg)' },
-  therapy:         { label:'Therapy',        bg:'var(--type-therapy-bg)',   fg:'var(--type-therapy-fg)' },
-  education:       { label:'Education',      bg:'var(--type-education-bg)', fg:'var(--type-education-fg)' },
-  medical:         { label:'Medical',        bg:'var(--type-medical-bg)',   fg:'var(--type-medical-fg)' },
-  social:          { label:'Social',         bg:'var(--type-social-bg)',    fg:'var(--type-social-fg)' },
-  general_support: { label:'General Support',bg:'var(--type-general-bg)',   fg:'var(--type-general-fg)' },
+  medical:    { label:'Diagnosis & health care',      bg:'var(--type-medical-bg)',    fg:'var(--type-medical-fg)' },
+  therapy:    { label:'Therapy & early intervention', bg:'var(--type-therapy-bg)',    fg:'var(--type-therapy-fg)' },
+  education:  { label:'School & learning',            bg:'var(--type-education-bg)',  fg:'var(--type-education-fg)' },
+  recreation: { label:'Recreation & friendship',      bg:'var(--type-recreation-bg)', fg:'var(--type-recreation-fg)' },
+  family:     { label:'Family & peer support',        bg:'var(--type-social-bg)',     fg:'var(--type-social-fg)' },
+  home:       { label:'Home & daily living',          bg:'var(--type-home-bg)',       fg:'var(--type-home-fg)' },
+  jobs:       { label:'Jobs & day programs',          bg:'var(--type-jobs-bg)',       fg:'var(--type-jobs-fg)' },
+  advocacy:   { label:'Rights & advocacy',            bg:'var(--type-advocacy-bg)',   fg:'var(--type-advocacy-fg)' },
+  community:  { label:'Community organizations',      bg:'var(--type-general-bg)',    fg:'var(--type-general-fg)' },
 };
+/* US listings carry `cats` (main category first, then the ones they also fit). Listings elsewhere have not been
+   sorted yet, so their old type is used: four types have a direct match, while Social and General Support mixed
+   several needs and are shown as Community organizations rather than guessed. */
+const OLD_TYPES = { social:'community', general_support:'community' };
+const catsOf = r => {
+  const cats = (Array.isArray(r.cats) ? r.cats : []).filter(c => TYPE_META[c]);
+  return cats.length ? cats : [TYPE_META[r.type] ? r.type : OLD_TYPES[r.type] || 'community'];
+};
+const inCategory = (r, c) => catsOf(r).includes(c);
 
 /* ─── Listing ids ───────────────────────────────────────────────────
    Saved items and shared links point at a listing by id, so the id comes from the record itself and
@@ -623,14 +667,21 @@ function tidyAddress(a) {
   }).join('');
 }
 
+// About 220 listings have "Contact via website", "0 0" or similar in the phone field. There is no number to
+// dial, so they get no Call button. Their website link stays.
+const dialable = p => (String(p || '').replace(/\D/g, '').length >= 3 ? p : '');
+
 /* One shard's raw rows -> the listing objects the app uses. Rows without a location that also aren't
-   marked placeless (nationwide / online) can't be shown anywhere, so they're dropped. */
-function shapeAll(raw) {
+   marked placeless can't be shown anywhere, so they're dropped. "Placeless" only means "no point on the
+   map": a few of these are US-wide or online services, but most are local organizations whose address
+   couldn't be mapped. serviceScope() works out what may be said about each one. */
+function shapeAll(raw, file = '') {
   return (Array.isArray(raw) ? raw : []).map(r => ({
-    id: stableId(r), name: r.name, type: r.type, address: tidyAddress(r.address), phone: r.phone,
+    id: stableId(r), name: r.name, type: catsOf(r)[0], cats: catsOf(r), address: tidyAddress(r.address), phone: dialable(r.phone),
     website: r.website, services: r.services || [], description: r.description || '',
     coordinates: r.coordinates, suggested: r.suggested, placeless: r.placeless,
     facility_name: r.facility_name, entity_type: r.entity_type, source: r.source || '', npi_number: r.npi_number,
+    external_id: r.external_id || '', ein: r.ein, file,
   })).filter(r => r.placeless || (r.coordinates && r.coordinates.lat && r.coordinates.lng));
 }
 
@@ -671,7 +722,7 @@ function loadShard(file) {
   if (!shardLoads.has(file)) {
     shardLoads.set(file, fetch('data/' + file)
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(raw => { shardRows.set(file, shapeAll(raw)); })
+      .then(raw => { shardRows.set(file, shapeAll(raw, file)); })
       .catch(() => { shardRows.set(file, []); }));   // a broken shard is skipped, as before
   }
   return shardLoads.get(file);
@@ -688,6 +739,23 @@ function useManifest() {
       .catch(() => setManifest({ total: 0, files: [] }));
   }, []);
   return manifest;
+}
+
+/* data/listing_info.json (tools/build_listing_info.py): when each source was last copied or compared with
+   its register, and the service areas that were read on a provider's own website. Kept in a module
+   variable so plain functions can read it; the context only re-renders cards once it arrives. Null while
+   loading, and `failed` when it can't be loaded -- dates and areas then read as unknown. */
+let LISTING_INFO = null;
+const InfoContext = React.createContext(null);
+function useListingInfo() {
+  const [info, setInfo] = useState(null);
+  useEffect(() => {
+    fetch('data/listing_info.json')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(() => ({ failed: true }))
+      .then(d => { LISTING_INFO = d; setInfo(d); });
+  }, []);
+  return info;
 }
 
 /* The listings for one search: `list` is null until every shard it needs has arrived. */
@@ -736,6 +804,24 @@ const US_ZIP_RE = /^\d{5}(-\d{4})?$/;
    resolves it to Vienna, Austria. It's only asked when Nominatim comes back empty, so
    correctly spelled searches behave exactly as before. Results are reshaped to look like
    Nominatim's, so formatSuggestion() and selectSuggestion() work on them unchanged. */
+/* ─── Place names for links and storage ───────────────────────────────
+   A link to a search carries a place name ("Irvine, California"), never coordinates or a street address.
+   A geocoder match is `precise` when it is a building, street or postcode instead of a town or region; then
+   the town it is in (`area`) is used. placeName() picks what may go in the link: the text itself when it
+   is a town, region or 5-digit ZIP, otherwise the area, otherwise '' (the link then falls back to
+   coordinates rounded to about 7 miles, see buildHash). */
+const COARSE_PLACES = new Set(['city','town','village','hamlet','municipality','county','state','region','province','country','suburb',
+  'borough','city_district','district','state_district','island','neighbourhood','quarter','locality','administrative','postcode']);
+const looksExact = text => /\d/.test(text) && !/^\s*\d{5}\s*$/.test(text);
+function areaOf(a) {
+  const town = a && (a.city || a.town || a.village || a.municipality || a.county);
+  const wider = a && (a.state || a.country);
+  return town ? (wider && wider !== town ? `${town}, ${wider}` : town) : (wider || '');
+}
+const isPrecise = s => s.precise != null ? s.precise
+  : !!(s.address && (s.address.road || s.address.house_number)) || (!!s.addresstype && !COARSE_PLACES.has(s.addresstype));
+const placeName = (text, match) => (match && isPrecise(match)) || looksExact(text) ? ((match && match.area) || '') : text.trim();
+
 async function photonSearch(q, limit, signal){
   const url = 'https://photon.komoot.io/api/?lang=en&limit=' + limit + '&q=' + encodeURIComponent(q);
   const res = await fetch(url, { headers:{ 'Accept':'application/json' }, signal });
@@ -745,7 +831,8 @@ async function photonSearch(q, limit, signal){
     const [lon, lat] = f.geometry.coordinates;
     const parts = [];
     for (const v of [p.name, p.city, p.county, p.state, p.country]) if (v && !parts.includes(v)) parts.push(v);
-    return { place_id: 'photon-' + p.osm_type + p.osm_id, lat, lon, display_name: parts.join(', '), address: {}, cc: p.countrycode };
+    return { place_id: 'photon-' + p.osm_type + p.osm_id, lat, lon, display_name: parts.join(', '), address: {}, cc: p.countrycode,
+      precise: !COARSE_PLACES.has(p.type), area: areaOf({ city: p.city || (p.type === 'city' ? p.name : ''), county: p.county, state: p.state, country: p.country }) };
   });
 }
 
@@ -754,7 +841,7 @@ async function geocode(q){
   // this to "us" used to silently resolve e.g. "London" to a US town of the same name.
   const isZip = US_ZIP_RE.test(q.trim());
   const countryHint = isZip ? '&countrycodes=us' : '';
-  const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q) + countryHint;
+  const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&q=' + encodeURIComponent(q) + countryHint;
   // Nominatim also rate-limits (HTTP 429, which the browser reports as a failed fetch);
   // Photon covers that case too instead of showing "Search failed".
   let data = null, failed = null;
@@ -762,11 +849,11 @@ async function geocode(q){
     const res = await fetch(url, { headers:{ 'Accept':'application/json' } });
     data = await res.json();
   } catch (e) { failed = e; }
-  if (data && data.length) return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+  if (data && data.length) return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), precise: isPrecise(data[0]), area: areaOf(data[0].address) };
   if (!isZip) {
     try {
       const fuzzy = await photonSearch(q, 1);
-      if (fuzzy.length) return { lat: fuzzy[0].lat, lng: fuzzy[0].lon, label: fuzzy[0].display_name };
+      if (fuzzy.length) return { lat: fuzzy[0].lat, lng: fuzzy[0].lon, label: fuzzy[0].display_name, precise: fuzzy[0].precise, area: fuzzy[0].area };
     } catch (e) { if (failed) throw failed; }
   }
   if (failed) throw failed;
@@ -786,10 +873,11 @@ function formatSuggestion(s) {
 /* "Use my current location" used to just label the search "My Location" forever -- resolving
    it to a real place name (the same city/state format the address search already shows) makes
    the header search bar readable at a glance instead of a placeholder that never updates.
-   Best-effort: any failure here just falls back to the literal "My Location" label. */
+   Best-effort: any failure here just falls back to the literal "My Location" label.
+   Only a town name is needed, so the point is sent with 2 decimals (about 1 km), not the exact one. */
 async function reverseGeocode(lat, lng) {
   try {
-    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(2)}&lon=${lng.toFixed(2)}`;
     const res = await fetch(url, { headers:{ 'Accept':'application/json' } });
     const data = await res.json();
     const a = data && data.address;
@@ -802,11 +890,19 @@ async function reverseGeocode(lat, lng) {
   } catch (e) { return null; }
 }
 
-/* Remembered location: pre-fills the landing search like other directories do. Only a place name
-   is stored (never coordinates), and only in this browser. */
+/* Remembered location: pre-fills the landing search like other directories do. Only a town, region or ZIP
+   is stored (see placeName; never coordinates or a street address), and only in this browser. An older
+   version could store a typed street address, so one of those is dropped when it's found. */
 const LAST_LOC_KEY = 'last_loc';
-const saveLastLoc = label => { if (label && label !== 'My Location') { try { localStorage.setItem(LAST_LOC_KEY, label); } catch (e) {} } };
-const readLastLoc = () => { try { return localStorage.getItem(LAST_LOC_KEY) || ''; } catch (e) { return ''; } };
+const saveLastLoc = place => { if (place) { try { localStorage.setItem(LAST_LOC_KEY, place); } catch (e) {} } };
+const readLastLoc = () => {
+  try {
+    const v = localStorage.getItem(LAST_LOC_KEY) || '';
+    if (!looksExact(v)) return v;
+    localStorage.removeItem(LAST_LOC_KEY);
+  } catch (e) {}
+  return '';
+};
 
 /* Debounced, cancel-safe Nominatim autocomplete-as-you-type. Nominatim's public API asks for
    at most ~1 request/sec; a single typing user's keystrokes are almost never that fast, so
@@ -865,7 +961,7 @@ function useLocationSuggestions(query) {
    the landing hero's ".lively-bg" section clips its own confetti with overflow:hidden,
    which was silently cutting the dropdown off before this. Position is computed from the
    anchor input's real on-screen rect, so it tracks wherever that input actually is. */
-const SuggestDropdown = ({suggestions, activeIdx, setActiveIdx, onPick, anchorRef, dark, onLocate}) => {
+const SuggestDropdown = ({id, suggestions, activeIdx, setActiveIdx, onPick, anchorRef, dark, onLocate}) => {
   const off = onLocate ? 1 : 0;
   const [rect, setRect] = useState(null);
   useEffect(() => {
@@ -879,9 +975,9 @@ const SuggestDropdown = ({suggestions, activeIdx, setActiveIdx, onPick, anchorRe
 
   if ((!suggestions.length && !onLocate) || !rect) return null;
   return ReactDOM.createPortal(
-    <div style={{position:'fixed',top:rect.bottom+6,left:rect.left,width:rect.width,background:dark?'#2a261e':'#fff',border:'1px solid var(--border)',borderRadius:'var(--r-md)',boxShadow:'0 8px 28px rgba(0,0,0,.18)',zIndex:9999,overflow:'hidden',textAlign:'left'}}>
+    <div id={id} role="listbox" aria-label="Places" style={{position:'fixed',top:rect.bottom+6,left:rect.left,width:rect.width,background:dark?'#2a261e':'#fff',border:'1px solid var(--border)',borderRadius:'var(--r-md)',boxShadow:'0 8px 28px rgba(0,0,0,.18)',zIndex:9999,overflow:'hidden',textAlign:'left'}}>
       {onLocate && (
-        <div role="option" aria-selected={activeIdx===0}
+        <div id={`${id}-0`} role="option" aria-selected={activeIdx===0}
           onMouseDown={e=>{e.preventDefault();onLocate();}}
           onMouseEnter={()=>setActiveIdx(0)}
           onMouseLeave={()=>setActiveIdx(-1)}
@@ -894,7 +990,7 @@ const SuggestDropdown = ({suggestions, activeIdx, setActiveIdx, onPick, anchorRe
         const i = k + off;
         const {main, secondary} = formatSuggestion(s);
         return (
-          <div key={s.place_id}
+          <div key={s.place_id} id={`${id}-${i}`} role="option" aria-selected={i===activeIdx}
             onMouseDown={e=>{e.preventDefault();onPick(s);}}
             onMouseEnter={()=>setActiveIdx(i)}
             onMouseLeave={()=>setActiveIdx(-1)}
@@ -944,9 +1040,9 @@ function savePrefs(prefs) {
    without loading that listing's region. Older versions stored bare numbers (positions in the whole
    directory); those stay in the list until migrateLegacyFavs() swaps them for snapshots. */
 const favSnapshot = r => ({
-  id: r.id, name: r.name, type: r.type, address: r.address, phone: r.phone, website: r.website,
+  id: r.id, name: r.name, type: r.type, cats: r.cats, address: r.address, phone: r.phone, website: r.website,
   coordinates: r.coordinates, placeless: r.placeless, source: r.source, npi_number: r.npi_number,
-  services: r.services, description: r.description,
+  services: r.services, description: r.description, external_id: r.external_id, ein: r.ein, file: r.file,
 });
 function loadFavs() {
   try {
@@ -970,7 +1066,7 @@ async function migrateLegacyFavs(nums, manifest) {
     const raw = await fetch('data/' + manifest.files[k].file).then(r => r.json()).catch(() => []);
     list.forEach(n => {
       const row = Array.isArray(raw) && raw[n - starts[k] - 1];
-      const shaped = row && shapeAll([row])[0];
+      const shaped = row && shapeAll([row], manifest.files[k].file)[0];
       if (shaped) found.set(n, favSnapshot(shaped));
     });
   }));
@@ -980,10 +1076,16 @@ function saveFavs(favs) {
   try { localStorage.setItem(A11Y_FAVS_KEY, JSON.stringify(favs)); } catch {}
 }
 function clearAllStoredData() {
-  try { localStorage.removeItem(A11Y_PREFS_KEY); localStorage.removeItem(A11Y_FAVS_KEY); } catch {}
+  try { localStorage.removeItem(A11Y_PREFS_KEY); localStorage.removeItem(A11Y_FAVS_KEY); localStorage.removeItem(LAST_LOC_KEY); } catch {}
 }
 
-const DIST_OPTIONS = [["Any distance",null],["Driving (25 mi.)",25],["Nearby (10 mi.)",10],["Close (5 mi.)",5],["Walking (2 mi.)",2]];
+// 50 and 100 mi exist so that widening a search doesn't have to jump straight to "Any distance", which
+// downloads the whole directory.
+const DIST_OPTIONS = [["Any distance",null],["Wide area (100 mi.)",100],["Region (50 mi.)",50],["Driving (25 mi.)",25],["Nearby (10 mi.)",10],["Close (5 mi.)",5],["Walking (2 mi.)",2]];
+
+const RADII = DIST_OPTIONS.map(([, mi]) => mi).filter(mi => mi != null).sort((a, b) => a - b);
+// "Clear all" never narrows a search: a distance under the starting one goes back to it, others stay.
+const clearedRadius = mi => mi != null && mi < DEFAULT_RADIUS ? DEFAULT_RADIUS : mi;
 
 const SPECIALTIES = ['ABA / Behavioral Therapy','Child & Adolescent Psychiatry','Pediatric Neurology','Developmental-Behavioral Pediatrics','Neurodevelopmental Disabilities'];
 
@@ -1009,7 +1111,6 @@ const PaletteIcon = lucideIcon(<><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 
 const UsersDuoIcon = lucideIcon(<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></>);
 const StethoscopeIcon = lucideIcon(<><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></>);
 const BriefcaseIcon = lucideIcon(<><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></>);
-const ShieldCheckIcon = lucideIcon(<><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></>);
 const GlobeIcon = lucideIcon(<><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></>);
 const BadgeCheckIcon = lucideIcon(<><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/></>);
 const LandmarkIcon = lucideIcon(<><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></>);
@@ -1089,14 +1190,17 @@ const Logo = ({onClick, iconOnly}) => (
 
 /* ─── TypePill ──────────────────────────────────────────────── */
 const TypePill = ({type,small}) => {
-  const t = TYPE_META[type] || TYPE_META.general_support;
+  const t = TYPE_META[type] || TYPE_META.community;
   // Neutral pill; the category's color is only the small dot (the same dots as the category filter chips).
   return (
     <span className="ui-chip" style={{display:'inline-flex',alignItems:'center',gap:6,background:'var(--surface-subtle)',color:'var(--text-secondary)',border:'1px solid var(--border)',borderRadius:'var(--r-pill)',padding:small?'1px 8px':'2px 10px',fontSize:'var(--fs-xs)',fontWeight:600,whiteSpace:'nowrap'}}>
-      <span aria-hidden="true" style={{width:7,height:7,borderRadius:'50%',background:CATEGORY_DOT_COLORS[type] || CATEGORY_DOT_COLORS.general_support,flexShrink:0}}/>{t.label}
+      <span aria-hidden="true" style={{width:7,height:7,borderRadius:'50%',background:CATEGORY_DOT_COLORS[type] || CATEGORY_DOT_COLORS.community,flexShrink:0}}/>{t.label}
     </span>
   );
 };
+
+// Every category a listing fits, main one first.
+const CategoryPills = ({r, small}) => catsOf(r).map(c => <TypePill key={c} type={c} small={small}/>);
 
 /* ─── Resource card — compact Yelp-style row ───────────────────
    88px thumbnail, name + save/share on one line, one meta line, a 2-line snippet,
@@ -1114,9 +1218,9 @@ const CardThumb = ({fg, badge, badgeBg, badgeColor='var(--pin-on)', grid=true, s
         <circle cx="12" cy="10" r="3.2" fill="#fff"/>
       </svg>
     </div>
-    <div style={{position:'absolute',top:5,left:5,width:22,height:22,borderRadius:'50%',background:badgeBg,color:badgeColor,display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:'var(--fs-xs)',boxShadow:'0 1px 4px rgba(9,42,38,.35)'}}>
+    {badge != null && <div style={{position:'absolute',top:5,left:5,width:22,height:22,borderRadius:'50%',background:badgeBg,color:badgeColor,display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:'var(--fs-xs)',boxShadow:'0 1px 4px rgba(9,42,38,.35)'}}>
       {badge}
-    </div>
+    </div>}
   </div>
 );
 
@@ -1127,8 +1231,9 @@ const MAX_TAGS = 4;
 
 /* ─── Where a listing comes from ─────────────────────────────────────
    Every card ends with a plain "Source:" line, the way FindTreatment.gov does it: the registry or
-   directory the listing was taken from, plus its registry number when it has one. These labels cover
-   the sources behind ~99% of listings; any other source falls back to a readable form of its own name. */
+   directory the listing was taken from, plus its registry number when it has one, linked to the record
+   or to the register it came from, and when it was last checked. These labels cover the sources behind
+   ~99% of listings; any other source falls back to a readable form of its own name. */
 const SOURCE_LABELS = {
   'npi-registry': 'US NPI Registry',
   'France RNA (Repertoire National des Associations) - official government open data, data.gouv.fr': 'France’s national register of associations (RNA)',
@@ -1163,25 +1268,187 @@ const SOURCE_LABELS = {
   'autism-care-network': 'Autism Care Network directory',
   'Autism-Europe official member directory (2023 PDF)': 'Autism-Europe member directory',
 };
+const OWN_LIST = 'Accessibility Mapper’s curated list';
 function sourceLabel(src) {
   if (!src) return '';
   if (SOURCE_LABELS[src]) return SOURCE_LABELS[src];
   if (/^Wikidata\b/.test(src)) return 'Wikidata';
   if (/GPT-Researcher/.test(src) || (/\b20\d\d\b/.test(src) && /\b(Resources|Services|States|Telehealth|Expansion|Programs|Providers)\b/.test(src)))
-    return 'Accessibility Mapper’s curated list';
+    return OWN_LIST;
   if (/^[a-z0-9.-]+$/.test(src)) return 'The organization’s own published listings';
   return src.split(' - ')[0].replace(/,?\s*verified\s+20\d\d(-\d\d)?$/i, '').trim();
 }
-// A registry number a visitor can check for themselves, when the listing has one.
+/* The public page of each register or directory, for listings that have no record page of their own. Every
+   address here was opened on 2026-12-22 and led to that source. Sources that could not be opened that day
+   (among them the Polish RSPO and NIW lists, the Slovak RPO and Autismo España) are left out on purpose:
+   their listings show the source's name without a link. */
+const SOURCE_PAGES = [
+  [/^npi-registry$/, 'https://npiregistry.cms.hhs.gov/search'],
+  [/^France RNA /, 'https://www.data.gouv.fr/datasets/repertoire-national-des-associations'],
+  [/^Japan WAM NET /, 'https://www.wam.go.jp/content/wamnet/pcpub/top/sfkopendata/'],
+  [/^CQC \(/, 'https://www.cqc.org.uk/about-us/transparency/using-cqc-data'],
+  [/^France FINESS /, 'https://www.data.gouv.fr/datasets/finess-extraction-du-fichier-des-etablissements'],
+  [/^head-start$/, 'https://headstart.gov/center-locator'],
+  [/^Russia Ministry of Labour accessible-environment /, 'https://zhit-vmeste.ru/map/'],
+  [/^Brazil IPEA /, 'https://mapaosc.ipea.gov.br/base-dados'],
+  [/^England GIAS /, 'https://get-information-schools.service.gov.uk/'],
+  [/^New York Medicaid enrolled /, 'https://health.data.ny.gov/d/keti-qx5t'],
+  [/^Czech Republic RPSS /, 'https://www.mpsv.gov.cz/registr-poskytovatelu-sluzeb'],
+  [/^best-buddies$/, 'https://www.bestbuddies.org/'],
+  [/^Norway Bronnoysund /, 'https://www.brreg.no/en/'],
+  [/^England & Wales Charity Commission/, 'https://register-of-charities.charitycommission.gov.uk/en/'],
+  [/^Ohio Department of Developmental /, 'https://dodd.ohio.gov/'],
+  [/^IRS Exempt Organizations /, 'https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf'],
+  [/^Argentina Padron /, 'https://www.argentina.gob.ar/educacion/evaluacion-e-informacion-educativa/padron-oficial-de-establecimientos-educativos'],
+  [/^US NCES /, 'https://nces.ed.gov/ccd/schoolsearch/'],
+  [/^Russia Federal Resource Centre for ASD /, 'https://autism-frc.ru/companies'],
+  [/^Australia ACNC /, 'https://data.gov.au/data/dataset/acnc-register'],
+  [/^Japan MEXT /, 'https://www.mext.go.jp/b_menu/toukei/mext_01087.html'],
+  [/^Sweden Skolverket /, 'https://www.skolverket.se/styrning-och-ansvar/skolenhetsregistret'],
+  [/^Wales Care Inspectorate /, 'https://digital.careinspectorate.wales/'],
+  [/^Catalonia Registre /, 'https://analisi.transparenciacatalunya.cat/'],
+  [/^Sweden Socialstyrelsen /, 'https://www.socialstyrelsen.se/statistik-och-data/'],
+  [/^Finland PTV /, 'https://www.suomi.fi/etusivu'],
+  [/^Canada Revenue Agency /, 'https://apps.cra-arc.gc.ca/ebci/hacc/srch/pub/dsplyBscSrch'],
+  [/^Netherlands DUO /, 'https://onderwijsdata.duo.nl/'],
+  [/^Denmark STIL /, 'https://institutionsregisteret.stil.dk/'],
+  [/^sibshops$/, 'https://siblingsupport.org/sibshops/'],
+  [/^New Zealand Charities /, 'https://register.charities.govt.nz/CharitiesRegister/Search'],
+  [/^Madrid Registro /, 'https://www.comunidad.madrid/'],
+  [/^Latvia Ministry of Welfare /, 'https://data.gov.lv/'],
+  [/^New York OPWDD /, 'https://data.ny.gov/d/ieqx-cqyk'],
+  [/^Italy RUNTS /, 'https://servizi.lavoro.gov.it/runts/it-it/Ricerca-enti'],
+  [/^Austria NEBA /, 'https://www.neba.at/anbieterinnen'],
+  [/^Florida Division of Corporations /, 'https://dos.fl.gov/sunbiz/other-services/data-downloads/'],
+  [/^Israel Registrar of Amutot /, 'https://data.gov.il/'],
+  [/^Scotland OSCR /, 'https://www.oscr.org.uk/'],
+  [/^Austria Statistik Austria /, 'https://www.statistik.at/atlas/schulen/'],
+  [/^Netherlands ANBI /, 'https://www.belastingdienst.nl/anbi'],
+  [/^Scotland Care Inspectorate /, 'https://www.careinspectorate.scot/find-care'],
+  [/^Germany BZSt /, 'https://zer.bzst.de/'],
+  [/^Estonia e-Business /, 'https://ariregister.rik.ee/eng'],
+  [/^Northern Ireland RQIA /, 'https://www.rqia.org.uk/'],
+  [/^Aragon register /, 'https://opendata.aragon.es/'],
+  [/^Belgium KBO/, 'https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?lang=en'],
+  [/^Colombia RUES /, 'https://www.datos.gov.co/'],
+  [/^California Department of Developmental Services /, 'https://www.dds.ca.gov/rc/listings/'],
+  [/^aucd-ucedd$/, 'https://www.aucd.org/'],
+  [/^Inclusion International /, 'https://inclusion-international.org/our-members/full-member-listing/'],
+  [/^DH Danske /, 'https://handicap.dk/'],
+  [/^Austria Behindertenrat /, 'https://www.behindertenrat.at/ueber-uns/mitglieder/'],
+  [/^cpir-pti$/, 'https://www.parentcenterhub.org/find-your-center/'],
+  [/^Russia VOI /, 'https://voi.ru/o_nas/regionalnye_organizaci'],
+  [/^Castilla y Leon /, 'https://datosabiertos.jcyl.es/'],
+  [/^Moldova Public Services /, 'https://dataset.gov.md/'],
+  [/^ndrn-protection-advocacy$/, 'https://www.ndrn.org/about/ndrn-member-agencies/'],
+  [/^Russian Society of the Deaf /, 'https://voginfo.ru/about/regionalnye-otdelenija/'],
+  [/^Czech Republic ARES /, 'https://ares.gov.cz/'],
+  [/^Autism-Europe /, 'https://www.autismeurope.org/who-we-are/our-members/'],
+  [/^LEV \(/, 'https://www.lev.dk/'],
+  [/^Kuuloliitto /, 'https://www.kuuloliitto.fi/'],
+  [/^Argentina IGJ /, 'https://datos.jus.gob.ar/'],
+  [/^ecta-partc$/, 'https://ectacenter.org/contact/ptccoord.asp'],
+  [/^special-olympics$/, 'https://www.specialolympics.org/programs'],
+  [/^easterseals$/, 'https://www.easterseals.com/find-your-easterseals'],
+  [/^thearc$/, 'https://thearc.org/find-a-chapter/'],
+  [/^asan-affiliate$/, 'https://autisticadvocacy.org/get-involved/affiliate-groups/'],
+  [/^autism-society$/, 'https://autismsociety.org/'],
+  [/^Latvia Register of Enterprises /, 'https://www.ur.gov.lv/en'],
+  [/^Wales Welsh Government address list /, 'https://www.gov.wales/address-list-schools'],
+  [/^Finland PRH /, 'https://www.ytj.fi/en/'],
+  [/^Greece GEMI /, 'https://publicity.businessportal.gr/'],
+  [/^Switzerland Zefix /, 'https://www.zefix.ch/'],
+  [/^Bosnia and Herzegovina FBiH /, 'https://fmrsp.gov.ba/'],
+  [/^Empowered Kids Ontario /, 'https://empoweredkidsontario.ca/'],
+  [/^Northern Ireland Charity Commission /, 'https://www.charitycommissionni.org.uk/charity-search/'],
+  [/^Slovenia AJPES /, 'https://www.ajpes.si/prs/'],
+  [/^Näkövammaisten liitto /, 'https://www.nakovammaistenliitto.fi/'],
+  [/^Autismiliitto /, 'https://www.autismiliitto.fi/'],
+  [/^Cyprus Register /, 'https://www.data.gov.cy/'],
+  [/^Bulgaria Commercial Register /, 'https://companybook.bg/'],
+];
+const sourcePage = src => { const hit = SOURCE_PAGES.find(([re]) => re.test(src || '')); return hit ? hit[1] : ''; };
+
+/* The listing's own page in its register, by external_id prefix ("ccew:1097042:0"). Each pattern was
+   checked on 2026-12-22 against sample listings: the page that opened named the same organization. */
+const RECORD_PAGES = {
+  ccew: n => ({ text: `Charity ${n}`, url: `https://register-of-charities.charitycommission.gov.uk/charity-details/?regid=${n}&subid=0` }),
+  oscr: n => ({ text: `Charity ${n}`, url: `https://www.oscr.org.uk/about-charities/search-the-register/charity-details?number=${n}` }),
+  gias: n => ({ text: `School URN ${n}`, url: `https://get-information-schools.service.gov.uk/Establishments/Establishment/Details/${n}` }),
+  'no-org': n => ({ text: `Org. no. ${n}`, url: `https://virksomhet.brreg.no/nb/oppslag/enheter/${n}` }),
+  'au-abn': n => ({ text: `ABN ${n}`, url: `https://abr.business.gov.au/ABN/View?abn=${n}` }),
+  nces: n => ({ text: `NCES ${n}`, url: `https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=${n}` }),
+  'nz-cc': n => ({ text: `Charity ${n}`, url: `https://register.charities.govt.nz/Charity/${n}` }),
+  ee: n => ({ text: `Registry code ${n}`, url: `https://ariregister.rik.ee/eng/company/${n}` }),
+};
+RECORD_PAGES['no-housing'] = RECORD_PAGES['no-care'] = RECORD_PAGES['no-org'];
+RECORD_PAGES['au-acnc-dis'] = RECORD_PAGES['au-abn'];
+
+// The page where a visitor can check this listing for themselves, when the listing has a registry number.
 function sourceRef(r) {
   const npi = r.npi_number && String(r.npi_number).replace(/\D/g, '');
   if (npi) return { text: `NPI ${npi}`, url: `https://npiregistry.cms.hhs.gov/provider-view/${npi}` };
-  const ein = /\bEIN (\d{7,9})\b/.exec(r.description || '');
-  if (ein) { const e = ein[1].padStart(9, '0'); return { text: `EIN ${e}`, url: `https://projects.propublica.org/nonprofits/organizations/${e}` }; }
+  const [prefix, no] = (r.external_id || '').split(':');
+  if (RECORD_PAGES[prefix] && /^[A-Za-z0-9]+$/.test(no || '')) return RECORD_PAGES[prefix](no);
+  const ein = r.ein ? String(r.ein).replace(/\D/g, '') : (/\bEIN (\d{7,9})\b/.exec(r.description || '') || [])[1];
+  if (ein) { const e = ein.padStart(9, '0'); return { text: `EIN ${e}`, url: `https://projects.propublica.org/nonprofits/organizations/${e}` }; }
   const wd = /^Wikidata\b.*\b(Q\d+)\b/.exec(r.source || '');
   if (wd) return { text: `Wikidata ${wd[1]}`, url: `https://www.wikidata.org/wiki/${wd[1]}` };
   return null;
 }
+
+/* What the site can honestly say about when a listing was last checked: {short, value, note}, or null while
+   data/listing_info.json is still loading. Copying a register is not the same as checking a listing, so
+   the two are worded differently, and a listing with neither date says so. */
+const MONTH_NAMES = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const fmtDay = d => { const [y, m, dd] = d.split('-'); return `${MONTH_NAMES[m - 1]} ${Number(dd)}, ${y}`; };
+const fmtMonth = d => `${MONTH_NAMES[d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+const fmtSpan = (a, b) => a === b ? fmtDay(a) : a.slice(0, 7) === b.slice(0, 7) ? fmtMonth(a)
+  : a.slice(0, 4) === b.slice(0, 4) ? `${MONTH_NAMES[a.slice(5, 7) - 1]}–${fmtMonth(b)}` : `${fmtMonth(a)}–${fmtMonth(b)}`;
+function sourceDate(r) {
+  if (!LISTING_INFO) return null;
+  const { refreshed = {}, added = {} } = LISTING_INFO;
+  const src = (r.source || '').trim();
+  const day = refreshed[(r.external_id || '').split(':')[0]];
+  if (day) return { short: `Last checked ${fmtDay(day)}`, value: fmtDay(day),
+    note: 'On this day we compared our copy with the source. We did not contact the provider.' };
+  const ver = /\bverified\s+(20\d\d-\d\d)\b/i.exec(src);
+  if (ver) return { short: `Last checked ${fmtMonth(ver[1])}`, value: fmtMonth(ver[1]),
+    note: 'Our records give the month only. We did not contact the provider.' };
+  const span = added[src], own = sourceLabel(src) === OWN_LIST;
+  if (span) return { short: `${own ? 'Added' : 'Copied'} ${fmtSpan(...span)}`, value: 'Not recorded',
+    note: `${own ? 'We added listings to this list' : 'We copied listings from this source'} ${span[0] === span[1] ? `on ${fmtDay(span[0])}` : `between ${fmtDay(span[0])} and ${fmtDay(span[1])}`}.${r.external_id == null ? '' : ' We have no record of a check since then.'}` };
+  return { short: 'Check date not recorded', value: 'Not recorded', note: 'We have no record of when this listing was last checked.' };
+}
+
+/* ─── Which area a listing serves ────────────────────────────────────
+   {kind, label, detail, url, checked}. kind: 'local' = a place on the map; 'wide' = not tied to one
+   address (US-wide, multi-state or online); 'unmapped' = an organization whose address isn't on the map.
+   Nothing is called nationwide on our own word: an area read on the provider's website (the `scopes` in
+   data/listing_info.json) is shown with its link and date, anything else is quoted as "listed as" and
+   marked unconfirmed, and a listing that says nothing about its area says that. */
+const SCOPE_WORDS = /nationwide|\bnational\b|anywhere in the us|multiple (?:states|locations)|\d+ states|^online\b|\bvirtual\b|telehealth/i;
+function serviceScope(r) {
+  const known = LISTING_INFO && LISTING_INFO.scopes && LISTING_INFO.scopes[`${r.name}|${r.source}`];
+  if (known) return { kind: r.placeless ? 'wide' : 'local', ...known };
+  if (!r.placeless) return { kind: 'local', label: '', detail: 'Not stated. Ask the provider if they serve your area.' };
+  const a = (r.address || '').trim();
+  if (!SCOPE_WORDS.test(a)) return { kind: 'unmapped', label: 'Not on the map',
+    detail: a ? 'Not stated. We could not place this address on the map, so we cannot say how far away it is.'
+      : 'Not stated. This listing has no address, so we cannot say how far away it is.' };
+  const online = /virtual|telehealth|online/i.test(a);
+  const count = /(\d+) (?:US )?states/i.exec(a), named = /^online resource\s*-\s*(.+)$/i.exec(a);
+  if (count) return { kind: 'wide', label: `${online ? 'Online · ' : ''}${count[1]} US states`,
+    detail: `Listed as ${count[1]} US states, but the listing does not name them. Ask if yours is included.` };
+  if (named) return { kind: 'wide', label: `Online · ${named[1]}`, detail: `Listed as an online resource for ${named[1]}.` };
+  if (/multiple (?:states|locations)/i.test(a)) return { kind: 'wide', label: 'More than one location',
+    detail: `Listed as “${a}”. Ask which areas are covered.` };
+  const clinical = online && (r.type === 'therapy' || r.type === 'medical');
+  return { kind: 'wide', label: online ? 'Online · area not confirmed' : 'Listed as US-wide',
+    detail: `Listed as “${a}”. We have not confirmed the area it serves.${clinical ? ' Online care is often limited to certain states, so ask before you book.' : ''}` };
+}
+// The address to print. "Nationwide (virtual)" and the like are not addresses; the area label covers them.
+const placeText = r => r.placeless && /^(?:nationwide|national|multiple|online|1-8|\d+ centers)\b/i.test((r.address || '').trim()) ? '' : (r.address || '');
 
 /* Registry descriptions are often boilerplate about the registry itself ("IRS-registered 501(c)(3)
    nonprofit … EIN 123", "… (NPI registry)."). That part is already said by the Source line, so the
@@ -1220,35 +1487,47 @@ function cleanDescription(r) {
 
 /* ─── Shareable URLs ───────────────────────────────────────────────────
    A search lives in the URL hash, so a copied link (or Back/Forward) brings it back, e.g.
-   #near=Irvine%2C+CA&lat=33.6846&lng=-117.8265&q=ABA&type=therapy&mi=25&view=list&r=n1234567890
-   near/lat/lng = the place, q = keyword, type = category, mi = radius ("any" = no limit, 10 when
-   absent), view=list = the phone list view, r = an open listing. A hash without lat/lng (like
-   "#donate") isn't a search. "Use my location" searches put only 2 decimals (about 1 km) in the URL,
-   so a shared link never gives away someone's exact address. */
+   #near=Irvine%2C+California&q=ABA&type=therapy&mi=25&view=list&r=n1234567890
+   near = the place, q = keyword, type = category, mi = radius ("any" = no limit, 10 when absent),
+   view=list = the phone list view, r = an open listing.
+   The hash is what people copy, screenshot and leave in their history, so it holds a town, region or ZIP
+   and never coordinates or a street address. The exact centre of the search stays in history.state, which
+   the browser keeps for this tab only: Reload and Back/Forward are exact, while a link opened elsewhere
+   looks the place name up again. Only when no place name is known does the hash get lat/lng, rounded to
+   1 decimal (about 7 miles). Older links with lat/lng still open, and are rewritten to the new form.
+   A link to one listing uses the listing's own public location, never the visitor's: lat/lng of its
+   address, or in=<shard> when it isn't on the map (its details then open over the landing page).
+   A hash with none of these (like "#donate") isn't a search. */
+const SHARD_RE = /^(us|europe|world)\/[A-Za-z0-9_-]+$/;
+const okPoint = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
 function readHash() {
   const p = new URLSearchParams(window.location.hash.replace(/^#/, ''));
   const lat = parseFloat(p.get('lat')), lng = parseFloat(p.get('lng'));
-  const coords = Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : null;
   const mi = p.get('mi');
   const type = p.get('type') || '';
-  const rid = p.get('r') || '';
+  const rid = p.get('r') || '', file = p.get('in') || '';
   return {
-    coords,
-    near: (p.get('near') || '').slice(0, 120),
+    coords: okPoint(lat, lng) ? { lat, lng } : null,
+    near: (p.get('near') || '').trim().slice(0, 120),
     q: (p.get('q') || '').slice(0, 120),
-    type: CATEGORIES.some(c => c.toLowerCase() === type) ? type : '',
+    type: CATEGORIES.includes(type) ? type : type === 'social' ? 'recreation' : '',   // links from before the eight categories
     radius: mi === 'any' ? null : DIST_OPTIONS.some(([, m]) => m != null && String(m) === mi) ? Number(mi) : DEFAULT_RADIUS,
     view: p.get('view') === 'list' ? 'full' : 'peek',
     rid: LISTING_ID_RE.test(rid) ? rid : '',
+    file: SHARD_RE.test(file) ? file + '.json' : '',
   };
 }
+// The exact search kept with this tab's history entry: {lat, lng, label}, or null.
+function readSearchState() {
+  const s = window.history.state && window.history.state.search;
+  return s && okPoint(s.lat, s.lng) ? s : null;
+}
 const SHARED_LOCATION = 'Shared location';
-function buildHash({coords, near, q, type, radius, view, rid, coarse}) {
+function buildHash({coords, place, q, type, radius, view, rid}) {
   if (!coords) return '';
-  const num = v => String(Number(v.toFixed(coarse ? 2 : 4)));
   const p = new URLSearchParams();
-  if (near && near !== 'My Location' && near !== SHARED_LOCATION) p.set('near', near);
-  p.set('lat', num(coords.lat)); p.set('lng', num(coords.lng));
+  if (place) p.set('near', place);
+  else { p.set('lat', String(Number(coords.lat.toFixed(1)))); p.set('lng', String(Number(coords.lng.toFixed(1)))); }
   if (q && q.trim()) p.set('q', q.trim());
   if (type) p.set('type', type);
   if (radius !== DEFAULT_RADIUS) p.set('mi', radius == null ? 'any' : String(radius));
@@ -1256,16 +1535,13 @@ function buildHash({coords, near, q, type, radius, view, rid, coarse}) {
   if (rid) p.set('r', rid);
   return '#' + p.toString();
 }
-// A link that opens this listing: the current search plus r=<id>, or, with no search open, the
-// listing's own coordinates. Null for a placeless listing with no search to anchor it.
+// A link that opens this listing. Null only for an old saved item with no location and no known shard.
 function listingLink(r) {
-  const p = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-  if (!p.get('lat') || !p.get('lng')) {
-    if (!r.coordinates) return null;
-    ['near','q','type','mi'].forEach(k => p.delete(k));
-    p.set('lat', String(Number(r.coordinates.lat.toFixed(4)))); p.set('lng', String(Number(r.coordinates.lng.toFixed(4))));
-  }
-  p.delete('view'); p.set('r', r.id);
+  const p = new URLSearchParams();
+  if (r.coordinates && !r.placeless) { p.set('lat', String(Number(r.coordinates.lat.toFixed(2)))); p.set('lng', String(Number(r.coordinates.lng.toFixed(2)))); }
+  else if (r.file) p.set('in', r.file.replace(/\.json$/, ''));
+  else return null;
+  p.set('r', r.id);
   return window.location.origin + window.location.pathname + '#' + p.toString();
 }
 
@@ -1275,7 +1551,7 @@ function listingLink(r) {
    success and from the user simply dismissing the native share sheet. */
 function shareDetails(r) {
   const url = listingLink(r);
-  const text = [r.name, r.address, r.phone].filter(Boolean).join(' — ');
+  const text = [r.name, placeText(r) || serviceScope(r).label, r.phone].filter(Boolean).join(' — ');
   return { text, url, copy: url ? `${text}\n${url}` : [text, r.website].filter(Boolean).join(' — ') };
 }
 async function shareResource(r) {
@@ -1292,30 +1568,53 @@ async function shareResource(r) {
 }
 
 /* The listing's name opens its details. It's a real link to the listing's own URL (so it can be opened
-   in a new tab or copied); a plain click opens the details panel in place. The href is refreshed just
-   before use, since the search in the URL may have changed after the card rendered. */
+   in a new tab or copied); a plain click opens the details panel in place. */
 const ListingLink = ({r, onOpen, children}) => {
-  const fresh = e => { e.currentTarget.href = listingLink(r) || ('#r=' + r.id); };
   return (
-    <a href={'#r=' + r.id} className="card-title-link" onMouseDown={fresh} onFocus={fresh}
+    <a href={listingLink(r) || ('#r=' + r.id)} className="card-title-link"
       onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onOpen(r.id); }}>
       {children || r.name}
     </a>
   );
 };
 
-// "Source: US NPI Registry · NPI 1234567890" -- the last line of every listing.
-const SourceLine = ({r, withLink}) => {
+const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>;
+const SRC_LINK = {color:'var(--text-link)',textDecoration:'underline'};
+/* "Source: US NPI Registry · NPI 1234567890 · Copied Jul–Sep 2026" -- the last line of every listing. One
+   link at most: the listing's own record when it has one, otherwise the register it came from. */
+const SourceLine = ({r}) => {
+  React.useContext(InfoContext);   // re-render when the dates arrive
   const label = sourceLabel(r.source);
   if (!label) return null;
-  const ref = sourceRef(r);
+  const ref = sourceRef(r), page = ref ? '' : sourcePage(r.source), date = sourceDate(r);
   return (
-    <div style={{display:'flex',alignItems:'flex-start',gap:6,fontSize:'var(--fs-xs)',lineHeight:1.4,color:'var(--text-muted)'}}>
-      <span style={{color:'var(--brand)',display:'inline-flex',flexShrink:0,marginTop:1}}><ShieldCheckIcon s={13}/></span>
-      <span>Source: {label}{ref && <> · {withLink
-        ? <a href={ref.url} target="_blank" rel="noopener noreferrer" style={{color:'var(--text-link)',textDecoration:'underline'}}>{ref.text}<span className="sr-only"> (opens in a new tab)</span></a>
-        : ref.text}</>}</span>
+    <div style={{display:'flex',alignItems:'flex-start',gap:6,fontSize:'var(--fs-xs)',lineHeight:1.5,color:'var(--text-muted)'}}>
+      <span style={{color:'var(--brand)',display:'inline-flex',flexShrink:0,marginTop:2}}><LandmarkIcon s={13}/></span>
+      <span>Source: {page ? <a href={page} target="_blank" rel="noopener noreferrer" style={SRC_LINK}>{label}{NEW_TAB}</a> : label}
+        {ref && <> · <a href={ref.url} target="_blank" rel="noopener noreferrer" style={SRC_LINK}>{ref.text}{NEW_TAB}</a></>}
+        {date && <> · {date.short}</>}</span>
     </div>
+  );
+};
+
+/* The same facts in full, in the details view: area served, source, record, last checked. A fact we don't
+   have says so instead of being left out. */
+const ListingFacts = ({r}) => {
+  React.useContext(InfoContext);
+  const scope = serviceScope(r), ref = sourceRef(r), page = sourcePage(r.source), date = sourceDate(r);
+  const label = sourceLabel(r.source);
+  return (
+    <section aria-labelledby="facts-title">
+      <h3 id="facts-title" className="detail-section-title">Where this listing comes from</h3>
+      <dl className="facts">
+        <dt>Area served</dt>
+        <dd>{scope.detail}{scope.url && <> <span className="facts-note">Read on <a href={scope.url} target="_blank" rel="noopener noreferrer" style={SRC_LINK}>this page{NEW_TAB}</a> on {fmtDay(scope.checked)}.</span></>}</dd>
+        <dt>Source</dt>
+        <dd>{!label ? 'Not recorded' : page ? <a href={page} target="_blank" rel="noopener noreferrer" style={SRC_LINK}>{label}{NEW_TAB}</a> : label}</dd>
+        {ref && <><dt>Record</dt><dd><a href={ref.url} target="_blank" rel="noopener noreferrer" style={SRC_LINK}>{ref.text}{NEW_TAB}</a></dd></>}
+        {date && <><dt>Last checked</dt><dd>{date.value}<span className="facts-note">{date.note}</span></dd></>}
+      </dl>
+    </section>
   );
 };
 
@@ -1323,13 +1622,17 @@ const CallLink = ({r}) => r.phone
   ? <a href={`tel:${r.phone}`} aria-label={`Call ${r.name}`} className="call-btn card-action-btn">Call</a> : null;
 const WebsiteLink = ({r}) => r.website
   ? <a href={r.website} target="_blank" rel="noopener noreferrer" aria-label={`Website for ${r.name} (opens in new tab)`} className="card-action-btn secondary">Website</a> : null;
-const NationwideTag = () => (
-  <span style={{fontSize:'var(--fs-xs)',fontWeight:700,color:'var(--info-fg)',background:'var(--info-bg)',padding:'1px 9px',borderRadius:'var(--r-pill)'}}>Nationwide / Virtual</span>
-);
+// The area label on listings that aren't a point on the map ("Online · 31 US states", "Not on the map").
+const ScopeTag = ({r}) => {
+  React.useContext(InfoContext);
+  const s = serviceScope(r);
+  if (!s.label) return null;
+  return <span className={`scope-tag${s.kind === 'unmapped' ? ' plain' : ''}`}>{s.label}</span>;
+};
 const ICON_BTN = {border:'1px solid var(--border)',background:'var(--surface)',color:'var(--text-muted)'};
 
 const ResourceCard = React.memo(({r, idx, fav, onFav, active, onHover, onOpen, compact}) => {
-  const t = TYPE_META[r.type] || TYPE_META.general_support;
+  const t = TYPE_META[r.type] || TYPE_META.community;
   const [shareStatus, setShareStatus] = useState(null); // null | {ok, message, text?}
   const desc = useMemo(() => cleanDescription(r), [r]);
   const tags = r.services.slice(0, compact ? 2 : MAX_TAGS), extra = r.services.length - tags.length;
@@ -1352,7 +1655,7 @@ const ResourceCard = React.memo(({r, idx, fav, onFav, active, onHover, onOpen, c
     <div
       data-rid={r.id} onMouseEnter={()=>onHover(r.id)} onMouseLeave={()=>onHover(null)} onClick={()=>onHover(r.id)}
       style={{...CARD_ROW,background:active?'var(--pin-subtle)':'transparent',cursor:'pointer'}}>
-      <CardThumb fg={t.fg} badge={r.placeless ? '🌐' : idx+1} badgeBg={r.placeless ? 'var(--brand)' : 'var(--pin-fill)'} badgeColor={r.placeless ? 'var(--brand-on)' : 'var(--pin-fill-on)'}/>
+      <CardThumb fg={t.fg} badge={r.placeless ? null : idx+1} badgeBg="var(--pin-fill)" badgeColor="var(--pin-fill-on)"/>
       <div style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:5}}>
         <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:8}}>
           {/* On mobile the 64px thumbnail plus two 40px icon buttons leave a narrow title column --
@@ -1369,11 +1672,11 @@ const ResourceCard = React.memo(({r, idx, fav, onFav, active, onHover, onOpen, c
           </div>
         )}
         <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-          <TypePill type={r.type} small/>
+          <CategoryPills r={r} small/>
           {r.placeless
-            ? <NationwideTag/>
+            ? <ScopeTag r={r}/>
             : (r.distance != null && <span style={{fontSize:'var(--fs-xs)',fontWeight:600,color:'var(--text)'}}>{r.distance.toFixed(1)} mi away</span>)}
-          {r.address && <span style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:'var(--fs-xs)',color:'var(--text-muted)'}}><PinIcon s={12}/>{r.address}</span>}
+          {placeText(r) && <span style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:'var(--fs-xs)',color:'var(--text-muted)'}}><PinIcon s={12}/>{placeText(r)}</span>}
         </div>
         {desc && <p title={desc} style={{margin:0,fontSize:'var(--fs-sm)',fontWeight:400,color:'var(--text-desc)',lineHeight:'20px',...CLAMP(2)}}>{desc}</p>}
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,flexWrap:'wrap',marginTop:2}}>
@@ -1395,7 +1698,7 @@ const ResourceCard = React.memo(({r, idx, fav, onFav, active, onHover, onOpen, c
 /* ─── Grouped card — multiple providers sharing one address ──── */
 const GroupedResourceCard = React.memo(({group, idx, active, onHover, onOpen}) => {
   const first = group[0];
-  const t = TYPE_META[first.type] || TYPE_META.general_support;
+  const t = TYPE_META[first.type] || TYPE_META.community;
   const label = first.facility_name || `${group.length} Resources at This Address`;
   const [open, setOpen] = useState(true);   // providers at a shared address start expanded; the button collapses them
   return (
@@ -1409,7 +1712,7 @@ const GroupedResourceCard = React.memo(({group, idx, active, onHover, onOpen}) =
             {label}
           </h3>
           <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-            <TypePill type={first.type} small/>
+            {Object.keys(TYPE_META).filter(c => group.some(r => inCategory(r, c))).map(c => <TypePill key={c} type={c} small/>)}
             {first.distance != null && <span style={{fontSize:'var(--fs-xs)',fontWeight:600,color:'var(--text)'}}>{first.distance.toFixed(1)} mi away</span>}
             <span style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:'var(--fs-xs)',color:'var(--text-muted)'}}>
               <PinIcon s={12}/>{first.address}
@@ -1428,6 +1731,7 @@ const GroupedResourceCard = React.memo(({group, idx, active, onHover, onOpen}) =
                   <div style={{minWidth:0}}>
                     <div style={{fontWeight:600,fontSize:'var(--fs-sm)',color:'var(--text)'}}><ListingLink r={r} onOpen={onOpen}/></div>
                     {d && <div style={{fontSize:'var(--fs-xs)',color:'var(--text-muted)',marginTop:2}}>{d}</div>}
+                    <SourceLine r={r}/>
                   </div>
                   <div style={{display:'flex',gap:6,flexShrink:0}}>
                     <CallLink r={r}/>
@@ -1589,7 +1893,7 @@ function boundsAround(center, miles){
 const PinTip = ({tip, center, width, minY = 0}) => {
   const { g, num, x, y } = tip;
   const first = g[0];
-  const t = TYPE_META[first.type] || TYPE_META.general_support;
+  const t = TYPE_META[first.type] || TYPE_META.community;
   const many = g.length > 1;
   const name = many ? (first.facility_name || `${g.length} Resources at This Address`) : first.name;
   const blurb = many ? g.slice(0, 3).map(r => r.name).join(' · ') + (g.length > 3 ? ' …' : '') : cleanDescription(first);
@@ -1604,7 +1908,7 @@ const PinTip = ({tip, center, width, minY = 0}) => {
       <div style={{minWidth:0,flex:1,display:'flex',flexDirection:'column',gap:3}}>
         <div style={{fontWeight:700,fontSize:'var(--fs-md)',lineHeight:1.25,...CLAMP(2)}}>{name}</div>
         <div style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap'}}>
-          <TypePill type={first.type} small/>
+          <TypePill type={catsOf(first)[0]} small/>
           {dist != null && <span style={{fontSize:'var(--fs-xs)',fontWeight:600}}>{dist.toFixed(1)} mi</span>}
         </div>
         <div style={{fontSize:'var(--fs-xs)',color:'var(--text-muted)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{first.address}</div>
@@ -1920,12 +2224,12 @@ const MapPanel = ({groups, active, onHover, center, radiusMi, themeKey, contrast
 };
 
 /* ─── Filter bar (Yelp-style): search box, category pills, and dropdown chips ─── */
-const CATEGORIES = ['Advocacy','Therapy','Education','Medical','Social'];
+const CATEGORIES = ['medical','therapy','education','recreation','family','home','jobs','advocacy'];   // keys of TYPE_META
 // A separate, more saturated palette just for the small category dot -- TYPE_META's own
 // colors are tuned to work as running text on a light tint (WCAG AA), which reads as muted
 // on a tiny 8px dot; this is purely decorative so it can be as vivid as an actual color-coded
 // legend, without touching the text-safe colors used everywhere else (badges, cards).
-const CATEGORY_DOT_COLORS = { advocacy:'#378ADD', therapy:'#7F77DD', education:'#639922', medical:'#D4537E', social:'#D85A30', general_support:'#8A8F94' };
+const CATEGORY_DOT_COLORS = { medical:'#D4537E', therapy:'#7F77DD', education:'#639922', recreation:'#E0A100', family:'#D85A30', home:'#1F9D8F', jobs:'#1F5FAE', advocacy:'#378ADD', community:'#8A8F94' };
 const SUGGESTED =['Individual Provider','Organization / Agency','Free / Sliding Scale','Telehealth Available','In-home Services','Accepts Medicaid','Early Intervention (0–5)','Bilingual Services','Wheelchair Accessible'];
 const Caret = () => <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 
@@ -1946,7 +2250,7 @@ const FilterChip = ({id, label, active, count, open, onToggle, tone, children}) 
    plus the "More filters" chip) were pushing every result card below the fold on a phone
    — confirmed on a real 390px screenshot. They collapse into this single sheet, opened from
    a "Filters" button that carries an active-count badge (same .fcount style as the chips). */
-const FilterSheet = ({open, onClose, typeFilter, setTypeFilter, showType, specialty, setSpecialty, radius, setRadius, selSug, toggleSug, clearSug, resultCount}) => {
+const FilterSheet = ({open, onClose, typeFilter, setTypeFilter, showType, specialty, setSpecialty, radius, setRadius, selSug, toggleSug, clearAll, resultCount}) => {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
 
@@ -1968,7 +2272,6 @@ const FilterSheet = ({open, onClose, typeFilter, setTypeFilter, showType, specia
   }, [open]);
 
   if (!open) return null;
-  const clearAll = () => { if (showType) setTypeFilter(''); setSpecialty(''); setRadius(null); clearSug(); };
   return ReactDOM.createPortal(
     <div style={{position:'fixed',inset:0,zIndex:1000,display:'flex',alignItems:'flex-end',justifyContent:'center'}}>
       <div onClick={onClose} aria-hidden="true" style={{position:'absolute',inset:0,background:'var(--overlay)'}}/>
@@ -1977,7 +2280,7 @@ const FilterSheet = ({open, onClose, typeFilter, setTypeFilter, showType, specia
            region in FilterBar sits outside this dialog -- some screen readers don't announce
            updates from outside an aria-modal region while it's open, so this is a second copy
            scoped to the sheet itself, not just a style duplicate. */}
-        <div aria-live="polite" className="sr-only">{resultCount} result{resultCount!==1?'s':''}</div>
+        <div aria-live="polite" className="sr-only">{resultCount == null ? 'Loading results' : `${resultCount} result${resultCount!==1?'s':''}`}</div>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16}}>
           <h2 id="filter-sheet-title" className="dlg-title">Filters</h2>
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Close filters" style={{width:34,height:34,borderRadius:'50%',border:'1px solid var(--border)',background:'var(--surface)',color:'var(--text-muted)',display:'inline-flex',alignItems:'center',justifyContent:'center',cursor:'pointer',flexShrink:0}}><XIcon/></button>
@@ -1994,8 +2297,8 @@ const FilterSheet = ({open, onClose, typeFilter, setTypeFilter, showType, specia
             <h3 style={{fontSize:'var(--fs-sm)',fontWeight:700,color:'var(--text)',margin:'0 0 8px'}}>Type</h3>
             <div style={{display:'flex',flexWrap:'wrap',gap:8}}>
               <button type="button" className={`catchip${!typeFilter?' on':''}`} aria-pressed={!typeFilter} onClick={()=>setTypeFilter('')}>All</button>
-              {CATEGORIES.map(c => {
-                const v = c.toLowerCase();
+              {CATEGORIES.map(v => {
+                const c = TYPE_META[v].label;
                 return (
                   <button key={c} type="button" className={`catchip${typeFilter===v?' on':''}`} aria-pressed={typeFilter===v} onClick={()=>setTypeFilter(typeFilter===v?'':v)}>
                     <span className="cdot" aria-hidden="true" style={{background:CATEGORY_DOT_COLORS[v]}}/>{c}
@@ -2031,7 +2334,7 @@ const FilterSheet = ({open, onClose, typeFilter, setTypeFilter, showType, specia
         </fieldset>
         <div style={{display:'flex',gap:10,marginTop:14,position:'sticky',bottom:-16,background:'var(--surface)',paddingTop:12,paddingBottom:4,borderTop:'1px solid var(--divider)'}}>
           <button type="button" onClick={clearAll} className="btn-secondary" style={{flex:'0 0 auto'}}>Clear all</button>
-          <button type="button" onClick={onClose} className="btn-primary" style={{flex:1}}>Show {resultCount.toLocaleString()} result{resultCount!==1?'s':''}</button>
+          <button type="button" onClick={onClose} className="btn-primary" style={{flex:1}}>{resultCount == null ? 'Loading results…' : `Show ${resultCount.toLocaleString()} result${resultCount!==1?'s':''}`}</button>
         </div>
       </div>
     </div>,
@@ -2055,13 +2358,13 @@ function useDebounced(value, delay) {
    pills above already show their own "on" state, but this row is the only one-tap way to drop
    a single filter without reopening a popover/sheet, which is worth it on both sizes -- see the
    commit message for this as an explicit decision, not an oversight.
-   Keyword has no chip here -- it's a separate, always-visible, always-editable field in the
-   header now (on both desktop and mobile), so a filter-focused "clear" acting on it too would
-   be surprising, same as it always was on desktop. */
-const ActiveFilterChips = ({typeFilter, setTypeFilter, specialty, setSpecialty, radius, setRadius, selSug, toggleSug, clearAll, filtersBtnRef, inline}) => {
+   The keyword has a chip too (first, in quotes): it narrows the results as much as any filter does, and
+   when a search came up empty nothing next to the results said it was still on. */
+const ActiveFilterChips = ({keyword, setKeyword, typeFilter, setTypeFilter, specialty, setSpecialty, radius, setRadius, selSug, toggleSug, clearAll, filtersBtnRef, inline}) => {
   const containerRef = useRef(null);
   const [pendingFocus, setPendingFocus] = useState(null);
   const chips = [];
+  if (keyword.trim()) chips.push({ key:'kw', label:`“${keyword.trim()}”`, srLabel:`search word ${keyword.trim()}`, onRemove:()=>setKeyword('') });
   if (typeFilter) chips.push({ key:'type', label: TYPE_META[typeFilter] ? TYPE_META[typeFilter].label : typeFilter, onRemove:()=>setTypeFilter('') });
   if (radius != null) chips.push({ key:'radius', label:`Within ${radius} mi`, onRemove:()=>setRadius(null) });
   if (specialty) chips.push({ key:'specialty', label:specialty, onRemove:()=>setSpecialty('') });
@@ -2081,6 +2384,7 @@ const ActiveFilterChips = ({typeFilter, setTypeFilter, specialty, setSpecialty, 
   }, [pendingFocus, chips.length]);
 
   if (!chips.length) return null;
+  const canClear = chips.some(c => c.key !== 'radius') || clearedRadius(radius) !== radius;
   const removeChip = key => {
     const idx = chips.findIndex(c => c.key === key);
     const target = chips[idx + 1] || chips[idx - 1];
@@ -2088,14 +2392,14 @@ const ActiveFilterChips = ({typeFilter, setTypeFilter, specialty, setSpecialty, 
     chips[idx].onRemove();
   };
   return (
-    <div ref={containerRef} className={inline ? 'afchips-inline' : undefined} style={inline ? {display:'flex',flexWrap:'nowrap',alignItems:'center',gap:8,flex:'1 1 0',minWidth:0,overflowX:'auto'} : {display:'flex',flexWrap:'wrap',alignItems:'center',gap:8,flexBasis:'100%',marginTop:2}}>
+    <div ref={containerRef} role="group" aria-label="Active filters" tabIndex={inline ? 0 : undefined} className={inline ? 'afchips-inline' : undefined} style={inline ? {display:'flex',flexWrap:'nowrap',alignItems:'center',gap:8,flex:'1 1 0',minWidth:0,overflowX:'auto'} : {display:'flex',flexWrap:'wrap',alignItems:'center',gap:8,flexBasis:'100%',marginTop:2}}>
       {chips.map(c => (
         <span key={c.key} data-chip-key={c.key} className="afchip" style={{maxWidth:'100%'}}>
           <span style={{overflow:'hidden',textOverflow:'ellipsis',minWidth:0}}>{c.label}</span>
           <button type="button" onClick={()=>removeChip(c.key)} aria-label={`Remove filter: ${c.srLabel || c.label}`}><XIcon/></button>
         </span>
       ))}
-      <button type="button" onClick={clearAll} style={{background:'transparent',border:'none',color:'var(--text)',textDecoration:'underline',fontSize:'var(--fs-sm)',fontWeight:600,padding:'0 4px',cursor:'pointer',whiteSpace:'nowrap',flexShrink:0}}>Clear all</button>
+      {canClear && <button type="button" onClick={()=>{ clearAll(); setPendingFocus('filters'); }} aria-label="Clear all filters" style={{background:'transparent',border:'none',color:'var(--text)',textDecoration:'underline',fontSize:'var(--fs-sm)',fontWeight:600,minHeight:28,padding:'0 6px',cursor:'pointer',whiteSpace:'nowrap',flexShrink:0}}>Clear all</button>}
     </div>
   );
 };
@@ -2109,20 +2413,24 @@ const ListIcon = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="non
 // still collapses Type + those three into one "Filters" sheet, since an inline category row
 // plus three dropdown chips measured out at over half the viewport before the map even
 // started there.
-const FilterBar = ({typeFilter, setTypeFilter, specialty, setSpecialty, radius, setRadius, selSug, toggleSug, clearSug, resultCount, compact}) => {
+const FilterBar = ({keyword, setKeyword, clearAll, typeFilter, setTypeFilter, specialty, setSpecialty, radius, setRadius, selSug, toggleSug, resultCount, summary, compact}) => {
   const [openId, setOpenId] = useState(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const filtersBtnRef = useRef(null);
-  const toggle = id => setOpenId(o => o === id ? null : id);
+  const toggle = id => { byPointer.current = false; setOpenId(o => o === id ? null : id); };
+  // A click on a choice closes the pop-up. Arrow keys change the choice too, and then it stays open, so a
+  // keyboard user can move through all of them; Escape closes it and returns to the button.
+  const byPointer = useRef(false);
+  const focusOpenChip = () => { const b = document.querySelector('[data-filter-chip] > button[aria-expanded="true"]'); b && b.focus(); };
+  const closeAfterPick = () => { if (byPointer.current) { focusOpenChip(); setOpenId(null); } };
   const activeCount = (specialty?1:0) + (radius!=null?1:0) + selSug.length + (compact && typeFilter ? 1 : 0);
   const closeSheet = () => { setSheetOpen(false); filtersBtnRef.current && filtersBtnRef.current.focus(); };
-  const clearAll = () => { setTypeFilter(''); setSpecialty(''); setRadius(null); clearSug(); setOpenId(null); };
   const distLabel = (DIST_OPTIONS.find(([, mi]) => mi === radius) || DIST_OPTIONS[0])[0];
 
   useEffect(() => {
     if (!openId) return;
     const onDown = e => { if (!e.target.closest || !e.target.closest('[data-filter-chip]')) setOpenId(null); };
-    const onKey = e => { if (e.key === 'Escape') setOpenId(null); };
+    const onKey = e => { if (e.key === 'Escape') { focusOpenChip(); setOpenId(null); } };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
@@ -2130,16 +2438,16 @@ const FilterBar = ({typeFilter, setTypeFilter, specialty, setSpecialty, radius, 
 
   // Debounced so typing a keyword doesn't fire an announcement on every keystroke -- only once
   // the result count has actually settled for a moment.
-  const announcedCount = useDebounced(resultCount, 500);
+  const announced = useDebounced(summary, 500);
 
   return (
-    <div className="fbar" role="search" aria-label="Filter resources">
-      <div aria-live="polite" className="sr-only">{announcedCount} result{announcedCount!==1?'s':''}</div>
+    <div className="fbar" role="search" aria-label="Filter resources" onPointerDown={()=>{byPointer.current = true;}} onKeyDown={()=>{byPointer.current = false;}}>
+      <div aria-live="polite" className="sr-only">{announced}</div>
       {!compact && (
         <div className="fbar-cats" style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:8}}>
-          <button type="button" className={`catchip${!typeFilter?' on':''}`} aria-pressed={!typeFilter} onClick={()=>setTypeFilter('')}>All</button>
-          {CATEGORIES.map(c => {
-            const v = c.toLowerCase();
+          <button ref={filtersBtnRef} type="button" className={`catchip${!typeFilter?' on':''}`} aria-pressed={!typeFilter} onClick={()=>setTypeFilter('')}>All</button>
+          {CATEGORIES.map(v => {
+            const c = TYPE_META[v].label;
             return (
               <button key={c} type="button" className={`catchip${typeFilter===v?' on':''}`} aria-pressed={typeFilter===v} onClick={()=>setTypeFilter(typeFilter===v?'':v)}>
                 <span className="cdot" aria-hidden="true" style={{background:CATEGORY_DOT_COLORS[v]}}/>{c}
@@ -2150,15 +2458,14 @@ const FilterBar = ({typeFilter, setTypeFilter, specialty, setSpecialty, radius, 
       )}
       {!compact && (
         <>
-          <span className="fbar-sep" aria-hidden="true"/>
           <FilterChip tone="blue" id="Distance" label={radius == null ? 'Distance' : distLabel} active={radius != null} open={openId==='Distance'} onToggle={toggle}>
             {DIST_OPTIONS.map(([d, mi]) => (
-              <label key={d} className="fopt"><input type="radio" name="dist" checked={radius===mi} onChange={()=>{setRadius(mi); setOpenId(null);}}/>{d}</label>
+              <label key={d} className="fopt"><input type="radio" name="dist" checked={radius===mi} onChange={()=>{setRadius(mi); closeAfterPick();}}/>{d}</label>
             ))}
           </FilterChip>
           <FilterChip tone="amber" id="Specialty" label={specialty || 'Specialty'} active={!!specialty} open={openId==='Specialty'} onToggle={toggle}>
             {['', ...SPECIALTIES].map(sp => (
-              <label key={sp || 'all'} className="fopt"><input type="radio" name="spec" checked={specialty===sp} onChange={()=>{setSpecialty(sp); setOpenId(null);}}/>{sp || 'All specialties'}</label>
+              <label key={sp || 'all'} className="fopt"><input type="radio" name="spec" checked={specialty===sp} onChange={()=>{setSpecialty(sp); closeAfterPick();}}/>{sp || 'All specialties'}</label>
             ))}
           </FilterChip>
           <FilterChip tone="pink" id="More filters" label="More filters" active={selSug.length > 0} count={selSug.length} open={openId==='More filters'} onToggle={toggle}>
@@ -2173,8 +2480,8 @@ const FilterBar = ({typeFilter, setTypeFilter, specialty, setSpecialty, radius, 
           <SlidersIcon/> Filters{activeCount > 0 && <span className="fcount">{activeCount}</span>}
         </button>
       )}
-      <ActiveFilterChips typeFilter={typeFilter} setTypeFilter={setTypeFilter} specialty={specialty} setSpecialty={setSpecialty} radius={radius} setRadius={setRadius} selSug={selSug} toggleSug={toggleSug} clearAll={clearAll} filtersBtnRef={filtersBtnRef} inline={compact}/>
-      {compact && <FilterSheet open={sheetOpen} onClose={closeSheet} typeFilter={typeFilter} setTypeFilter={setTypeFilter} showType specialty={specialty} setSpecialty={setSpecialty} radius={radius} setRadius={setRadius} selSug={selSug} toggleSug={toggleSug} clearSug={clearSug} resultCount={resultCount}/>}
+      <ActiveFilterChips keyword={keyword} setKeyword={setKeyword} typeFilter={typeFilter} setTypeFilter={setTypeFilter} specialty={specialty} setSpecialty={setSpecialty} radius={radius} setRadius={setRadius} selSug={selSug} toggleSug={toggleSug} clearAll={clearAll} filtersBtnRef={filtersBtnRef} inline={compact}/>
+      {compact && <FilterSheet open={sheetOpen} onClose={closeSheet} typeFilter={typeFilter} setTypeFilter={setTypeFilter} showType specialty={specialty} setSpecialty={setSpecialty} radius={radius} setRadius={setRadius} selSug={selSug} toggleSug={toggleSug} clearAll={clearAll} resultCount={resultCount}/>}
     </div>
   );
 };
@@ -2184,10 +2491,15 @@ const SavedPanel = ({open, onClose, favs, coords, onFav, onOpen}) => {
   const closeRef = useRef(null);
   useEffect(() => {
     if (!open) return;
+    const opener = document.activeElement;
     closeRef.current && closeRef.current.focus();
     const onKey = e => { if (e.key === 'Escape' && !document.querySelector('.detail-wrap')) onClose(); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      // Back to the Saved button, unless focus already moved on (another panel was opened).
+      if (opener && document.contains(opener) && (!document.activeElement || document.activeElement === document.body)) opener.focus();
+    };
   }, [open]);
   if (!open) return null;
   const list = favs.filter(f => f && typeof f === 'object').reverse();   // most recently saved first
@@ -2216,11 +2528,11 @@ const SavedPanel = ({open, onClose, favs, coords, onFav, onOpen}) => {
                 <button type="button" onClick={()=>onFav(r)} aria-label={`Remove ${r.name} from saved`} title="Remove from saved" className="card-icon-btn" style={{...ICON_BTN,flexShrink:0}}><HeartIcon f={true}/></button>
               </div>
               <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-                <TypePill type={r.type} small/>
+                <CategoryPills r={r} small/>
                 {r.placeless
-                  ? <NationwideTag/>
+                  ? <ScopeTag r={r}/>
                   : (dist != null && <span style={{fontSize:'var(--fs-xs)',fontWeight:600,color:'var(--text)'}}>{dist.toFixed(1)} mi away</span>)}
-                {r.address && <span style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:'var(--fs-xs)',color:'var(--text-muted)'}}><PinIcon s={12}/>{r.address}</span>}
+                {placeText(r) && <span style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:'var(--fs-xs)',color:'var(--text-muted)'}}><PinIcon s={12}/>{placeText(r)}</span>}
               </div>
               {desc && <p style={{margin:0,fontSize:'var(--fs-sm)',fontWeight:400,color:'var(--text-desc)',lineHeight:'20px',...CLAMP(2)}}>{desc}</p>}
               <div style={{display:'flex',gap:6,marginTop:2}}>
@@ -2306,16 +2618,14 @@ const ResourceDetail = ({r, status, onClose, fav, onFav, coords, locLabel}) => {
           {status === 'loading' && <p style={{margin:0,color:'var(--text-secondary)'}}>Loading this listing…</p>}
           {r && (<>
             <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-              <TypePill type={r.type}/>
-              {r.placeless && <NationwideTag/>}
+              <CategoryPills r={r}/>
+              {r.placeless && <ScopeTag r={r}/>}
             </div>
-            {r.placeless
-              ? <p style={{margin:0,fontSize:'var(--fs-sm)',color:'var(--text-secondary)'}}>Available nationwide or online, with no fixed location to visit.</p>
-              : r.address && (
+            {placeText(r) && (
                 <div style={{display:'flex',gap:8,alignItems:'flex-start'}}>
                   <span style={{color:'var(--text-muted)',marginTop:2,flexShrink:0}}><PinIcon s={16}/></span>
                   <div style={{display:'flex',flexDirection:'column',gap:2}}>
-                    <span style={{fontSize:'var(--fs-md)',color:'var(--text)'}}>{r.address}</span>
+                    <span style={{fontSize:'var(--fs-md)',color:'var(--text)'}}>{placeText(r)}</span>
                     {dist != null && <span style={{fontSize:'var(--fs-xs)',color:'var(--text-muted)'}}>{dist.toFixed(1)} mi from {locLabel || 'your search'}</span>}
                     {directions && <a href={directions} target="_blank" rel="noopener noreferrer" style={{fontSize:'var(--fs-sm)',fontWeight:600,color:'var(--text-link)',textDecoration:'underline',marginTop:2}}>Get directions ↗<span className="sr-only"> (opens Google Maps in a new tab)</span></a>}
                   </div>
@@ -2346,7 +2656,7 @@ const ResourceDetail = ({r, status, onClose, fav, onFav, coords, locLabel}) => {
                 </div>
               </section>
             )}
-            <SourceLine r={r} withLink/>
+            <ListingFacts r={r}/>
             <div style={{borderTop:'1px solid var(--divider)',paddingTop:'var(--sp-4)',display:'flex',flexDirection:'column',gap:8,fontSize:'var(--fs-xs)',color:'var(--text-muted)'}}>
               <span>Always check details directly with the provider before you visit.</span>
               <a href={buildProblemReportUrl(r)} target="_blank" rel="noopener noreferrer" style={{color:'var(--text-link)',fontWeight:600,textDecoration:'underline',alignSelf:'flex-start'}}>Report a problem with this listing ↗<span className="sr-only"> (opens GitHub in a new tab)</span></a>
@@ -2396,6 +2706,7 @@ const SuggestModal = ({open, onClose}) => {
   useEffect(() => {
     if (!open) return;
     setFields(SG_EMPTY); setErrors({}); setSent(false);
+    const opener = document.activeElement;
     const t = setTimeout(() => firstFieldRef.current && firstFieldRef.current.focus(), 0);
     const onKey = e => {
       if (e.key === 'Escape') { onClose(); return; }
@@ -2408,7 +2719,11 @@ const SuggestModal = ({open, onClose}) => {
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => { clearTimeout(t); window.removeEventListener('keydown', onKey); };
+    return () => {
+      clearTimeout(t); window.removeEventListener('keydown', onKey);
+      const back = opener && opener !== document.body && document.contains(opener) ? opener : document.querySelector('[aria-label="More actions"]');
+      back && back.focus();
+    };
   }, [open]);
 
   if (!open) return null;
@@ -2423,7 +2738,11 @@ const SuggestModal = ({open, onClose}) => {
     if (!fields.description.trim()) errs.description = 'A short description is required.';
     if (!isLikelyUrl(fields.website)) errs.website = 'That doesn’t look like a valid website.';
     setErrors(errs);
-    if (Object.keys(errs).length) return;
+    if (Object.keys(errs).length) {   // the first field to fix gets focus, and its message is read with it
+      const first = document.getElementById({ name:'sg-name', website:'sg-website', country:'sg-country', description:'sg-desc' }[['name','website','country','description'].find(k => errs[k])]);
+      first && first.focus();
+      return;
+    }
     window.open(buildGithubIssueUrl(fields), '_blank', 'noopener,noreferrer');
     setSent(true);
   };
@@ -2453,14 +2772,14 @@ const SuggestModal = ({open, onClose}) => {
         <form onSubmit={handleSubmit} noValidate>
           <div style={{marginBottom:14}}>
             <label style={labelStyle} htmlFor="sg-name">Name *</label>
-            <input ref={firstFieldRef} id="sg-name" value={fields.name} onChange={set('name')} style={inputStyle} aria-required="true" aria-invalid={!!errors.name}/>
-            {errors.name && <div style={errStyle}>{errors.name}</div>}
+            <input ref={firstFieldRef} id="sg-name" value={fields.name} onChange={set('name')} style={inputStyle} aria-required="true" aria-invalid={!!errors.name} aria-describedby={errors.name ? 'sg-name-err' : undefined}/>
+            {errors.name && <div id="sg-name-err" style={errStyle}>{errors.name}</div>}
           </div>
           <div style={{display:'flex',gap:12,marginBottom:14,flexWrap:'wrap'}}>
             <div style={{flex:'1 1 200px'}}>
               <label style={labelStyle} htmlFor="sg-website">Website</label>
-              <input id="sg-website" value={fields.website} onChange={set('website')} placeholder="https://" style={inputStyle} aria-invalid={!!errors.website}/>
-              {errors.website && <div style={errStyle}>{errors.website}</div>}
+              <input id="sg-website" value={fields.website} onChange={set('website')} placeholder="https://" style={inputStyle} aria-invalid={!!errors.website} aria-describedby={errors.website ? 'sg-website-err' : undefined}/>
+              {errors.website && <div id="sg-website-err" style={errStyle}>{errors.website}</div>}
             </div>
             <div style={{flex:'1 1 140px'}}>
               <label style={labelStyle} htmlFor="sg-phone">Phone</label>
@@ -2474,8 +2793,8 @@ const SuggestModal = ({open, onClose}) => {
             </div>
             <div style={{flex:'1 1 140px'}}>
               <label style={labelStyle} htmlFor="sg-country">Country *</label>
-              <input id="sg-country" value={fields.country} onChange={set('country')} style={inputStyle} aria-required="true" aria-invalid={!!errors.country}/>
-              {errors.country && <div style={errStyle}>{errors.country}</div>}
+              <input id="sg-country" value={fields.country} onChange={set('country')} style={inputStyle} aria-required="true" aria-invalid={!!errors.country} aria-describedby={errors.country ? 'sg-country-err' : undefined}/>
+              {errors.country && <div id="sg-country-err" style={errStyle}>{errors.country}</div>}
             </div>
           </div>
           <div style={{marginBottom:14}}>
@@ -2486,8 +2805,8 @@ const SuggestModal = ({open, onClose}) => {
           </div>
           <div style={{marginBottom:18}}>
             <label style={labelStyle} htmlFor="sg-desc">Short description *</label>
-            <textarea id="sg-desc" value={fields.description} onChange={set('description')} rows={3} style={{...inputStyle,resize:'vertical',fontFamily:'var(--font-sans)'}} aria-required="true" aria-invalid={!!errors.description}/>
-            {errors.description && <div style={errStyle}>{errors.description}</div>}
+            <textarea id="sg-desc" value={fields.description} onChange={set('description')} rows={3} style={{...inputStyle,resize:'vertical',fontFamily:'var(--font-sans)'}} aria-required="true" aria-invalid={!!errors.description} aria-describedby={errors.description ? 'sg-desc-err' : undefined}/>
+            {errors.description && <div id="sg-desc-err" style={errStyle}>{errors.description}</div>}
           </div>
           <button type="submit" className="btn-primary" style={{width:'100%'}}>Continue on GitHub →</button>
         </form>
@@ -2557,6 +2876,8 @@ const HeaderMobileMenu = ({open, onClose, anchorRef, onSuggest}) => {
    Accessibility as plain icon buttons, Suggest a Resource moved into the menu icon, and
    Donate as a red outline pill instead of a filled one competing with the search button's
    own red. */
+// `onUseMyLocation` takes the keyword to search with. It used to be passed straight to onClick, so the click
+// event itself became the keyword and the results page crashed.
 const Header = ({a11yOpen, setA11yOpen, savedOpen, savedCount, onToggleSaved, onSuggest, onDonate, locLabel, onLogoClick, onSearchLocation, onSelectSuggestion, onUseMyLocation, showSearch, locBusy, locError, keyword, setKeyword}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuBtnRef = useRef(null);
@@ -2578,7 +2899,7 @@ const Header = ({a11yOpen, setA11yOpen, savedOpen, savedCount, onToggleSaved, on
   // reordered with CSS `order`), so keyboard focus follows the same top-to-bottom order you see.
   const isMobile = useIsMobile();
   const searchBlock = showSearch && (
-    <form className="hdr-search" onSubmit={e=>{ e.preventDefault(); if (open && activeIdx >= 0 && suggestions[activeIdx]) pick(suggestions[activeIdx]); else submitLocation(); }}>
+    <form className="hdr-search" role="search" aria-label="Search the directory" onSubmit={e=>{ e.preventDefault(); if (open && activeIdx >= 0 && suggestions[activeIdx]) pick(suggestions[activeIdx]); else submitLocation(); }}>
       <div className="hdr-search-field">
         <span className="hdr-search-icon" aria-hidden="true"><SearchIcon s={15}/></span>
         <input value={keyword} onChange={e=>setKeyword(e.target.value)} placeholder="ABA therapy, speech…" aria-label="Search by name or service" autoComplete="off"/>
@@ -2587,7 +2908,7 @@ const Header = ({a11yOpen, setA11yOpen, savedOpen, savedCount, onToggleSaved, on
         {/* Doubles as "use my current location" -- a real button styled like the plain
            decorative icon the "what" field has, instead of a second separate icon+button
            pair crowding this already-compact field. */}
-        <button type="button" className="hdr-search-icon" onClick={onUseMyLocation} disabled={locBusy} aria-label="Use my current location" title="Use my current location">
+        <button type="button" className="hdr-search-icon" onClick={()=>onUseMyLocation(keyword)} disabled={locBusy} aria-label="Use my current location" title="Use my current location">
           <LocateIcon s={15}/>
         </button>
         <input
@@ -2601,11 +2922,12 @@ const Header = ({a11yOpen, setA11yOpen, savedOpen, savedCount, onToggleSaved, on
             else if (e.key === 'Escape') { setOpen(false); }
           }}
           placeholder="City, ZIP, or address"
-          title="Search a new location"
+          aria-label="City, ZIP or address"
+          role="combobox" aria-autocomplete="list" aria-expanded={open && suggestions.length > 0} aria-controls={open && suggestions.length > 0 ? 'hdr-place-list' : undefined} aria-activedescendant={open && suggestions.length > 0 && activeIdx >= 0 ? `hdr-place-list-${activeIdx}` : undefined}
           autoComplete="off"
         />
-        {open && <SuggestDropdown suggestions={suggestions} activeIdx={activeIdx} setActiveIdx={setActiveIdx} onPick={pick} anchorRef={anchorRef}/>}
-        {locError && <div style={{position:'absolute',top:'calc(100% + 6px)',right:0,background:'var(--error-bg)',color:'var(--error-fg)',border:'1px solid var(--error)',borderRadius:'var(--r-sm)',padding:'6px 10px',fontSize:'var(--fs-xs)',whiteSpace:'nowrap',boxShadow:'0 2px 8px rgba(42,38,30,.12)',zIndex:1}}>{locError}</div>}
+        {open && <SuggestDropdown id="hdr-place-list" suggestions={suggestions} activeIdx={activeIdx} setActiveIdx={setActiveIdx} onPick={pick} anchorRef={anchorRef}/>}
+        {locError && <div role="alert" style={{position:'absolute',top:'calc(100% + 6px)',right:0,background:'var(--error-bg)',color:'var(--error-fg)',border:'1px solid var(--error)',borderRadius:'var(--r-sm)',padding:'6px 10px',fontSize:'var(--fs-xs)',whiteSpace:'nowrap',boxShadow:'0 2px 8px rgba(42,38,30,.12)',zIndex:1}}>{locError}</div>}
       </div>
       <button type="submit" disabled={locBusy} title="Search" aria-label="Search" className="hdr-search-btn">
         <ArrowRightIcon s={16}/>
@@ -2705,7 +3027,7 @@ const SegButton = ({active, onClick, children, disabled}) => (
 
 const A11ySection = ({title, children}) => (
   <div style={{marginBottom:22}}>
-    <h4 style={{fontSize:'var(--fs-sm)',fontWeight:700,color:'var(--text)',margin:'0 0 8px'}}>{title}</h4>
+    <h3 style={{fontFamily:'var(--font-sans)',fontSize:'var(--fs-sm)',fontWeight:700,color:'var(--text)',margin:'0 0 8px'}}>{title}</h3>
     {children}
   </div>
 );
@@ -2885,18 +3207,21 @@ const AccessibilityPanel = ({open, onClose, prefs, setPrefs, favs, readableList,
   const ra = useReadAloud(canReadAloud ? readableList : []);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const closeRef = useRef(null);
+  // Through a ref: App passes a new onClose on every render, and with it in the effect's dependencies each
+  // setting that was changed re-ran the effect and threw keyboard focus back to the close button.
+  const onCloseRef = useRef(onClose); onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
     const opener = document.activeElement;
     closeRef.current && closeRef.current.focus();
-    const onKey = e => { if (e.key === 'Escape') onClose(); };
+    const onKey = e => { if (e.key === 'Escape') onCloseRef.current(); };
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
       if (opener && opener.focus && document.contains(opener)) opener.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   useEffect(() => { if (!open) { setConfirmDelete(false); } }, [open]);
 
@@ -2923,7 +3248,7 @@ const AccessibilityPanel = ({open, onClose, prefs, setPrefs, favs, readableList,
   return (
     <div role="dialog" aria-label="Accessibility Menu" className={`a11y-panel${prefs.oversized?' big':''}`}>
       <div className="a11y-head">
-        <span>Accessibility Menu (CTRL+U)</span>
+        <h2 style={{margin:0,font:'inherit'}}>Accessibility Menu (CTRL+U)</h2>
         <button ref={closeRef} type="button" className="a11y-close" onClick={onClose} aria-label="Close accessibility menu">
           <XIcon/>
         </button>
@@ -2997,7 +3322,7 @@ const AccessibilityPanel = ({open, onClose, prefs, setPrefs, favs, readableList,
             <SegButton active={ra.rate===1.3} onClick={()=>ra.setRate(1.3)} disabled={!canReadAloud}>Faster</SegButton>
           </div>
           {ra.voices.length > 0 && (
-            <select value={ra.voiceURI} onChange={e=>ra.setVoiceURI(e.target.value)} disabled={!canReadAloud}
+            <select aria-label="Voice" value={ra.voiceURI} onChange={e=>ra.setVoiceURI(e.target.value)} disabled={!canReadAloud}
               style={{width:'100%',height:34,padding:'0 8px',borderRadius:'var(--r-sm)',border:'1px solid var(--border-strong)',background:'var(--surface)',color:'var(--text)',fontSize:'var(--fs-sm)',fontFamily:'var(--font-sans)'}}>
               <option value="">Default voice</option>
               {ra.voices.map(v => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}
@@ -3007,8 +3332,9 @@ const AccessibilityPanel = ({open, onClose, prefs, setPrefs, favs, readableList,
 
         <A11ySection title="Your data">
           <p style={{fontSize:'var(--fs-xs)',color:'var(--text-secondary)',margin:'0 0 10px'}}>
-            {favs.length} saved resource{favs.length!==1?'s':''} · preferences and favorites are stored only on this device, never uploaded anywhere.
+            {favs.length} saved resource{favs.length!==1?'s':''}. Your settings, saved resources and last searched town or ZIP code are stored only on this device.
           </p>
+          <LocationPrivacy/>
           <div style={{display:'flex',flexDirection:'column',gap:8}}>
             <button onClick={exportData} style={{padding:'9px 12px',borderRadius:'var(--r-sm)',border:'1px solid var(--border)',background:'var(--surface)',color:'var(--text)',fontSize:'var(--fs-sm)',fontWeight:600,cursor:'pointer',textAlign:'left'}}>
               ⬇ Export a copy
@@ -3019,7 +3345,7 @@ const AccessibilityPanel = ({open, onClose, prefs, setPrefs, favs, readableList,
               </button>
             ) : (
               <div style={{padding:10,borderRadius:'var(--r-sm)',border:'1px solid var(--error)',background:'var(--error-bg)'}}>
-                <p style={{fontSize:'var(--fs-xs)',color:'var(--error-fg)',margin:'0 0 8px'}}>This clears saved preferences and favorites on this device. This can’t be undone.</p>
+                <p style={{fontSize:'var(--fs-xs)',color:'var(--error-fg)',margin:'0 0 8px'}}>This clears your settings, saved resources and last searched place on this device. This can’t be undone.</p>
                 <div style={{display:'flex',gap:8}}>
                   <button onClick={()=>{onDeleteAllData();setConfirmDelete(false);}} style={{flex:1,padding:'7px 10px',borderRadius:'var(--r-sm)',border:'none',background:'var(--error)',color:'#fff',fontSize:'var(--fs-xs)',fontWeight:700,cursor:'pointer'}}>Confirm delete</button>
                   <button onClick={()=>setConfirmDelete(false)} style={{flex:1,padding:'7px 10px',borderRadius:'var(--r-sm)',border:'1px solid var(--border)',background:'var(--surface)',color:'var(--text-secondary)',fontSize:'var(--fs-xs)',cursor:'pointer'}}>Cancel</button>
@@ -3104,7 +3430,7 @@ const FEATURED_SUMMIT_MORE = [
 const FeaturedCard = ({tone, category, wide, mini, name, blurb, href, cta, logo, logoAlt, badge, badgeAlt, facts, mono, wideLogo, tile}) => {
   const tw = wideLogo ? 120 : 48;
   if (tile) return (
-  <article className={`feat-card feat-tone-${tone} tile scroll-card`} role="listitem">
+  <div className={`feat-card feat-tone-${tone} tile scroll-card`} role="listitem">
     <div className="feat-tile">
       <div className="tile-logo">
         <img src={logo} alt={logoAlt || `${name} logo`} loading="lazy"/>
@@ -3118,7 +3444,7 @@ const FeaturedCard = ({tone, category, wide, mini, name, blurb, href, cta, logo,
     <div style={{marginTop:'auto',paddingTop:4}}>
       <a className="feat-btn" href={href} target="_blank" rel="noopener noreferrer" style={{'--fb':'var(--fa)','--fbh':'var(--fa)',padding:'8px 14px',fontSize:14,minHeight:40}}>{cta} <span className="feat-arrow" aria-hidden="true">{'\u2197'}</span><span className="sr-only"> (opens in a new tab)</span></a>
     </div>
-  </article>
+  </div>
   );
   return (
   <article className={`feat-card feat-tone-${tone}${wide ? ' wide' : ''}${mini ? ' mini' : ''}`}>
@@ -3186,7 +3512,8 @@ const ScrollRow = ({children, label='Project highlights', maxW=1100}) => {
     if (!el) return;
     const card = el.querySelector('.scroll-card');
     const step = (card ? card.getBoundingClientRect().width : 260) + 18;
-    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    const still = document.body.classList.contains('reduce-motion') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    el.scrollBy({ left: dir * step, behavior: still ? 'auto' : 'smooth' });
   };
   return (
     <div className="bleed-row" style={{position:'relative',width:'100vw',marginLeft:'calc(50% - 50vw)'}}>
@@ -3194,8 +3521,8 @@ const ScrollRow = ({children, label='Project highlights', maxW=1100}) => {
         {children}
       </div>
       <div className="carousel-nav-row" style={{paddingLeft:gutter,paddingRight:gutter}}>
-        <button type="button" aria-label="Scroll left" disabled={edge.start} onClick={()=>scrollBy(-1)} className="carousel-nav"><ChevronIcon dir="left"/></button>
-        <button type="button" aria-label="Scroll right" disabled={edge.end} onClick={()=>scrollBy(1)} className="carousel-nav"><ChevronIcon dir="right"/></button>
+        <button type="button" aria-label={`Previous: ${label}`} disabled={edge.start} onClick={()=>scrollBy(-1)} className="carousel-nav"><ChevronIcon dir="left"/></button>
+        <button type="button" aria-label={`Next: ${label}`} disabled={edge.end} onClick={()=>scrollBy(1)} className="carousel-nav"><ChevronIcon dir="right"/></button>
       </div>
     </div>
   );
@@ -3222,14 +3549,20 @@ const RecreationArt = artIcon(<><path className="tn ln" d="M12 21.5a9.5 9.5 0 0 
 const SupportGroupsArt = artIcon(<><circle className="ln" cx="5.2" cy="9" r="2.3" fill="none" stroke="#1f9d8f"/><path className="ln" d="M1.5 18.5c0-2.8 1.6-4.6 3.7-4.6 1 0 1.9.4 2.6 1.1" fill="none" stroke="#1f9d8f"/><circle className="ln" cx="18.8" cy="9" r="2.3" fill="none" stroke="#8a5cd1"/><path className="ln" d="M22.5 18.5c0-2.8-1.6-4.6-3.7-4.6-1 0-1.9.4-2.6 1.1" fill="none" stroke="#8a5cd1"/><circle className="tn ln" cx="12" cy="8.2" r="3.2" fill="#fde0d3" stroke="#e0623a"/><path className="tn ln" d="M6.8 20.5c0-3.6 2.3-6 5.2-6s5.2 2.4 5.2 6z" fill="#fde0d3" stroke="#e0623a"/></>);
 const HealthcareArt = artIcon(<><path className="ln" d="M5 2.8v1.4M11 2.8v1.4M5 3.5H4.3A1.8 1.8 0 0 0 2.5 5.3v3.9a5.5 5.5 0 0 0 11 0V5.3a1.8 1.8 0 0 0-1.8-1.8H11" fill="none" stroke="#c0564b"/><path className="ln" d="M8 14.7a6 6 0 0 0 12 0v-2.6" fill="none" stroke="#1f9d8f"/><circle className="ln" cx="20" cy="10" r="2.2" fill="#d6e8fb" stroke="#2e7dd7"/><path className="ln" d="M19.5 2.5v4M17.5 4.5h4" fill="none" stroke="#e5484d"/></>);
 const EmploymentArt = artIcon(<><path className="ln" d="M9 7V5.6C9 4.7 9.7 4 10.6 4h2.8c.9 0 1.6.7 1.6 1.6V7" fill="none" stroke="#1f63b8"/><rect className="tn ln" x="3" y="7" width="18" height="13" rx="2.5" fill="#dde9f9" stroke="#1f63b8"/><path className="ln" d="M3 12c2.8 1.1 5.8 1.6 9 1.6s6.2-.5 9-1.6" fill="none" stroke="#1f63b8"/><rect x="10.4" y="11.9" width="3.2" height="3.2" rx=".9" fill="#f2a51f"/></>);
+const HomeArt = artIcon(<><path className="ln" d="M3 11.5L12 3.5l9 8" fill="none" stroke="#c0564b"/><path className="tn ln" d="M5.5 10v10.5h13V10L12 4.5z" fill="#fde0d3" stroke="#c0564b"/><rect x="10" y="14" width="4" height="6.5" rx=".8" fill="#f2a51f"/></>);
+const AdvocacyArt = artIcon(<><path className="tn ln" d="M3 10v4h3.5l8 4.5v-13l-8 4.5z" fill="#fde0d3" stroke="#e0623a"/><path className="ln" d="M7 14l1.2 5.5h2.5L9.5 15" fill="none" stroke="#e0623a"/><path className="ln" d="M18.5 9.5c1.3 1.5 1.3 3.5 0 5" fill="none" stroke="#f2a51f"/></>);
+const HouseIcon = lucideIcon(<><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 21v-7h5v7"/></>);
+const MegaphoneIcon = lucideIcon(<><path d="M3 10v4h3.5l8 4.5v-13l-8 4.5z"/><path d="M7 14l1.2 5.5h2.5L9.5 15"/><path d="M18.5 9.5c1.3 1.5 1.3 3.5 0 5"/></>);
 const POPULAR_SEARCHES = [
-  {label:'Therapy', Icon:HeartHandshakeIcon, Art:TherapyArt, tone:'therapy'},
-  {label:'Education', Icon:GraduationCapIcon, Art:EducationArt, tone:'education'},
-  {label:'Recreation', Icon:PaletteIcon, Art:RecreationArt, tone:'amber'},
-  {label:'Support Groups', Icon:UsersDuoIcon, Art:SupportGroupsArt, tone:'social'},
-  {label:'Healthcare', Icon:StethoscopeIcon, Art:HealthcareArt, tone:'medical'},
-  {label:'Employment', Icon:BriefcaseIcon, Art:EmploymentArt, tone:'blue'},
-];
+  {cat:'medical', Icon:StethoscopeIcon, Art:HealthcareArt, tone:'medical'},
+  {cat:'therapy', Icon:HeartHandshakeIcon, Art:TherapyArt, tone:'therapy'},
+  {cat:'education', Icon:GraduationCapIcon, Art:EducationArt, tone:'education'},
+  {cat:'recreation', Icon:PaletteIcon, Art:RecreationArt, tone:'amber'},
+  {cat:'family', Icon:UsersDuoIcon, Art:SupportGroupsArt, tone:'social'},
+  {cat:'home', Icon:HouseIcon, Art:HomeArt, tone:'teal'},
+  {cat:'jobs', Icon:BriefcaseIcon, Art:EmploymentArt, tone:'blue'},
+  {cat:'advocacy', Icon:MegaphoneIcon, Art:AdvocacyArt, tone:'advocacy'},
+].map(p => ({...p, label: TYPE_META[p.cat].label}));
 /* Search-box suggestions for "what are you looking for": the category names first, then common
    service terms. Every entry is matched by the same substring search the results page runs on a
    listing's name, services, description and type, so picking one never leads to a dead end. */
@@ -3276,7 +3609,7 @@ const KeywordIcon = ({term, s=22}) => {
   if (!art) return <SearchIcon s={15}/>;
   return <svg width={s} height={s} viewBox="0 0 24 24" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{art}</svg>;
 };
-const KeywordDropdown = ({items, activeIdx, setActiveIdx, onPick, anchorRef}) => {
+const KeywordDropdown = ({id, items, activeIdx, setActiveIdx, onPick, anchorRef}) => {
   const [rect, setRect] = useState(null);
   useEffect(() => {
     if (!items.length || !anchorRef.current) { setRect(null); return; }
@@ -3288,9 +3621,9 @@ const KeywordDropdown = ({items, activeIdx, setActiveIdx, onPick, anchorRef}) =>
   }, [items.length, anchorRef]);
   if (!items.length || !rect) return null;
   return ReactDOM.createPortal(
-    <div role="listbox" aria-label="Search suggestions" style={{position:'fixed',top:rect.bottom+8,left:rect.left,width:Math.max(rect.width,260),background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--r-md)',boxShadow:'0 8px 28px rgba(0,0,0,.18)',zIndex:9999,overflow:'hidden',textAlign:'left',padding:'6px 0'}}>
+    <div id={id} role="listbox" aria-label="Search suggestions" style={{position:'fixed',top:rect.bottom+8,left:rect.left,width:Math.max(rect.width,260),background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--r-md)',boxShadow:'0 8px 28px rgba(0,0,0,.18)',zIndex:9999,overflow:'hidden',textAlign:'left',padding:'6px 0'}}>
       {items.map((t,i) => (
-        <div key={t} role="option" aria-selected={i===activeIdx}
+        <div key={t} id={`${id}-${i}`} role="option" aria-selected={i===activeIdx}
           onMouseDown={e=>{e.preventDefault();onPick(t);}}
           onMouseEnter={()=>setActiveIdx(i)}
           style={{display:'flex',alignItems:'center',gap:12,padding:'10px 16px',cursor:'pointer',fontSize:'var(--fs-md)',color:'var(--text)',
@@ -3303,14 +3636,14 @@ const KeywordDropdown = ({items, activeIdx, setActiveIdx, onPick, anchorRef}) =>
   );
 };
 const TRUST_STEPS = [
-  {label:'Official source', Icon:LandmarkIcon},
-  {label:'Reviewed', Icon:SearchCheckIcon},
-  {label:'Listed', Icon:MapPinLineIcon},
+  {label:'Find a source', Icon:LandmarkIcon},
+  {label:'Add its listings', Icon:MapPinLineIcon},
+  {label:'Show the source', Icon:SearchCheckIcon},
 ];
 // The 'official' target is tenths of a percent from `python3 tools/official_share.py` (rerun after big additions).
 // The first stat's target comes from data/manifest.json's total (see Landing), not a hard-coded number.
 const TRUST_STATS = [
-  {key:'resources', Icon:ShieldCheckIcon, target:0, suffix:'+', format:v=>v.toLocaleString(), label:'verified resources'},
+  {key:'resources', Icon:MapPinLineIcon, target:0, suffix:'+', format:v=>v.toLocaleString(), label:'listings'},
   {key:'countries', Icon:GlobeIcon, target:30, suffix:'+', format:v=>String(v), label:'countries covered'},
   {key:'official', Icon:BadgeCheckIcon, target:964, suffix:'%', format:v=>(v/10).toFixed(1), label:'from official registries*'},
 ];
@@ -3350,12 +3683,33 @@ const UrgentNote = ({style}) => (
   </p>
 );
 
+/* What happens to a visitor's location, in plain words. On the landing page (folded) and in the
+   accessibility menu under "Your data". Keep it true: it describes geocode(), useMyLocation(), buildHash(),
+   the gtag setup at the top of this file and the Google map. */
+const LocationPrivacy = ({open}) => (
+  <details className="loc-privacy" open={open}>
+    <summary>How your location is used</summary>
+    <ul>
+      <li>You can type a city or ZIP code. You don’t have to share your location.</li>
+      <li>“Use my current location” reads your location only when you press it. Your browser asks you first.</li>
+      <li>Your location is rounded to about 100 meters and used in this browser tab to sort results. We have no accounts and keep no record of it.</li>
+      <li>To find a place name, we send what you type, or your location rounded to about 1 kilometer, to OpenStreetMap search services (Photon and Nominatim).</li>
+      <li>The map comes from Google Maps, so Google can see the area the map is showing.</li>
+      <li>Links to a search show a town, region or ZIP code, or a rough area. They never show your street address.</li>
+      <li>This device remembers the last town or ZIP code you searched. To remove it, open the accessibility menu and choose “Delete all my data”.</li>
+      <li>Google Analytics counts visits. We leave your search and place out of what we send it. Google may still estimate a rough area from your internet address.</li>
+    </ul>
+  </details>
+);
+
 const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMotion, total}) => {
   const [q, setQ] = useState('');
   const [kw, setKw] = useState('');
+  const [cat, setCat] = useState('');   // the pressed category button: a real filter, not a search word
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(-1);
   const [locHint, setLocHint] = useState('');
+  const locRef = useRef(null);
   const suggestions = useLocationSuggestions(open ? q : '');
   useEffect(() => { setActiveIdx(-1); }, [suggestions]);
   const anchorRef = useRef(null);
@@ -3375,25 +3729,14 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
   }, [kw]);
   useEffect(() => { setKwIdx(-1); }, [kw]);
   const pickKw = (t) => { setKw(t); setKwOpen(false); setKwIdx(-1); };
-  const pick = (s) => { setOpen(false); setLocHint(''); onSelectSuggestion(s, kw); };
+  const pick = (s) => { setOpen(false); setLocHint(''); onSelectSuggestion(s, kw, cat); };
   useEffect(() => {
-    let dead = false;
+    // Fills in the last town or ZIP searched on this device. The device's own location is never read here,
+    // even if it was allowed before: that happens only when the visitor chooses "Use my current location".
     const last = readLastLoc();
     if (last) setQ(cur => cur || last);
-    // If the visitor already allowed location for this site, refresh the city silently (no prompt).
-    // Otherwise nothing is requested until they choose "Current Location".
-    if (navigator.permissions && navigator.permissions.query && navigator.geolocation) {
-      navigator.permissions.query({name:'geolocation'}).then(st => {
-        if (st.state !== 'granted' || dead) return;
-        navigator.geolocation.getCurrentPosition(async pos => {
-          const city = await reverseGeocode(pos.coords.latitude, pos.coords.longitude);
-          if (city && !dead) { setQ(cur => (!cur || cur === last) ? city : cur); saveLastLoc(city); }
-        }, () => {}, {timeout:8000, maximumAge:600000});
-      }).catch(() => {});
-    }
-    return () => { dead = true; };
   }, []);
-  const useHere = () => { setOpen(false); setLocHint(''); onLocate(kw); };
+  const useHere = () => { setOpen(false); setLocHint(''); onLocate(kw, cat); };
   const [heroRef, heroInView] = useRevealOnce(reduceMotion);
   const [trustRef, trustInView] = useRevealOnce(reduceMotion);
   return (
@@ -3407,11 +3750,11 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
           <div className="hero-blob b4"/>
         </div>
         <div style={{position:'relative',zIndex:1,maxWidth:840,margin:'0 auto'}}>
-          <h1 style={{fontFamily:'var(--font-antonio)',fontWeight:700,fontSize:'var(--fs-hero)',letterSpacing:'0.01em',color:'var(--text)',margin:'0 0 10px',lineHeight:1.15,textWrap:'balance'}}>Find verified autism resources near you</h1>
-          <p style={{fontSize:'var(--fs-md)',color:'var(--text-muted)',margin:'0 0 26px',lineHeight:1.6,textWrap:'pretty'}}>Search trusted services, programs, and organizations that support autistic individuals and their families.</p>
+          <h1 style={{fontFamily:'var(--font-antonio)',fontWeight:700,fontSize:'var(--fs-hero)',letterSpacing:'0.01em',color:'var(--text)',margin:'0 0 10px',lineHeight:1.15,textWrap:'balance'}}>Find autism resources near you</h1>
+          <p style={{fontSize:'var(--fs-md)',color:'var(--text-muted)',margin:'0 0 26px',lineHeight:1.6,textWrap:'pretty'}}>Search services, programs, and organizations that support autistic individuals and their families.</p>
 
           <div ref={anchorRef} style={{position:'relative',textAlign:'left'}}>
-            <form onSubmit={e=>{e.preventDefault();setOpen(false);if(q.trim()){setLocHint('');onSearch(q, kw);}else{setLocHint('Enter a city or ZIP code to search near you.');}}} className="hero2-search">
+            <form onSubmit={e=>{e.preventDefault();setOpen(false);if(q.trim()){setLocHint('');onSearch(q, kw, cat);}else{setLocHint('Enter a city or ZIP code to search near you.'); locRef.current && locRef.current.focus();}}} className="hero2-search" role="search" aria-label="Search the directory">
               <div className="hero2-field" ref={kwFieldRef}>
                 <input value={kw} onChange={e=>{setKw(e.target.value);setKwOpen(true);}}
                   onFocus={()=>setKwOpen(true)} onBlur={()=>setKwOpen(false)}
@@ -3421,10 +3764,10 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
                     else if (e.key === 'Escape') { setKwOpen(false); }
                     else if (e.key === 'Enter' && kwOpen && kwIdx >= 0 && kwItems[kwIdx]) { e.preventDefault(); pickKw(kwItems[kwIdx]); }
                   }}
-                  role="combobox" aria-expanded={kwOpen && kwItems.length > 0} aria-autocomplete="list"
+                  role="combobox" aria-autocomplete="list" aria-expanded={kwOpen && kwItems.length > 0} aria-controls={kwOpen && kwItems.length > 0 ? 'kw-list' : undefined} aria-activedescendant={kwOpen && kwItems.length > 0 && kwIdx >= 0 ? `kw-list-${kwIdx}` : undefined}
                   placeholder="Therapy, education, support groups…" aria-label="What are you looking for?" autoComplete="off"/>
               </div>
-              {kwOpen && <KeywordDropdown items={kwItems} activeIdx={kwIdx} setActiveIdx={setKwIdx} onPick={pickKw} anchorRef={kwFieldRef}/>}
+              {kwOpen && <KeywordDropdown id="kw-list" items={kwItems} activeIdx={kwIdx} setActiveIdx={setKwIdx} onPick={pickKw} anchorRef={kwFieldRef}/>}
               <div className="hero2-field">
                 <input
                   value={q}
@@ -3440,28 +3783,30 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
                   }}
                   placeholder="City or ZIP code"
                   aria-label="City or ZIP code"
+                  ref={locRef} role="combobox" aria-autocomplete="list" aria-expanded={open} aria-controls={open ? 'place-list' : undefined} aria-activedescendant={open && activeIdx >= 0 ? `place-list-${activeIdx}` : undefined}
                   autoComplete="off"
                 />
                 {q && <button type="button" className="hero2-clear" aria-label="Clear location" onMouseDown={e=>{e.preventDefault();setQ('');setOpen(true);}}>&times;</button>}
               </div>
               <button type="submit" className="hero2-btn" disabled={busy} aria-label="Search"><SearchIcon s={20}/><span className="hero2-btn-label">{busy?'Searching…':'Search'}</span></button>
             </form>
-            {open && <SuggestDropdown suggestions={suggestions} activeIdx={activeIdx} setActiveIdx={setActiveIdx} onPick={pick} anchorRef={anchorRef} onLocate={useHere}/>}
+            {open && <SuggestDropdown id="place-list" suggestions={suggestions} activeIdx={activeIdx} setActiveIdx={setActiveIdx} onPick={pick} anchorRef={anchorRef} onLocate={useHere}/>}
           </div>
 
           <div style={{textAlign:'center'}}>
             <button type="button" onClick={useHere} disabled={busy} style={{marginTop:14,background:'transparent',border:'none',padding:'4px 2px',color:'var(--text-link)',fontSize:'var(--fs-sm)',fontWeight:600,cursor:busy?'wait':'pointer',display:'inline-flex',alignItems:'center',gap:6}}>
               <PinIcon s={14}/> Use my current location
             </button>
-            {locHint && <div style={{marginTop:10,color:'var(--text-secondary)',fontSize:'var(--fs-sm)'}}>{locHint}</div>}
+            <LocationPrivacy/>
+            <div role="status">{locHint && <div style={{marginTop:10,color:'var(--text-secondary)',fontSize:'var(--fs-sm)'}}>{locHint}</div>}</div>
             {error && <div role="alert" style={{marginTop:10,color:'var(--error-fg)',fontSize:'var(--fs-sm)'}}>{error}</div>}
 
             <div role="group" aria-labelledby="browse-cat-label" className="browse-cats">
               <span id="browse-cat-label" style={{fontSize:'var(--fs-sm)',fontWeight:700,color:'var(--text-secondary)'}}>Browse by category:</span>
               <div style={{display:'contents'}}>
-                {POPULAR_SEARCHES.map(({label, Icon, Art, tone}) => {
-                  const on = kw.trim().toLowerCase() === label.toLowerCase();
-                  return <button key={label} type="button" className={`hero2-chip pc pc-${tone}${on ? ' on' : ''}`} aria-pressed={on} onClick={()=>setKw(on ? '' : label)}><span className="cat-art"><Art/></span><span className="cat-line"><Icon s={14}/></span>{label}</button>;
+                {POPULAR_SEARCHES.map(({cat: c, label, Icon, Art, tone}) => {
+                  const on = cat === c;
+                  return <button key={label} type="button" className={`hero2-chip pc pc-${tone}${on ? ' on' : ''}`} aria-pressed={on} onClick={()=>setCat(on ? '' : c)}><span className="cat-art"><Art/></span><span className="cat-line"><Icon s={14}/></span>{label}</button>;
                 })}
               </div>
             </div>
@@ -3470,12 +3815,13 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
         </div>
       </section>
       <section ref={trustRef} className={`fade-up${trustInView ? ' in-view' : ''}`} style={{maxWidth:980,margin:'56px auto',padding:'0 24px',textAlign:'center'}}>
-        <SectionHeader eyebrow="Our verification standard" title="Every listing comes from a verified source" style={{marginBottom:'var(--sp-3)'}}/>
+        <SectionHeader eyebrow="Our sources" title="Every listing names its source" style={{marginBottom:'var(--sp-3)'}}/>
         <p style={{fontSize:'var(--fs-md)',color:'var(--text-secondary)',margin:'0 auto 32px',maxWidth:'78ch',lineHeight:1.7,textWrap:'pretty'}}>
           On open mapping platforms, anyone can add or edit a listing. This directory does not
-          allow that. Each resource is drawn from an official source, such as a government
-          registry, a national health or disability database, or an organization's published
-          records. Sources that cannot be verified are not included.
+          allow that. Most listings are copied from official registries. The rest come mainly from
+          directories published by nonprofits, plus a small list we put together ourselves.
+          We have not checked every listing one by one. Open a listing to see where it comes from, which
+          area it serves and when it was last checked. If we do not know, it says so.
         </p>
         <div style={{display:'flex',alignItems:'flex-start',justifyContent:'center',margin:'0 auto 36px',maxWidth:460}}>
           {TRUST_STEPS.map((s,i) => (
@@ -3493,8 +3839,8 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
         </div>
         <p style={{fontSize:'var(--fs-xs)',color:'var(--text-muted)',margin:'20px auto 0',maxWidth:'96ch',lineHeight:1.5,textWrap:'pretty'}}>
           *{(OFFICIAL_SHARE/10).toFixed(1)}% of listings come from official registries, including the US NPI Registry, the UK Care
-          Quality Commission, and France&rsquo;s national association registry. The other {((1000 - OFFICIAL_SHARE)/10).toFixed(1)}% come from the
-          published directories of national nonprofits such as Best Buddies, The Arc, and Special Olympics.
+          Quality Commission, and France&rsquo;s national association registry. The other {((1000 - OFFICIAL_SHARE)/10).toFixed(1)}% come mainly from the
+          published directories of nonprofits such as Best Buddies, The Arc, and Special Olympics.
         </p>
       </section>
       <div style={{overflowX:'clip'}}><section style={{maxWidth:1500,margin:'56px auto',padding:'0 24px'}}>
@@ -3516,7 +3862,7 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
         <div style={{maxWidth:1100,margin:'0 auto',padding:'56px 24px 48px'}}>
         <SectionHeader eyebrow="Learn more" title="Autism info" subtitle="A short introduction to autism — what it is and how to support autistic individuals in your community."/>
         <div style={{maxWidth:600,margin:'0 auto'}}><div style={{position:'relative',width:'100%',paddingBottom:'56.25%',height:0,borderRadius:'var(--r-md)',overflow:'hidden',boxShadow:'var(--shadow-md)',border:'1px solid var(--border)'}}>
-          <iframe src="https://www.youtube.com/embed/N6Xw5M0fzRo" title="Autism Info" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',border:'none'}}/>
+          <iframe src="https://www.youtube.com/embed/N6Xw5M0fzRo" title="Autism Info" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',border:'none'}}/>
         </div></div>
         <div style={{textAlign:'center',marginTop:12}}>
           <a href="https://www.youtube.com/watch?v=N6Xw5M0fzRo" target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',gap:8,color:'var(--text-link)',textDecoration:'underline',fontWeight:600,fontSize:'var(--fs-sm)'}}>Watch on YouTube ↗</a>
@@ -3570,7 +3916,7 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
 const PER_PAGE = 10;
 
 /* ─── Pager ──────────────────────────────────────────────────── */
-const Pager = ({page, totalPages, setPage}) => {
+const Pager = ({page, totalPages, setPage, reduceMotion}) => {
   const [jump, setJump] = useState('');
   const rootRef = useRef(null);
   const [announce, setAnnounce] = useState('');
@@ -3584,8 +3930,11 @@ const Pager = ({page, totalPages, setPage}) => {
     const next = Math.max(0, Math.min(totalPages - 1, p));
     setPage(next);
     const root = rootRef.current && rootRef.current.closest('[data-scroll-root]');
-    if (root) root.scrollTo({top: 0, behavior: 'smooth'});
-    else window.scrollTo({top: 0, behavior: 'smooth'});
+    const behavior = reduceMotion ? 'auto' : 'smooth';
+    if (root) root.scrollTo({top: 0, behavior});
+    else window.scrollTo({top: 0, behavior});
+    const h = document.querySelector('[data-results-heading]');   // so Tab continues from the top of the new page
+    h && h.focus({preventScroll: true});
     setAnnounce(`Showing page ${next + 1} of ${totalPages}`);
   };
   // Build a windowed list of page numbers with ellipses for large ranges
@@ -3605,14 +3954,14 @@ const Pager = ({page, totalPages, setPage}) => {
     cursor: disabled ? 'default' : 'pointer', opacity: disabled ? .5 : 1,
   });
   return (
-    <div ref={rootRef} style={{display:'flex',alignItems:'center',justifyContent:'center',gap:6,flexWrap:'wrap',marginTop:28,paddingTop:20,borderTop:'1px solid var(--divider)'}}>
+    <nav ref={rootRef} aria-label="Pages of results" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:6,flexWrap:'wrap',marginTop:28,paddingTop:20,borderTop:'1px solid var(--divider)'}}>
       <div aria-live="polite" className="sr-only">{announce}</div>
-      <button onClick={()=>go(page-1)} disabled={page===0} style={btn(false, page===0)}>‹ Prev</button>
+      <button onClick={()=>go(page-1)} disabled={page===0} aria-label="Previous page" style={btn(false, page===0)}>‹ Prev</button>
       {nums.map((n,i)=> n === '…'
         ? <span key={'e'+i} style={{padding:'0 4px',color:'var(--text-muted)'}}>…</span>
-        : <button key={n} onClick={()=>go(n)} style={btn(n===page, false)}>{n+1}</button>
+        : <button key={n} onClick={()=>go(n)} aria-label={`Page ${n+1}`} aria-current={n===page ? 'page' : undefined} style={btn(n===page, false)}>{n+1}</button>
       )}
-      <button onClick={()=>go(page+1)} disabled={page===totalPages-1} style={btn(false, page===totalPages-1)}>Next ›</button>
+      <button onClick={()=>go(page+1)} disabled={page===totalPages-1} aria-label="Next page" style={btn(false, page===totalPages-1)}>Next ›</button>
       {/* Jump straight to any page number */}
       <form onSubmit={e=>{ e.preventDefault(); submitJump(); }}
         style={{display:'inline-flex',alignItems:'center',gap:6,marginLeft:10}}>
@@ -3623,7 +3972,7 @@ const Pager = ({page, totalPages, setPage}) => {
           style={{width:74,height:36,padding:'0 10px',borderRadius:'var(--r-sm)',border:'1px solid var(--border-strong)',background:'var(--surface)',color:'var(--text)',fontFamily:'var(--font-sans)',fontSize:'var(--fs-sm)',textAlign:'center'}}/>
         <button type="submit" disabled={jump===''} style={{...btn(false, jump===''),fontWeight:600}}>Go</button>
       </form>
-    </div>
+    </nav>
   );
 };
 
@@ -3668,7 +4017,7 @@ function useHeaderHeight() {
    reserves its height) so stepping between results doesn't make the whole sheet jump. */
 const MobilePinPreview = ({group, idx, total, onPrev, onNext, onOpen}) => {
   const first = group[0];
-  const t = TYPE_META[first.type] || TYPE_META.general_support;
+  const t = TYPE_META[first.type] || TYPE_META.community;
   const many = group.length > 1;
   const name = many ? (first.facility_name || `${group.length} Resources at This Address`) : first.name;
   // A live region announces the actual new selection on every change; the Prev/Next buttons keep
@@ -3681,11 +4030,12 @@ const MobilePinPreview = ({group, idx, total, onPrev, onNext, onOpen}) => {
   return (
     <div role="region" aria-label={`Selected result, ${idx + 1} of ${total}`} style={{margin:'0 12px 12px',border:'1px solid var(--border)',borderRadius:'var(--r-md)',padding:12,display:'flex',gap:10,alignItems:'flex-start',background:'var(--surface)'}}>
       <div ref={announceRef} aria-live="polite" className="sr-only"/>
+      <h2 className="sr-only">Selected result</h2>
       <CardThumb fg={t.fg} badge={idx + 1} badgeBg="var(--pin-fill)" badgeColor="var(--pin-fill-on)" grid={!many} size={56}/>
       <div style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',gap:3}}>
         <h3 style={{...CARD_TITLE,fontSize:'var(--fs-md)',minHeight:'2.5em',...CLAMP(2)}}>{many ? name : <ListingLink r={first} onOpen={onOpen}/>}</h3>
         <div style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap',fontSize:'var(--fs-xs)',fontWeight:600,color:'var(--text)'}}>
-          <TypePill type={first.type} small/>
+          <TypePill type={catsOf(first)[0]} small/>
           {first.distance != null && <span>{first.distance.toFixed(1)} mi</span>}
           {total > 1 && <span style={{color:'var(--text-muted)'}}>· {idx + 1} of {total}</span>}
         </div>
@@ -3704,12 +4054,15 @@ const MobilePinPreview = ({group, idx, total, onPrev, onNext, onOpen}) => {
   );
 };
 
-/* No-results equivalent of MobilePinPreview, docked in the same spot in the collapsed sheet so a
-   "0 resources" search isn't silently invisible in map view. */
-const MobileNoResults = () => (
-  <div role="region" aria-label="No results" style={{margin:'0 12px 12px',border:'1px solid var(--border)',borderRadius:'var(--r-md)',padding:16,textAlign:'center',color:'var(--text-muted)'}}>
-    <div style={{fontSize:'var(--fs-md)',fontWeight:700,color:'var(--text)'}}>No results found</div>
-    <div style={{fontSize:'var(--fs-sm)',marginTop:4}}>Try widening the distance or clearing filters</div>
+/* Shown when nothing on the map matches: what the search was, and buttons that fix it in one tap. Used in
+   the list, and docked in the phone's collapsed sheet (`docked`) so map view isn't silently empty. */
+const NoResults = ({title, detail, actions, docked}) => (
+  <div role="region" aria-label="No results" className={`no-results${docked ? ' docked' : ''}`}>
+    <h2>{title}</h2>
+    {detail && <p>{detail}</p>}
+    <div className="no-results-actions">
+      {actions.map((a, i) => <button key={a.key} type="button" className={i === 0 ? 'btn-primary' : 'btn-secondary'} onClick={a.run}>{a.label}</button>)}
+    </div>
   </div>
 );
 
@@ -3881,7 +4234,7 @@ const MobileMapSheet = ({groups, listContent, noResults, coords, radius, themeKe
       <MapPanel groups={groups} active={activeId} onHover={setActiveId} center={coords} radiusMi={radius} themeKey={themeKey} contrast={contrast} mobileFull sheetState={sheetState} bottomInset={Math.max(0, peekH - 16)}/>
       <div style={{position:'absolute',left:0,right:0,top:0,bottom:0,zIndex:5,background:'var(--surface)',borderRadius:'var(--r-md) var(--r-md) 0 0',boxShadow:'0 -6px 24px rgba(0,0,0,.18)',display:'flex',flexDirection:'column',
           transform:`translateY(${offset}px)`, transition: (dragOffset == null && measured && !reduceMotion) ? 'transform var(--dur-base) var(--ease-out)' : 'none'}}>
-        <h1 id="msheet-heading" className="sr-only">{heading}</h1>
+        <h1 id="msheet-heading" data-results-heading tabIndex={-1} className="sr-only">{heading}</h1>
         <div ref={peekRef} style={{flexShrink:0}}>
           <button type="button" onClick={onHeaderClick}
             onPointerDown={onHeaderPointerDown} onPointerMove={onHeaderPointerMove} onPointerUp={onHeaderPointerUp} onPointerCancel={onHeaderPointerUp}
@@ -3903,7 +4256,7 @@ const MobileMapSheet = ({groups, listContent, noResults, coords, radius, themeKe
               {activeGroupIdx !== -1
                 ? <MobilePinPreview group={groups[activeGroupIdx]} idx={activeGroupIdx} total={groups.length}
                     onPrev={()=>stepPreview(-1)} onNext={()=>stepPreview(1)} onOpen={onOpen}/>
-                : <MobileNoResults/>
+                : <NoResults docked {...noResults}/>
               }
             </div>
           )}
@@ -3926,7 +4279,7 @@ const CITY_BUILDINGS = [
   [8,138,38,54,28], [73,140,44,52,44], [143,138,50,24,34], [143,168,50,24,22],
 ];
 
-const CityLoader = ({note}) => (
+const CityLoader = ({title, note}) => (
   <div className="city-loader" role="status" aria-live="polite">
     <div className="city-stage" aria-hidden="true">
       <svg className="city-tile" viewBox="0 0 200 200">
@@ -3955,18 +4308,46 @@ const CityLoader = ({note}) => (
         </g>
       </svg>
     </div>
-    <div style={{fontSize:'var(--fs-lg)',fontWeight:700,color:'var(--text)'}}>Loading the directory…</div>
+    <div style={{fontSize:'var(--fs-lg)',fontWeight:700,color:'var(--text)'}}>{title || 'Loading the directory…'}</div>
     <div style={{fontSize:'var(--fs-sm)',marginTop:6}}>{note || 'Fetching resources for this area — just a moment.'}</div>
   </div>
 );
 
-// How many "Available nationwide & virtual" listings show at first, and per "Show more".
-const NATIONAL_STEP = 20;
+/* Listings that aren't a point on the map, under the last page of results: national, multi-state and online
+   services first, then organizations whose address couldn't be mapped. They were one section before, which
+   called all of them "available nationwide & virtual" -- wrong for most (see serviceScope). */
+const PlacelessSection = ({id, title, intro, items, first, step = 20, cardProps}) => {
+  const [count, setCount] = useState(first);
+  useEffect(() => { setCount(first); }, [items]);
+  // "Show more" moves keyboard focus to the first newly shown listing, so focus isn't lost
+  // when the button disappears after the last batch.
+  const listRef = useRef(null), focusIdx = useRef(null);
+  useEffect(() => {
+    if (focusIdx.current == null || !listRef.current) return;
+    const link = listRef.current.querySelectorAll('.card-title-link')[focusIdx.current];
+    focusIdx.current = null;
+    link && link.focus();
+  }, [count]);
+  if (!items.length) return null;
+  const left = items.length - count;
+  return (
+    <section ref={listRef} aria-labelledby={id} style={{marginTop:24,borderTop:'1px solid var(--divider)',paddingTop:18}}>
+      <h2 id={id} style={{fontFamily:'var(--font-sans)',fontSize:'var(--fs-md)',fontWeight:700,color:'var(--text)',margin:'0 0 4px'}}>{title} ({items.length.toLocaleString()})</h2>
+      <p style={{fontSize:'var(--fs-xs)',lineHeight:1.5,color:'var(--text-muted)',margin:'0 0 14px'}}>{intro}</p>
+      {items.slice(0, count).map(r => <ResourceCard key={r.id} r={r} {...cardProps(r)}/>)}
+      {left > 0 && (
+        <button type="button" className="btn-secondary" style={{marginTop:14}} onClick={()=>{ focusIdx.current = count; setCount(n => n + step); }}>
+          Show {Math.min(step, left)} more<span className="sr-only"> from {title}</span> ({left.toLocaleString()} left)
+        </button>
+      )}
+    </section>
+  );
+};
 
 /* Category, radius and the phone map/list view live in App (they're part of the shareable URL);
    the radius defaults to DEFAULT_RADIUS (not "Any distance") so "N resources within 10 mi" means
    something from the first search. */
-const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeFilter, radius, setRadius, sheetState, setSheetState, favIds, onFav, onOpen, onHome, themeKey, contrast, onVisibleChange, reduceMotion}) => {
+const Results = ({ALL, loadNote, coords, locLabel, keyword, setKeyword, typeFilter, setTypeFilter, radius, setRadius, sheetState, setSheetState, favIds, onFav, onOpen, onHome, themeKey, contrast, onVisibleChange, reduceMotion}) => {
   const [specialty, setSpecialty] = useState('');
   const [sortBy, setSortBy] = useState('distance');
   // Two separate ids, not one: `activeId` is the desktop transient hover highlight (set by
@@ -3989,16 +4370,18 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
   useEffect(() => { setPage(0); }, [typeFilter, specialty, radius, keyword, coords, selSug, sortBy]);
 
   const kw = keyword.trim().toLowerCase();
-  const matchKwType = r =>
+  const inRadius = r => radius == null || (r.distance != null && r.distance <= radius);
+  const matchKw = r =>
     (!kw
       || r.name.toLowerCase().includes(kw)
       || (r.services||[]).join(' ').toLowerCase().includes(kw)
       || (r.description||'').toLowerCase().includes(kw)
-      || (TYPE_META[r.type] ? TYPE_META[r.type].label.toLowerCase().includes(kw) : false)) &&
-    (!typeFilter || r.type === typeFilter) &&
-    (!specialty || (r.services||[]).includes(specialty));
+      || catsOf(r).some(c => TYPE_META[c].label.toLowerCase().includes(kw)));
+  const matchFilters = r =>
+    (!typeFilter || inCategory(r, typeFilter)) &&
+    (!specialty || (r.services||[]).includes(specialty)) && matchSug(r);
 
-  const matchSug = r => {
+  function matchSug(r) {
     if (selSug.length === 0) return true;
     const svc = (r.services||[]).join(' ').toLowerCase();
     const sg = r.suggested || {};
@@ -4014,35 +4397,75 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
       if (s === 'Wheelchair Accessible')       return sg.wheelchair_accessible || /wheelchair|magical bridge|ada accessible/.test(svc);
       return true;
     });
-  };
+  }
 
   const loading = !ALL;
 
-  // Located resources (mapped, distance-filtered) vs. placeless nationwide/virtual ones
+  // Located resources (mapped, distance-filtered) vs. placeless ones, which are split by what is known about
+  // the area they serve: `wide` = national, multi-state or online; `unmapped` = no usable address.
   // Memoized: this filters, measures and sorts the whole directory (100k+ entries), so it must not re-run when only the
   // hovered/active result changes -- it used to, on every pin or card hover, which was the highlight lag.
-  const { filtered, national } = useMemo(() => {
+  const { filtered, wide, unmapped } = useMemo(() => {
     const local = loading ? [] : ALL.filter(r => !r.placeless).map(r => ({...r, distance: coords ? haversine(coords, r.coordinates) : null}));
     if (sortBy === 'name') local.sort((a,b)=>a.name.localeCompare(b.name));
     else if (coords) local.sort((a,b)=>(a.distance ?? 1e9)-(b.distance ?? 1e9));
+    const wide = [], unmapped = [];
+    (loading ? [] : ALL).forEach(r => {
+      if (r.placeless && matchKw(r) && matchFilters(r)) (serviceScope(r).kind === 'unmapped' ? unmapped : wide).push(r);
+    });
     return {
-      filtered: local.filter(r => matchKwType(r) && matchSug(r) && (radius == null || (r.distance != null && r.distance <= radius))),
-      national: loading ? [] : ALL.filter(r => r.placeless && matchKwType(r) && matchSug(r)),
+      filtered: local.filter(r => matchKw(r) && matchFilters(r) && inRadius(r)), wide, unmapped,
     };
   }, [ALL, coords, sortBy, kw, typeFilter, specialty, selSug, radius]);
-  // Nationwide & virtual listings come only from the regions this search loaded, and show 20 at a time.
-  const [natShown, setNatShown] = useState(NATIONAL_STEP);
-  useEffect(() => { setNatShown(NATIONAL_STEP); }, [national]);
-  // "Show more" moves keyboard focus to the first newly shown listing, so focus isn't lost
-  // when the button disappears after the last batch.
-  const natListRef = useRef(null), natFocusIdx = useRef(null);
-  const showMoreNational = () => { natFocusIdx.current = natShown; setNatShown(n => n + NATIONAL_STEP); };
+
+  /* Empty results, fixed in one tap. Each button says what it will do, and one that would still leave the
+     list empty isn't offered. Widening goes straight to the first distance with a match; when nothing in the
+     regions loaded so far matches, it keeps stepping out (loading more regions) up to the widest one. */
+  const clearFilters = () => { setTypeFilter(''); setSpecialty(''); setSelSug([]); };
+  const clearAll = () => { clearFilters(); setKeyword(''); setRadius(clearedRadius(radius)); };
+  const filterCount = (typeFilter ? 1 : 0) + (specialty ? 1 : 0) + selSug.length;
+  const [widening, setWidening] = useState(false);
+  const wantFocus = useRef(false);   // the tapped button disappears, so focus goes to the results heading
+  const nextRadius = radius == null ? null : RADII.find(mi => mi > radius) || null;
+  const rescue = useMemo(() => {
+    if (loading || filtered.length || !coords) return null;
+    const near = [], out = { noFilters: 0, noKw: 0, nothing: 0, radius: null };
+    ALL.forEach(r => {
+      if (r.placeless) return;
+      const dist = haversine(coords, r.coordinates), k = matchKw(r), f = matchFilters(r);
+      if (radius == null || dist <= radius) { if (k) out.noFilters++; if (f) out.noKw++; out.nothing++; }
+      else if (k && f) near.push(dist);
+    });
+    if (near.length) { const min = near.reduce((a, b) => Math.min(a, b)); out.radius = RADII.find(mi => mi >= min) || null; }
+    return out;
+  }, [ALL, filtered, coords]);
+  const act = fn => () => { wantFocus.current = true; fn(); };
+  const plural = n => `${n.toLocaleString()} result${n !== 1 ? 's' : ''}`;
+  const actions = [];
+  if (rescue) {
+    if (nextRadius) actions.push(rescue.radius
+      ? { key:'widen', label:`Search within ${rescue.radius} miles`, run: act(() => setRadius(rescue.radius)) }
+      : { key:'widen', label:'Search a wider area', run: act(() => { setWidening(true); setRadius(nextRadius); }) });
+    if (filterCount && rescue.noFilters) actions.push({ key:'filters', label:`Clear filters (${plural(rescue.noFilters)})`, run: act(clearFilters) });
+    if (kw && rescue.noKw) actions.push({ key:'kw', label:`Clear “${keyword.trim()}” (${plural(rescue.noKw)})`, run: act(() => setKeyword('')) });
+    if (filterCount && kw && !rescue.noFilters && !rescue.noKw && rescue.nothing) actions.push({ key:'all', label:`Clear search word and filters (${plural(rescue.nothing)})`, run: act(() => { clearFilters(); setKeyword(''); }) });
+    if (radius != null && !nextRadius) {
+      if ((filterCount || kw) && !actions.length) actions.push({ key:'all', label:'Clear search word and filters', run: act(clearAll) });
+      actions.push({ key:'any', label:'Search any distance (large download)', run: act(() => setRadius(null)) });
+    }
+    if (radius == null && !actions.length && (filterCount || kw)) actions.push({ key:'all', label:'Clear search word and filters', run: act(clearAll) });
+  }
   useEffect(() => {
-    if (natFocusIdx.current == null || !natListRef.current) return;
-    const link = natListRef.current.querySelectorAll('.card-title-link')[natFocusIdx.current];
-    natFocusIdx.current = null;
-    link && link.focus();
-  }, [natShown]);
+    if (!widening || loading) return;
+    if (filtered.length || !nextRadius) { setWidening(false); return; }
+    setRadius(rescue && rescue.radius ? rescue.radius : nextRadius);
+  }, [widening, loading, filtered, radius]);
+  useEffect(() => {
+    if (!wantFocus.current || loading || widening) return;
+    wantFocus.current = false;
+    const h = document.querySelector('[data-results-heading]');
+    h && h.focus({ preventScroll: true });
+  });
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const safePage = Math.min(page, totalPages - 1);
   const start = safePage * PER_PAGE;
@@ -4066,7 +4489,7 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
     if (!onVisibleChange) return;
     onVisibleChange(groups.map(g => {
       const first = g[0];
-      const t = TYPE_META[first.type] || TYPE_META.general_support;
+      const t = TYPE_META[first.type] || TYPE_META.community;
       return {
         label: g.length > 1 ? (first.facility_name || `${g.length} resources at this address`) : first.name,
         type: t.label,
@@ -4076,45 +4499,41 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
     }));
   }, [groupsKey, onVisibleChange]);
 
-  if (loading) {
-    return (
-      <div style={{maxWidth:2400,margin:'0 auto',padding:'96px 24px',textAlign:'center',color:'var(--text-muted)'}}>
-        <CityLoader note={loadNote}/>
-      </div>
-    );
-  }
+  // Only the results area shows the loading picture. The filters stay in place: replacing the whole page
+  // closed an open filter pop-up and dropped keyboard focus every time a distance needed more regions.
+  const busy = loading || widening;   // no flashes of "nothing matched" between widening steps
+  const loader = <div style={{padding:'72px 24px',textAlign:'center',color:'var(--text-muted)'}}><CityLoader note={loadNote}/></div>;
 
-  const noResults = shown.length === 0 && national.length === 0;
-  const listContent = noResults ? (
-    <div style={{textAlign:'center',padding:'64px 0',color:'var(--text-muted)'}}>
-      <div style={{fontSize:'var(--fs-2xl)',marginBottom:10}} aria-hidden="true">🔍</div>
-      <div style={{fontSize:'var(--fs-lg)',fontWeight:700,color:'var(--text)'}}>No results found</div>
-      <div style={{fontSize:'var(--fs-sm)',marginTop:6}}>Try widening the distance or clearing filters</div>
-    </div>
-  ) : (
+  // "12 therapy resources for “ABA” within 10 mi of Irvine, CA": the whole search in one line.
+  const typeWord = typeFilter ? TYPE_META[typeFilter].label.toLowerCase() + ' ' : '';
+  const what = n => `${n.toLocaleString()} ${typeWord}resource${n !== 1 ? 's' : ''}${kw ? ` for “${keyword.trim()}”` : ''}`;
+  const where = radius != null ? `within ${radius} mi of ${locLabel}` : `near ${locLabel}`;
+  const summary = `${what(filtered.length)} ${where}`;
+  const extra = [specialty, ...selSug].filter(Boolean);
+
+  const noResults = filtered.length === 0 && {
+    title: 'Nothing matched this search',   // the heading above already says what the search was
+    detail: `${extra.length ? `Also filtered by: ${extra.join(', ')}. ` : ''}${actions.length ? 'You can try:' : ''}`,
+    actions,
+  };
+  const cardProps = r => ({ fav: favIds.has(r.id), onFav, active: curId === r.id, onHover: setCurId, onOpen, compact: isMobile });
+  const listContent = (
     <React.Fragment>
+      {noResults ? <NoResults {...noResults}/> : <h2 className="sr-only">Results on the map</h2>}
       {groups.map((g,i)=>(
         g.length > 1
           ? <GroupedResourceCard key={'g'+g[0].id} group={g} idx={i} active={g.some(x=>x.id===curId)} onHover={setCurId} onOpen={onOpen} compact={isMobile}/>
           : <ResourceCard key={g[0].id} r={g[0]} idx={i} fav={favIds.has(g[0].id)} onFav={onFav} active={curId===g[0].id} onHover={setCurId} onOpen={onOpen} compact={isMobile}/>
       ))}
       {totalPages > 1 && (
-        <Pager page={safePage} totalPages={totalPages} setPage={setPage}/>
+        <Pager page={safePage} totalPages={totalPages} setPage={setPage} reduceMotion={reduceMotion}/>
       )}
-      {onLastPage && national.length > 0 && (
-        <section ref={natListRef} aria-labelledby="national-heading" style={{marginTop:24,borderTop:'1px solid var(--divider)',paddingTop:18}}>
-          <h3 id="national-heading" style={{fontSize:'var(--fs-md)',fontWeight:700,color:'var(--text)',margin:'0 0 4px'}}>Available nationwide &amp; virtual</h3>
-          <p style={{fontSize:'var(--fs-xs)',color:'var(--text-muted)',margin:'0 0 14px'}}>{national.length.toLocaleString()} service{national.length!==1?'s':''} with no fixed location that you can reach from anywhere{national.length > natShown ? ` — showing ${natShown.toLocaleString()}` : ''}.</p>
-          {national.slice(0, natShown).map((r,i)=>(
-            <ResourceCard key={r.id} r={r} idx={filtered.length+i} fav={favIds.has(r.id)} onFav={onFav} active={curId===r.id} onHover={setCurId} onOpen={onOpen} compact={isMobile}/>
-          ))}
-          {national.length > natShown && (
-            <button type="button" className="btn-secondary" style={{marginTop:14}} onClick={showMoreNational}>
-              Show {Math.min(NATIONAL_STEP, national.length - natShown)} more ({(national.length - natShown).toLocaleString()} left)
-            </button>
-          )}
-        </section>
-      )}
+      {onLastPage && (<>
+        <PlacelessSection id="wide-heading" title="National, multi-state and online services" items={wide} first={20} cardProps={cardProps}
+          intro="These are not tied to one address. Some cover only certain states. The label on each one shows what we know about its area."/>
+        <PlacelessSection id="unmapped-heading" title="Not on the map" items={unmapped} first={5} cardProps={cardProps}
+          intro={`We could not place these on the map. They may be far from ${locLabel}, so check where they are before you contact them.`}/>
+      </>)}
       {isMobile && <UrgentNote style={{marginTop:20}}/>}
     </React.Fragment>
   );
@@ -4123,7 +4542,7 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
   // count/sort summary (that moved to its own row, `resultsSummary` below) or a keyword box
   // (that's the header's job now), so there's nothing left that needs to differ by size.
   const filterBar = (
-    <FilterBar resultCount={filtered.length} typeFilter={typeFilter} setTypeFilter={setTypeFilter} specialty={specialty} setSpecialty={setSpecialty} radius={radius} setRadius={setRadius} selSug={selSug} toggleSug={toggleSug} clearSug={()=>setSelSug([])} compact={isMobile}/>
+    <FilterBar keyword={keyword} setKeyword={setKeyword} clearAll={clearAll} summary={busy ? '' : summary} resultCount={busy ? null : filtered.length} typeFilter={typeFilter} setTypeFilter={setTypeFilter} specialty={specialty} setSpecialty={setSpecialty} radius={radius} setRadius={setRadius} selSug={selSug} toggleSug={toggleSug} compact={isMobile}/>
   );
   // Desktop-only summary row: left-aligned count/location line plus a sort control, replacing
   // the old right-aligned, un-comma-formatted heading crammed into the end of the filter bar.
@@ -4131,9 +4550,7 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:10,margin:'14px 0 10px'}}>
       <div>
         {/* The page's one h1, like the big directories' "Autism therapists in Irvine, CA". */}
-        <h1 style={{margin:0,fontFamily:'var(--font-sans)',fontSize:'var(--fs-md)',fontWeight:700,lineHeight:1.4,color:'var(--text)'}}>
-          {filtered.length.toLocaleString()} resource{filtered.length!==1?'s':''}{radius!=null?` within ${radius} mi of ${locLabel}`:` near ${locLabel}`}
-        </h1>
+        <h1 data-results-heading tabIndex={-1} style={{margin:0,fontFamily:'var(--font-sans)',fontSize:'var(--fs-md)',fontWeight:700,lineHeight:1.4,color:'var(--text)'}}>{summary}</h1>
         {filtered.length > 0 && <div style={{fontSize:'var(--fs-xs)',color:'var(--text-muted)',marginTop:2}}>Showing {start+1}–{start+shown.length}</div>}
         <UrgentNote style={{marginTop:4}}/>
       </div>
@@ -4151,7 +4568,6 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
       )}
     </div>
   );
-  const sheetHeading = `${filtered.length.toLocaleString()} resource${filtered.length!==1?'s':''}${radius!=null?` within ${radius} mi`:''} near ${locLabel}`;
   const sheetSubheading = `${coords ? 'Sorted by distance' : 'Browse all'}${filtered.length > 0 ? ` · showing ${start + 1}–${start + shown.length}` : ''}`;
 
   // Mobile: a fixed, viewport-filling column (header height to the bottom of the screen, no
@@ -4168,8 +4584,8 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
       <div style={{position:'fixed',top:headerH,left:0,right:0,bottom:0,zIndex:100,display:'flex',flexDirection:'column',background:'var(--bg)',overflow:'hidden'}}>
         <div style={{padding:'10px 16px',flexShrink:0}}>{filterBar}</div>
         <div style={{flex:'1 1 auto',minHeight:0}}>
-          <MobileMapSheet groups={groups} listContent={listContent} noResults={noResults} coords={coords} radius={radius} themeKey={themeKey} contrast={contrast}
-            activeId={curId} setActiveId={setCurId} sheetState={sheetState} setSheetState={setSheetState} heading={sheetHeading} subheading={sheetSubheading} reduceMotion={reduceMotion} onOpen={onOpen}/>
+          {busy ? loader : <MobileMapSheet groups={groups} listContent={listContent} noResults={noResults} coords={coords} radius={radius} themeKey={themeKey} contrast={contrast}
+            activeId={curId} setActiveId={setCurId} sheetState={sheetState} setSheetState={setSheetState} heading={summary} subheading={sheetSubheading} reduceMotion={reduceMotion} onOpen={onOpen}/>}
         </div>
       </div>
     );
@@ -4189,6 +4605,7 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
         <span style={{marginLeft:'auto'}}>Questions or feedback? <a href={`mailto:${CONTACT_EMAIL}`} style={{color:'var(--text-link)',fontWeight:600,textDecoration:'underline'}}>{CONTACT_EMAIL}</a></span>
       </div>
       {filterBar}
+      {busy ? loader : <>
       {resultsSummary}
       <div style={{display:'flex',gap:20,alignItems:'flex-start',flexWrap:'wrap'}}>
         <div style={{flex:'3 1 480px',minWidth:320}}>{listContent}</div>
@@ -4196,13 +4613,16 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, typeFilter, setTypeF
           <MapPanel groups={groups} active={curId} onHover={setCurId} center={coords} radiusMi={radius} themeKey={themeKey} contrast={contrast}/>
         </div>
       </div>
+      </>}
     </div>
   );
 };
 
 /* ─── App ────────────────────────────────────────────────────── */
+const HOME_TITLE = document.title;
 function App() {
   const manifest = useManifest();
+  const listingInfo = useListingInfo();
   const [prefs, setPrefs] = useState(loadPrefs);
   const [systemDark, setSystemDark] = useState(() => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   const [systemReducedMotion, setSystemReducedMotion] = useState(() => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -4214,14 +4634,18 @@ function App() {
   const toggleSaved = () => { setSavedOpen(o => !o); setA11yOpenRaw(false); };
   // Everything in the shareable URL starts from the hash, so opening a link restores that search.
   const [initial] = useState(readHash);
-  const [screen, setScreen] = useState(initial.coords ? 'results' : 'landing');
-  const [coords, setCoords] = useState(initial.coords);
-  const [locLabel, setLocLabel] = useState(initial.coords ? (initial.near || SHARED_LOCATION) : '');
+  // The exact centre comes from this tab's history entry (a reload); a link only has a place name, which is
+  // looked up below while the screen says 'finding'.
+  const [start] = useState(() => initial.near || initial.coords ? readSearchState() || (initial.coords && { ...initial.coords, label: initial.near || SHARED_LOCATION }) : null);
+  const [screen, setScreen] = useState(start ? 'results' : initial.near ? 'finding' : 'landing');   // landing | finding | results
+  const [coords, setCoords] = useState(start ? { lat: start.lat, lng: start.lng } : null);
+  const [locLabel, setLocLabel] = useState(start ? start.label : initial.near);   // shown on screen
+  const [place, setPlace] = useState(looksExact(initial.near) ? '' : initial.near);   // used in links (see placeName)
   const [keyword, setKeyword] = useState(initial.q);
   const [typeFilter, setTypeFilter] = useState(initial.type);
   const [radius, setRadius] = useState(initial.radius);
   const [sheetView, setSheetViewRaw] = useState(initial.view);   // phone map ('peek') / list ('full')
-  const [detailId, setDetailId] = useState(initial.coords && initial.rid ? initial.rid : null);
+  const [detailId, setDetailId] = useState((initial.near || initial.coords || initial.file) && initial.rid ? initial.rid : null);
   const [favs, setFavs] = useState(loadFavs);
   const [readableList, setReadableList] = useState([]);
   const [busy, setBusy] = useState(false);
@@ -4233,7 +4657,7 @@ function App() {
   // focus indicator anywhere on screen. Same fix as the mobile-map-in-list-view case.
   const isMobileApp = useIsMobile();
   const footerRef = useRef(null);
-  const hideFooter = screen === 'results' && isMobileApp;
+  const hideFooter = screen !== 'landing' && isMobileApp;
   useEffect(() => {
     if (!footerRef.current) return;
     footerRef.current.inert = hideFooter;
@@ -4325,35 +4749,61 @@ function App() {
   /* URL <-> state. A new search, the phone map/list switch and opening a listing add a history entry
      (so Back undoes each); filter and keyword edits only update the current entry. */
   const pushNext = useRef(false);
-  const coarseCoords = useRef(false);   // "Use my location": 2 decimals in the URL
   const detailEntry = useRef(false);    // the open listing has its own history entry (close = Back)
-  const coordsRef = useRef(coords); coordsRef.current = coords;
+  const now = useRef({}); now.current = { coords, place, screen };
   useEffect(() => {
     if (screen !== 'results' || !coords) { pushNext.current = false; return; }
-    const h = buildHash({coords, near: locLabel, q: keyword, type: typeFilter, radius, view: sheetView, rid: detailId, coarse: coarseCoords.current});
-    if (h !== window.location.hash) history[pushNext.current ? 'pushState' : 'replaceState'](null, '', h);
+    const h = buildHash({coords, place, q: keyword, type: typeFilter, radius, view: sheetView, rid: detailId});
+    const state = { search: { lat: coords.lat, lng: coords.lng, label: locLabel } };
+    history[pushNext.current && h !== window.location.hash ? 'pushState' : 'replaceState'](state, '', h);
     pushNext.current = false;
-  }, [screen, coords, locLabel, keyword, typeFilter, radius, sheetView, detailId]);
+  }, [screen, coords, locLabel, place, keyword, typeFilter, radius, sheetView, detailId]);
+
+  // A link that names a place is looked up once; its other parts (keyword, filters, listing) are already set.
+  const lookup = useRef('');   // the place being looked up; a new search or leaving the page cancels it
+  const findPlace = async near => {
+    if (lookup.current === near) return;
+    lookup.current = near;
+    setLocLabel(near); setPlace(looksExact(near) ? '' : near); setScreen('finding'); setError('');
+    const c = await geocode(near).catch(() => null);
+    if (lookup.current !== near) return;
+    lookup.current = '';
+    if (!c) { setScreen('landing'); setDetailId(null); setError(`Couldn’t find “${near}”. Try a city or ZIP code.`); return; }
+    setPlace(placeName(c.label || near, c));
+    setCoords({ lat: round3(c.lat), lng: round3(c.lng) }); setLocLabel(c.label || near); setScreen('results');
+  };
+  useEffect(() => { if (!start && initial.near) findPlace(initial.near); }, []);
+
   // Back / Forward / an edited or followed link: apply whatever the hash now says.
   useEffect(() => {
-    const near = (a, b) => a && b && Math.abs(a.lat - b.lat) < 0.006 && Math.abs(a.lng - b.lng) < 0.006;
     const onNav = () => {
-      const h = readHash();
+      const h = readHash(), exact = readSearchState(), cur = now.current;
       detailEntry.current = !!h.rid;
-      if (!h.coords) { setScreen('landing'); setDetailId(null); return; }   // not a search: landing (or "#donate")
-      const same = near(coordsRef.current, h.coords);
-      setCoords(c => same ? c : h.coords);
-      setLocLabel(l => h.near || (same ? l : SHARED_LOCATION));
+      if (!h.near && !h.coords) {   // not a search: landing (or "#donate"), maybe with one listing open
+        lookup.current = '';
+        setScreen('landing'); setLinkFile(h.rid && h.file); setDetailId(h.file && h.rid ? h.rid : null); return;
+      }
       setKeyword(h.q); setTypeFilter(h.type); setRadius(h.radius); setSheetViewRaw(h.view);
-      setDetailId(h.rid || null);
-      setScreen('results'); setError('');
+      setDetailId(h.rid || null); setError('');
+      const c = exact || h.coords;
+      if (c) {
+        lookup.current = '';
+        setCoords(p => p && p.lat === c.lat && p.lng === c.lng ? p : { lat: c.lat, lng: c.lng });
+        setLocLabel(exact ? exact.label : h.near || SHARED_LOCATION);
+        setPlace(looksExact(h.near) ? '' : h.near); setScreen('results');
+      } else if (h.near === cur.place && cur.coords && cur.screen === 'results') { /* only the filters in the link changed */ }
+      else findPlace(h.near);
     };
     window.addEventListener('popstate', onNav);
     window.addEventListener('hashchange', onNav);
     return () => { window.removeEventListener('popstate', onNav); window.removeEventListener('hashchange', onNav); };
   }, []);
-  // A link with only a place name (#near=Irvine, CA) is looked up once.
-  useEffect(() => { if (!initial.coords && initial.near) searchLocation(initial.near, initial.q); }, []);
+
+  // A link to a listing that isn't on the map names the data file it is in; only that file is loaded.
+  const [linkFile, setLinkFile] = useState(initial.rid && !initial.near && !initial.coords ? initial.file : '');
+  const [linkTick, linkLoaded] = useState(0);
+  const linkKnown = !!linkFile && !!manifest && manifest.files.some(f => f.file === linkFile);
+  useEffect(() => { if (linkKnown) loadShard(linkFile).then(() => linkLoaded(n => n + 1)); }, [linkKnown, linkFile]);
 
   const setSheetView = next => { if (next !== sheetView) { pushNext.current = true; setSheetViewRaw(next); } };
   const openDetail = id => {
@@ -4364,43 +4814,68 @@ function App() {
   const closeDetail = () => {
     if (screen === 'results' && detailEntry.current && readHash().rid) { history.back(); return; }
     detailEntry.current = false;
+    if (linkFile) { setLinkFile(''); history.replaceState(null, '', window.location.pathname + window.location.search); }
     setDetailId(null);
   };
   const detail = useMemo(() => {
     if (!detailId) return null;
-    const r = (ALL && ALL.find(x => x.id === detailId)) || favs.find(f => f && f.id === detailId) || null;
-    return { r, status: r ? 'ok' : (screen === 'results' && !ALL ? 'loading' : 'missing') };
-  }, [detailId, ALL, favs, screen]);
+    const linked = linkFile && shardRows.get(linkFile);
+    const r = (ALL && ALL.find(x => x.id === detailId)) || (linked && linked.find(x => x.id === detailId)) || favs.find(f => f && f.id === detailId) || null;
+    const waiting = screen === 'finding' || (screen === 'results' && !ALL) || (linkFile && (!manifest || (linkKnown && !linked)));
+    return { r, status: r ? 'ok' : waiting ? 'loading' : 'missing' };
+  }, [detailId, ALL, favs, screen, manifest, linkFile, linkKnown, linkTick]);
+
+  // The tab title says which view is open (screen readers read it first). No place name: titles are copied
+  // into history and bookmarks.
+  const detailName = detail && detail.r && detail.r.name;
+  useEffect(() => {
+    document.title = detailName ? `${detailName} — Accessibility Mapper` : screen === 'landing' ? HOME_TITLE : 'Search results — Accessibility Mapper';
+  }, [detailName, screen]);
+  // Landing <-> results swaps the whole page, so keyboard focus moves to the new page's start.
+  const mainRef = useRef(null), prevScreen = useRef(screen);
+  useEffect(() => {
+    const was = prevScreen.current; prevScreen.current = screen;
+    if (was === screen || (was === 'finding' && screen === 'results')) return;
+    if (!detailId && mainRef.current) mainRef.current.focus({ preventScroll: true });
+    if (screen === 'landing' && !pendingSection.current) window.scrollTo(0, 0);
+  }, [screen]);
 
   const goLanding = () => {
     if (window.location.hash) history.pushState(null, '', window.location.pathname + window.location.search);
-    setScreen('landing'); setDetailId(null); setError('');
+    lookup.current = '';
+    setScreen('landing'); setLinkFile(''); setDetailId(null); setError('');
   };
 
   // Donate only has a real target (#donate-section) on the landing page. From results, jumping
   // straight to "#donate" used to do nothing visible -- confirmed in QA -- so this navigates to
   // landing first and scrolls once it's actually painted (double rAF: one for the state update's
   // render, one for layout to settle) rather than racing a fixed setTimeout.
-  const pendingDonateScroll = useRef(false);
-  const scrollToDonate = () => {
-    document.getElementById('donate-section')?.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
+  const pendingSection = useRef('');
+  const scrollToSection = id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
+    el.focus({ preventScroll: true });   // only the sections with a tabindex take it
   };
-  const goDonate = () => {
-    window.location.hash = 'donate';
-    if (screen !== 'landing') { pendingDonateScroll.current = true; setScreen('landing'); }
-    else scrollToDonate();
+  const showSection = id => {
+    if (now.current.screen !== 'landing') { pendingSection.current = id; setScreen('landing'); }
+    else scrollToSection(id);
   };
+  const goDonate = () => { window.location.hash = 'donate'; showSection('donate-section'); };
   useEffect(() => {
-    if (screen === 'landing' && pendingDonateScroll.current) {
-      pendingDonateScroll.current = false;
-      requestAnimationFrame(() => requestAnimationFrame(scrollToDonate));
+    const id = pendingSection.current;
+    if (screen === 'landing' && id) {
+      pendingSection.current = '';
+      requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(id)));
     }
   }, [screen]);
 
-  const round4 = v => Number(v.toFixed(4));
-  const startSearch = (c, label, kw, coarse) => {
-    pushNext.current = true; coarseCoords.current = !!coarse; detailEntry.current = false;
-    setCoords(c); setLocLabel(label); setKeyword(kw); setDetailId(null); setScreen('results'); setError('');
+  const round3 = v => Number(v.toFixed(3));   // about 100 m: plenty for distances, and no longer a front door
+  const startSearch = (c, label, linkPlace, kw) => {
+    pushNext.current = true; detailEntry.current = false; lookup.current = '';
+    setCoords({ lat: round3(c.lat), lng: round3(c.lng) }); setLocLabel(label); setPlace(linkPlace);
+    setKeyword(kw); setLinkFile(''); setDetailId(null); setScreen('results'); setError('');
+    saveLastLoc(linkPlace);
   };
   // From the landing page a search starts fresh; from the results header it keeps the filters.
   const resetFilters = () => { setTypeFilter(''); setRadius(DEFAULT_RADIUS); setSheetViewRaw('peek'); };
@@ -4412,8 +4887,7 @@ function App() {
       if (!c) { setError('Couldn’t find that location. Try a city, ZIP code, or full address.'); setBusy(false); return; }
       // A typo-corrected match shows the corrected name ("Vienna, Austria"), not the typo.
       const label = c.label || text;
-      saveLastLoc(label);
-      startSearch({ lat: round4(c.lat), lng: round4(c.lng) }, label, kw, false);
+      startSearch(c, label, placeName(label, c), kw);
     } catch (e) { setError('Search failed — please try again.'); }
     setBusy(false);
   };
@@ -4423,8 +4897,7 @@ function App() {
   const selectSuggestion = (s, kw = '') => {
     const {main, secondary} = formatSuggestion(s);
     const label = secondary ? `${main}, ${secondary}` : main;
-    saveLastLoc(label);
-    startSearch({ lat: round4(parseFloat(s.lat)), lng: round4(parseFloat(s.lon)) }, label, kw, false);
+    startSearch({ lat: parseFloat(s.lat), lng: parseFloat(s.lon) }, label, placeName(label, { precise: isPrecise(s), area: s.area || areaOf(s.address) }), kw);
   };
 
   const useMyLocation = (kw = '') => {
@@ -4433,24 +4906,28 @@ function App() {
     navigator.geolocation.getCurrentPosition(
       async pos => {
         const { latitude: lat, longitude: lng } = pos.coords;
-        startSearch({lat, lng}, 'My Location', kw, true); setBusy(false);
+        startSearch({lat, lng}, 'My Location', '', kw); setBusy(false);
         // Best-effort upgrade from the placeholder label to an actual place name ("San Jose, CA")
         // once it resolves -- results are already shown by coordinates, so this never blocks them.
         const resolved = await reverseGeocode(lat, lng);
-        if (resolved) { setLocLabel(resolved); saveLastLoc(resolved); }
+        if (resolved && now.current.coords && now.current.coords.lat === round3(lat) && now.current.coords.lng === round3(lng)) {
+          setLocLabel(resolved); setPlace(resolved); saveLastLoc(resolved);
+        }
       },
       err => { setError(err.code===1 ? 'Location permission denied — enter a location instead.' : 'Couldn’t get your location.'); setBusy(false); },
-      { enableHighAccuracy:true, timeout:10000 }
+      { enableHighAccuracy:false, timeout:10000, maximumAge:300000 }   // network location is enough; GPS isn't needed for a 2-100 mile search
     );
   };
 
   return (
-    <>
+    <InfoContext.Provider value={listingInfo}>
     <div className="app-zoom">
-      <Header a11yOpen={a11yOpen} setA11yOpen={setA11yOpen} savedOpen={savedOpen} savedCount={favs.length} onToggleSaved={toggleSaved} onSuggest={() => setSuggestOpen(true)} onDonate={goDonate} locLabel={locLabel} onLogoClick={goLanding} onSearchLocation={searchLocation} onSelectSuggestion={selectSuggestion} onUseMyLocation={useMyLocation} locBusy={busy} locError={error} showSearch={screen==='results'} keyword={keyword} setKeyword={setKeyword}/>
-      <main>{screen==='landing'
-        ? <Landing onSearch={(t, kw) => { resetFilters(); searchLocation(t, kw); }} onSelectSuggestion={(s, kw) => { resetFilters(); selectSuggestion(s, kw); }} onLocate={kw => { resetFilters(); useMyLocation(kw); }} busy={busy} error={error} reduceMotion={reduceMotion} total={manifest && manifest.total}/>
-        : <Results ALL={ALL} loadNote={loadNote} coords={coords} locLabel={locLabel} keyword={keyword}
+      <a href="#main" className="skip-link" onClick={e=>{ e.preventDefault(); mainRef.current && mainRef.current.focus(); }}>Skip to main content</a>
+      <Header a11yOpen={a11yOpen} setA11yOpen={setA11yOpen} savedOpen={savedOpen} savedCount={favs.length} onToggleSaved={toggleSaved} onSuggest={() => setSuggestOpen(true)} onDonate={goDonate} locLabel={locLabel} onLogoClick={goLanding} onSearchLocation={searchLocation} onSelectSuggestion={selectSuggestion} onUseMyLocation={useMyLocation} locBusy={busy} locError={error} showSearch={screen!=='landing'} keyword={keyword} setKeyword={setKeyword}/>
+      <main id="main" ref={mainRef} tabIndex={-1}>{screen==='landing'
+        ? <Landing onSearch={(t, kw, cat) => { resetFilters(); setTypeFilter(cat); searchLocation(t, kw); }} onSelectSuggestion={(s, kw, cat) => { resetFilters(); setTypeFilter(cat); selectSuggestion(s, kw); }} onLocate={(kw, cat) => { resetFilters(); setTypeFilter(cat); useMyLocation(kw); }} busy={busy} error={error} reduceMotion={reduceMotion} total={manifest && manifest.total}/>
+        : screen === 'finding' ? <div style={{padding:'96px 24px',textAlign:'center',color:'var(--text-muted)'}}><CityLoader title={`Finding ${locLabel}…`} note="Looking up the place in this link."/></div>
+        : <Results ALL={ALL} loadNote={loadNote} coords={coords} locLabel={locLabel} keyword={keyword} setKeyword={setKeyword}
             typeFilter={typeFilter} setTypeFilter={setTypeFilter} radius={radius} setRadius={setRadius} sheetState={sheetView} setSheetState={setSheetView}
             favIds={favIds} onFav={toggleFav} onOpen={openDetail} onHome={goLanding}
             themeKey={themeKey} contrast={prefs.contrast} onVisibleChange={setReadableList} reduceMotion={reduceMotion}/>}</main>
@@ -4477,7 +4954,7 @@ function App() {
         canReadAloud={screen === 'results'}
         onDeleteAllData={() => { clearAllStoredData(); setPrefs({ ...DEFAULT_PREFS }); setFavs([]); }}
       />
-    </>
+    </InfoContext.Provider>
   );
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);

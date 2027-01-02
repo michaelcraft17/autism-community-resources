@@ -633,8 +633,19 @@ def main():
     shards[("world", "all")] = world_all + shards.get(("world", "all"), [])
 
     # Regenerate the shard folder from scratch so a state/country that empties out disappears.
+    # listing_info.json (check dates and service areas, tools/build_listing_info.py) isn't made from the rows,
+    # so it is carried over.
+    info_path = os.path.join(DATA_DIR, "listing_info.json")
+    info = None
+    if os.path.exists(info_path):
+        with open(info_path, "rb") as f:
+            info = f.read()
     if os.path.isdir(DATA_DIR):
         shutil.rmtree(DATA_DIR)
+    if info is not None:
+        os.makedirs(DATA_DIR)
+        with open(info_path, "wb") as f:
+            f.write(info)
     order = {"us": 0, "europe": 1, "world": 2}
     manifest = []
     for (region, code), entries in sorted(shards.items(), key=lambda kv: (order[kv[0][0]], kv[0][1])):
