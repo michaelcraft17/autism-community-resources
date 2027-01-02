@@ -279,6 +279,8 @@ body:not(.contrast-dark):not(.contrast-light) .pc:focus-visible{outline:2px soli
    rather than tinting the whole chip -- the dot alone carries the color, text stays the
    primary signal (never relying on color alone), same principle as the TypePill badge dot. */
 .catchip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-pill);background:var(--surface);color:var(--text);font-size:var(--fs-sm);font-weight:600;white-space:nowrap;cursor:pointer;}
+.cat-hint{margin:10px 0 0;font-size:var(--fs-xs);line-height:1.4;color:var(--text-muted);}
+.kw-full{margin-left:4px;font-size:var(--fs-xs);color:var(--text-muted);}
 .catchip svg{flex-shrink:0;color:var(--text-secondary);}
 .catchip:hover{background:var(--bg-sunken);}
 .catchip .cdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
@@ -498,7 +500,7 @@ body.contrast-dark .carousel-nav,body.contrast-light .carousel-nav{background:tr
 @media (hover:none){.hero2-clear{opacity:1;}}
 .hero2-btn:hover{background:var(--brand-hover);}
 .hero2-btn:disabled{opacity:.7;cursor:wait;}
-.browse-cats{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px;width:min(1040px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%);}
+.browse-cats{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px;width:min(1080px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%);}
 .hero2-chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--text-secondary);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;}
 .hero2-chip:hover{background:var(--brand-subtle);border-color:var(--brand);color:var(--text);}
 /* Category chip icons: colorful outline art normally; the Contrast modes swap in the monochrome line icon.
@@ -599,17 +601,22 @@ const RESOURCES = [
   { id:6, name:'UCSF Benioff Autism & Neurodevelopmental Center', type:'medical', address:'Mission Bay · San Francisco, CA', phone:'(877) 822-4453', website:'https://www.ucsfbenioffchildrens.org', distance:12.6, services:['Diagnosis','Developmental Assessment','ADHD Treatment'], description:'Highly specialized care for patients with autism spectrum disorder and neurodevelopmental disorders at UCSF.', coordinates:{lat:37.7699,lng:-122.3925} },
 ];
 
+/* `label` is the short name shown on buttons, badges and filters. `full` says what the category covers: it is the small
+   description where someone picks a category and on a listing's own page, search matches it as well, and the suggestion
+   form sends it (tools/import_github_issues.py reads the full names). */
 const TYPE_META = {
-  medical:    { label:'Diagnosis & health care',      bg:'var(--type-medical-bg)',    fg:'var(--type-medical-fg)' },
-  therapy:    { label:'Therapy & early intervention', bg:'var(--type-therapy-bg)',    fg:'var(--type-therapy-fg)' },
-  education:  { label:'School & learning',            bg:'var(--type-education-bg)',  fg:'var(--type-education-fg)' },
-  recreation: { label:'Recreation & friendship',      bg:'var(--type-recreation-bg)', fg:'var(--type-recreation-fg)' },
-  family:     { label:'Family & peer support',        bg:'var(--type-social-bg)',     fg:'var(--type-social-fg)' },
-  home:       { label:'Home & daily living',          bg:'var(--type-home-bg)',       fg:'var(--type-home-fg)' },
-  jobs:       { label:'Jobs & day programs',          bg:'var(--type-jobs-bg)',       fg:'var(--type-jobs-fg)' },
-  advocacy:   { label:'Rights & advocacy',            bg:'var(--type-advocacy-bg)',   fg:'var(--type-advocacy-fg)' },
-  community:  { label:'Community organizations',      bg:'var(--type-general-bg)',    fg:'var(--type-general-fg)' },
+  medical:    { label:'Health',                  full:'Diagnosis & health care',      bg:'var(--type-medical-bg)',    fg:'var(--type-medical-fg)' },
+  therapy:    { label:'Therapy',                 full:'Therapy & early intervention', bg:'var(--type-therapy-bg)',    fg:'var(--type-therapy-fg)' },
+  education:  { label:'School',                  full:'School & learning',            bg:'var(--type-education-bg)',  fg:'var(--type-education-fg)' },
+  recreation: { label:'Recreation',              full:'Recreation & friendship',      bg:'var(--type-recreation-bg)', fg:'var(--type-recreation-fg)' },
+  family:     { label:'Family support',          full:'Family & peer support',        bg:'var(--type-social-bg)',     fg:'var(--type-social-fg)' },
+  home:       { label:'Home & living',           full:'Home & daily living',          bg:'var(--type-home-bg)',       fg:'var(--type-home-fg)' },
+  jobs:       { label:'Jobs',                    full:'Jobs & day programs',          bg:'var(--type-jobs-bg)',       fg:'var(--type-jobs-fg)' },
+  advocacy:   { label:'Rights',                  full:'Rights & advocacy',            bg:'var(--type-advocacy-bg)',   fg:'var(--type-advocacy-fg)' },
+  community:  { label:'Community organizations', full:'Community organizations',      bg:'var(--type-general-bg)',    fg:'var(--type-general-fg)' },
 };
+// Both names in lower case, for search: "jobs" and "day programs" find the same listings.
+const CATEGORY_WORDS = Object.fromEntries(Object.entries(TYPE_META).map(([k, m]) => [k, `${m.label}\n${m.full}`.toLowerCase()]));
 /* US and European listings carry `cats` (main category first, then the ones they also fit). Listings elsewhere have
    not been sorted yet, so their old type is used: four types have a direct match, while Social and General Support mixed
    several needs and are shown as Community organizations rather than guessed. */
@@ -1189,18 +1196,21 @@ const Logo = ({onClick, iconOnly}) => (
 );
 
 /* ─── TypePill ──────────────────────────────────────────────── */
-const TypePill = ({type,small}) => {
+const TypePill = ({type,small,full}) => {
   const t = TYPE_META[type] || TYPE_META.community;
   // Neutral pill; the category's color is only the small dot (the same dots as the category filter chips).
   return (
-    <span className="ui-chip" style={{display:'inline-flex',alignItems:'center',gap:6,background:'var(--surface-subtle)',color:'var(--text-secondary)',border:'1px solid var(--border)',borderRadius:'var(--r-pill)',padding:small?'1px 8px':'2px 10px',fontSize:'var(--fs-xs)',fontWeight:600,whiteSpace:'nowrap'}}>
-      <span aria-hidden="true" style={{width:7,height:7,borderRadius:'50%',background:CATEGORY_DOT_COLORS[type] || CATEGORY_DOT_COLORS.community,flexShrink:0}}/>{t.label}
+    <span className="ui-chip" title={full ? undefined : t.full} style={{display:'inline-flex',alignItems:'center',gap:6,background:'var(--surface-subtle)',color:'var(--text-secondary)',border:'1px solid var(--border)',borderRadius:'var(--r-pill)',padding:small?'1px 8px':'2px 10px',fontSize:'var(--fs-xs)',fontWeight:600,whiteSpace:'nowrap'}}>
+      <span aria-hidden="true" style={{width:7,height:7,borderRadius:'50%',background:CATEGORY_DOT_COLORS[type] || CATEGORY_DOT_COLORS.community,flexShrink:0}}/>{full ? t.full : t.label}
     </span>
   );
 };
 
 // Every category a listing fits, main one first.
-const CategoryPills = ({r, small}) => catsOf(r).map(c => <TypePill key={c} type={c} small={small}/>);
+const CategoryPills = ({r, small, full}) => catsOf(r).map(c => <TypePill key={c} type={c} small={small} full={full}/>);
+
+// The small line under the category buttons once one is chosen: what that category covers.
+const CategoryHint = ({type}) => TYPE_META[type] ? <p className="cat-hint">{TYPE_META[type].full}</p> : null;
 
 /* ─── Resource card — compact Yelp-style row ───────────────────
    88px thumbnail, name + save/share on one line, one meta line, a 2-line snippet,
@@ -2300,12 +2310,13 @@ const FilterSheet = ({open, onClose, typeFilter, setTypeFilter, showType, specia
               {CATEGORIES.map(v => {
                 const c = TYPE_META[v].label;
                 return (
-                  <button key={c} type="button" className={`catchip${typeFilter===v?' on':''}`} aria-pressed={typeFilter===v} onClick={()=>setTypeFilter(typeFilter===v?'':v)}>
+                  <button key={c} type="button" title={TYPE_META[v].full} className={`catchip${typeFilter===v?' on':''}`} aria-pressed={typeFilter===v} onClick={()=>setTypeFilter(typeFilter===v?'':v)}>
                     <span className="cdot" aria-hidden="true" style={{background:CATEGORY_DOT_COLORS[v]}}/>{c}
                   </button>
                 );
               })}
             </div>
+            <CategoryHint type={typeFilter}/>
           </div>
         )}
         <fieldset className="fsheet-fieldset">
@@ -2449,7 +2460,7 @@ const FilterBar = ({keyword, setKeyword, clearAll, typeFilter, setTypeFilter, sp
           {CATEGORIES.map(v => {
             const c = TYPE_META[v].label;
             return (
-              <button key={c} type="button" className={`catchip${typeFilter===v?' on':''}`} aria-pressed={typeFilter===v} onClick={()=>setTypeFilter(typeFilter===v?'':v)}>
+              <button key={c} type="button" title={TYPE_META[v].full} className={`catchip${typeFilter===v?' on':''}`} aria-pressed={typeFilter===v} onClick={()=>setTypeFilter(typeFilter===v?'':v)}>
                 <span className="cdot" aria-hidden="true" style={{background:CATEGORY_DOT_COLORS[v]}}/>{c}
               </button>
             );
@@ -2618,7 +2629,7 @@ const ResourceDetail = ({r, status, onClose, fav, onFav, coords, locLabel}) => {
           {status === 'loading' && <p style={{margin:0,color:'var(--text-secondary)'}}>Loading this listing…</p>}
           {r && (<>
             <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-              <CategoryPills r={r}/>
+              <CategoryPills r={r} full/>
               {r.placeless && <ScopeTag r={r}/>}
             </div>
             {placeText(r) && (
@@ -2671,7 +2682,7 @@ const ResourceDetail = ({r, status, onClose, fav, onFav, coords, locLabel}) => {
 
 /* ─── Suggest-a-resource modal — opens a prefilled GitHub issue, no backend needed
    for a static GitHub Pages site. Reviewed by hand via tools/import_github_issues.py. ─── */
-const RESOURCE_TYPE_OPTIONS = Object.entries(TYPE_META).map(([value, meta]) => ({value, label: meta.label}));
+const RESOURCE_TYPE_OPTIONS = Object.entries(TYPE_META).map(([value, meta]) => ({value, label: meta.full}));
 
 function isLikelyUrl(v) {
   if (!v.trim()) return true;
@@ -2682,7 +2693,7 @@ function isLikelyUrl(v) {
 function buildGithubIssueUrl(f) {
   const body = [
     `**Name:** ${f.name}`,
-    `**Type:** ${TYPE_META[f.type] ? TYPE_META[f.type].label : f.type}`,
+    `**Type:** ${TYPE_META[f.type] ? TYPE_META[f.type].full : f.type}`,
     `**Country:** ${f.country}`,
     f.address.trim() && `**Address/City:** ${f.address}`,
     f.website.trim() && `**Website:** ${f.website}`,
@@ -3562,17 +3573,19 @@ const POPULAR_SEARCHES = [
   {cat:'home', Icon:HouseIcon, Art:HomeArt, tone:'teal'},
   {cat:'jobs', Icon:BriefcaseIcon, Art:EmploymentArt, tone:'blue'},
   {cat:'advocacy', Icon:MegaphoneIcon, Art:AdvocacyArt, tone:'advocacy'},
-].map(p => ({...p, label: TYPE_META[p.cat].label}));
-/* Search-box suggestions for "what are you looking for": the category names first, then common
-   service terms. Every entry is matched by the same substring search the results page runs on a
-   listing's name, services, description and type, so picking one never leads to a dead end. */
+].map(p => ({...p, label: TYPE_META[p.cat].label, full: TYPE_META[p.cat].full}));
+/* Search-box suggestions for "what are you looking for": the categories first (by full name, which as a
+   search word finds just that category), then common service terms. Every entry is matched by the same
+   substring search the results page runs on a listing's name, services, description and type, so picking one
+   never leads to a dead end. */
 const KEYWORD_SUGGESTIONS = [
-  ...POPULAR_SEARCHES.map(p => p.label),
+  ...POPULAR_SEARCHES.map(p => p.full),
   'ABA therapy','Speech therapy','Occupational therapy','Behavioral therapy','Social skills groups','Early intervention',
   'Autism diagnosis','Developmental pediatrics','Pediatric neurology','Child psychiatry','Special education','IEP support',
   'Parent support group','Respite care','Adult services','Job training','Vocational training','Telehealth',
   'Sensory-friendly','Advocacy','Summer camp','Day program','Residential','Sports','Art program','Mentoring',
 ];
+const suggestedCategory = term => POPULAR_SEARCHES.find(p => p.full === term);
 /* Cute colorful icons for the keyword suggestions (same 24px outline-plus-tint style as the category art). */
 const KW_ART = {
   'ABA therapy': <><path d="M9 4.5h3.2a2 2 0 1 1 3.6 0H19v4.2a2 2 0 1 0 0 3.6V19H5v-4.5a2 2 0 1 1 0-4V4.5z" fill="#e6dcf7" stroke="#7b55c7"/></>,
@@ -3603,7 +3616,7 @@ const KW_ART = {
   'Mentoring': <><circle cx="8" cy="7" r="3" fill="#fde0d3" stroke="#e0623a"/><path d="M2.500 20c0-4 2.400-6.500 5.500-6.500s5.500 2.500 5.500 6.500z" fill="#fde0d3" stroke="#e0623a"/><path d="M17.500 3.500l1.100 2.300 2.500.4-1.800 1.800.4 2.500-2.200-1.200-2.200 1.200.4-2.500-1.800-1.800 2.500-.4z" fill="#f2a51f" stroke="#c77a12"/></>,
 };
 const KeywordIcon = ({term, s=22}) => {
-  const cat = POPULAR_SEARCHES.find(p => p.label === term);
+  const cat = suggestedCategory(term);
   if (cat) { const A = cat.Art; return <A s={s}/>; }
   const art = KW_ART[term];
   if (!art) return <SearchIcon s={15}/>;
@@ -3622,15 +3635,19 @@ const KeywordDropdown = ({id, items, activeIdx, setActiveIdx, onPick, anchorRef}
   if (!items.length || !rect) return null;
   return ReactDOM.createPortal(
     <div id={id} role="listbox" aria-label="Search suggestions" style={{position:'fixed',top:rect.bottom+8,left:rect.left,width:Math.max(rect.width,260),background:'var(--surface)',border:'1px solid var(--border)',borderRadius:'var(--r-md)',boxShadow:'0 8px 28px rgba(0,0,0,.18)',zIndex:9999,overflow:'hidden',textAlign:'left',padding:'6px 0'}}>
-      {items.map((t,i) => (
+      {items.map((t,i) => {
+        const cat = suggestedCategory(t);
+        return (
         <div key={t} id={`${id}-${i}`} role="option" aria-selected={i===activeIdx}
           onMouseDown={e=>{e.preventDefault();onPick(t);}}
           onMouseEnter={()=>setActiveIdx(i)}
           style={{display:'flex',alignItems:'center',gap:12,padding:'10px 16px',cursor:'pointer',fontSize:'var(--fs-md)',color:'var(--text)',
             background: i===activeIdx ? 'var(--brand-subtle)' : 'transparent'}}>
-          <span style={{display:'inline-flex',flexShrink:0,width:22,justifyContent:'center'}}><KeywordIcon term={t}/></span>{t}
+          <span style={{display:'inline-flex',flexShrink:0,width:22,justifyContent:'center'}}><KeywordIcon term={t}/></span>
+          {cat ? <span>{cat.label} <span className="kw-full">{cat.full}</span></span> : t}
         </div>
-      ))}
+        );
+      })}
     </div>,
     document.body
   );
@@ -3721,9 +3738,10 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
     if (!t) return KEYWORD_SUGGESTIONS.slice(0, POPULAR_SEARCHES.length);
     const starts = [], has = [];
     for (const k of KEYWORD_SUGGESTIONS) {
-      const l = k.toLowerCase();
+      const l = k.toLowerCase(), c = suggestedCategory(k);
       if (l === t) continue;
-      if (l.startsWith(t)) starts.push(k); else if (l.includes(t)) has.push(k);
+      if (l.startsWith(t) || (c && c.label.toLowerCase().startsWith(t))) starts.push(k);
+      else if (l.includes(t)) has.push(k);
     }
     return [...starts, ...has].slice(0, 8);
   }, [kw]);
@@ -3804,12 +3822,13 @@ const Landing = ({onSearch, onSelectSuggestion, onLocate, busy, error, reduceMot
             <div role="group" aria-labelledby="browse-cat-label" className="browse-cats">
               <span id="browse-cat-label" style={{fontSize:'var(--fs-sm)',fontWeight:700,color:'var(--text-secondary)'}}>Browse by category:</span>
               <div style={{display:'contents'}}>
-                {POPULAR_SEARCHES.map(({cat: c, label, Icon, Art, tone}) => {
+                {POPULAR_SEARCHES.map(({cat: c, label, full, Icon, Art, tone}) => {
                   const on = cat === c;
-                  return <button key={label} type="button" className={`hero2-chip pc pc-${tone}${on ? ' on' : ''}`} aria-pressed={on} onClick={()=>setCat(on ? '' : c)}><span className="cat-art"><Art/></span><span className="cat-line"><Icon s={14}/></span>{label}</button>;
+                  return <button key={label} type="button" title={full} className={`hero2-chip pc pc-${tone}${on ? ' on' : ''}`} aria-pressed={on} onClick={()=>setCat(on ? '' : c)}><span className="cat-art"><Art/></span><span className="cat-line"><Icon s={14}/></span>{label}</button>;
                 })}
               </div>
             </div>
+            <CategoryHint type={cat}/>
             <UrgentNote style={{marginTop:'var(--sp-5)'}}/>
           </div>
         </div>
@@ -4376,7 +4395,7 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, setKeyword, typeFilt
       || r.name.toLowerCase().includes(kw)
       || (r.services||[]).join(' ').toLowerCase().includes(kw)
       || (r.description||'').toLowerCase().includes(kw)
-      || catsOf(r).some(c => TYPE_META[c].label.toLowerCase().includes(kw)));
+      || catsOf(r).some(c => CATEGORY_WORDS[c].includes(kw)));
   const matchFilters = r =>
     (!typeFilter || inCategory(r, typeFilter)) &&
     (!specialty || (r.services||[]).includes(specialty)) && matchSug(r);
@@ -4505,7 +4524,7 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, setKeyword, typeFilt
   const loader = <div style={{padding:'72px 24px',textAlign:'center',color:'var(--text-muted)'}}><CityLoader note={loadNote}/></div>;
 
   // "12 therapy resources for “ABA” within 10 mi of Irvine, CA": the whole search in one line.
-  const typeWord = typeFilter ? TYPE_META[typeFilter].label.toLowerCase() + ' ' : '';
+  const typeWord = typeFilter ? (typeFilter === 'jobs' ? 'job' : TYPE_META[typeFilter].label.toLowerCase()) + ' ' : '';   // "3 job resources"
   const what = n => `${n.toLocaleString()} ${typeWord}resource${n !== 1 ? 's' : ''}${kw ? ` for “${keyword.trim()}”` : ''}`;
   const where = radius != null ? `within ${radius} mi of ${locLabel}` : `near ${locLabel}`;
   const summary = `${what(filtered.length)} ${where}`;
@@ -4551,7 +4570,7 @@ const Results = ({ALL, loadNote, coords, locLabel, keyword, setKeyword, typeFilt
       <div>
         {/* The page's one h1, like the big directories' "Autism therapists in Irvine, CA". */}
         <h1 data-results-heading tabIndex={-1} style={{margin:0,fontFamily:'var(--font-sans)',fontSize:'var(--fs-md)',fontWeight:700,lineHeight:1.4,color:'var(--text)'}}>{summary}</h1>
-        {filtered.length > 0 && <div style={{fontSize:'var(--fs-xs)',color:'var(--text-muted)',marginTop:2}}>Showing {start+1}–{start+shown.length}</div>}
+        {filtered.length > 0 && <div style={{fontSize:'var(--fs-xs)',color:'var(--text-muted)',marginTop:2}}>Showing {start+1}–{start+shown.length}{typeFilter && ` · ${TYPE_META[typeFilter].full}`}</div>}
         <UrgentNote style={{marginTop:4}}/>
       </div>
       {coords && (

@@ -12,15 +12,16 @@ import import_github_issues as issues  # noqa: E402
 import refresh_source as refresh  # noqa: E402
 
 
-def site_labels():
+def site_names():
+    """category key -> (short name on buttons and badges, full name) from the page."""
     with open(os.path.join(REPO, "index.html"), encoding="utf-8") as f:
         block = f.read().split("const TYPE_META = {", 1)[1].split("};", 1)[0]
-    return dict(re.findall(r"(\w+):\s*\{ label:'([^']+)'", block))
+    return {key: (label, full) for key, label, full in re.findall(r"(\w+):\s*\{ label:'([^']+)',\s*full:'([^']+)'", block)}
 
 
 class Categories(unittest.TestCase):
     def test_every_us_and_european_row_has_known_categories(self):
-        known = set(site_labels())
+        known = set(site_names())
         self.assertEqual(len(known), 9)
         with open(os.path.join(REPO, "data", "manifest.json"), encoding="utf-8") as f:
             files = [i["file"] for i in json.load(f)["files"] if i["region"] in ("us", "europe")]
@@ -36,9 +37,11 @@ class Categories(unittest.TestCase):
         refresh.Refresh.keep_cats(job, {"a", "b"}, fresh)
         self.assertEqual(fresh, {"a": {"name": "A", "cats": ["home", "jobs"]}, "b": {"name": "B"}})
 
-    def test_the_importer_knows_every_label_on_the_form(self):
-        for key, label in site_labels().items():
-            row, missing = issues.to_resource({"name": "N", "country": "US", "description": "D", "type": label}, 1)
+    def test_the_importer_knows_every_name_the_form_sends(self):
+        with open(os.path.join(REPO, "index.html"), encoding="utf-8") as f:
+            self.assertIn("`**Type:** ${TYPE_META[f.type] ? TYPE_META[f.type].full : f.type}`", f.read())
+        for key, (_, full) in site_names().items():
+            row, missing = issues.to_resource({"name": "N", "country": "US", "description": "D", "type": full}, 1)
             self.assertEqual((row["cats"], missing), ([key], []))
 
 

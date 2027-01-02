@@ -192,9 +192,9 @@ class EmptyResults(SiteTest):
 
     def test_active_search_is_visible_and_removable(self):
         self.results("#near=Irvine, California&q=music&type=social&mi=25")
-        self.assertEqual(self.h1(), "1 recreation & friendship resource for “music” within 25 mi of Irvine, California")
+        self.assertEqual(self.h1(), "1 recreation resource for “music” within 25 mi of Irvine, California")
         chips = self.page.get_by_role("group", name="Active filters")
-        self.assertEqual([c.inner_text() for c in chips.locator(".afchip").all()], ["“music”", "Recreation & friendship", "Within 25 mi"])
+        self.assertEqual([c.inner_text() for c in chips.locator(".afchip").all()], ["“music”", "Recreation", "Within 25 mi"])
         chips.get_by_role("button", name="Remove filter: search word music").click()
         self.assertEqual(self.hash(), "near=Irvine, California&type=recreation&mi=25")
         chips.get_by_role("button", name="Clear all filters").click()
@@ -202,14 +202,14 @@ class EmptyResults(SiteTest):
 
 
 class EightCategories(SiteTest):
-    NAMES = ["Diagnosis & health care", "Therapy & early intervention", "School & learning", "Recreation & friendship",
-             "Family & peer support", "Home & daily living", "Jobs & day programs", "Rights & advocacy"]
+    NAMES = ["Health", "Therapy", "School", "Recreation", "Family support", "Home & living", "Jobs", "Rights"]
 
     def test_home_page_button_is_a_real_filter(self):
         self.open()
         group = self.page.get_by_role("group", name="Browse by category")
         self.assertEqual([b.inner_text().strip() for b in group.get_by_role("button").all()], self.NAMES)
-        group.get_by_role("button", name="Therapy & early intervention").click()
+        group.get_by_role("button", name="Therapy").click()
+        self.assertEqual(self.page.locator(".cat-hint").inner_text(), "Therapy & early intervention")
         self.page.get_by_label("City or ZIP code").fill("Irvine, California")
         self.page.keyboard.press("Escape")
         self.page.get_by_role("button", name="Search", exact=True).click()
@@ -226,6 +226,18 @@ class EightCategories(SiteTest):
     def test_filter_row_has_the_eight(self):
         self.results("#near=Irvine, California")
         self.assertEqual([t.strip() for t in self.page.locator(".fbar-cats .catchip").all_inner_texts()], ["All"] + self.NAMES)
+
+    def test_full_names_stay_as_descriptions_and_in_search(self):
+        self.results("#near=Irvine, California&type=recreation")
+        button = self.page.locator(".fbar-cats .catchip", has_text="Recreation")
+        self.assertEqual(button.get_attribute("title"), "Recreation & friendship")
+        self.assertIn("Recreation & friendship", self.page.locator("main").inner_text())
+        for words in ("friendship", "peer support", "family support"):   # in no listing's own text, only in the category names
+            self.results("#near=Irvine, California&q=" + words)
+            self.assertRegex(self.h1(), "^1 ")
+            self.page.wait_for_selector("text=Music Circle")
+        self.title_link("Music Circle").click()
+        self.assertIn("Family & peer support", self.page.locator(".detail-panel").inner_text())
 
 
 class KeyboardAndScreenReader(SiteTest):
@@ -404,7 +416,7 @@ class LocationPrivacy(SiteTest):
 
     def test_reload_and_back_are_exact_without_asking_again(self):
         self.search("123 Main St, Irvine, CA")
-        self.page.get_by_role("button", name="School & learning").click()
+        self.page.get_by_role("button", name="School", exact=True).click()
         self.page.get_by_role("button", name="All", exact=True).click()
         first = self.page.locator("[data-rid]").first.inner_text()
         asked = len(self.geo_queries())
@@ -425,7 +437,7 @@ class LocationPrivacy(SiteTest):
 
     def test_old_links_with_coordinates_still_open_and_are_rewritten(self):
         self.results("#near=Irvine%2C+CA&lat=33.6846&lng=-117.8265&q=music&type=social&mi=25")
-        self.assertIn("1 recreation & friendship resource for “music” within 25 mi of Irvine, CA", self.h1())
+        self.assertIn("1 recreation resource for “music” within 25 mi of Irvine, CA", self.h1())
         self.assertEqual(self.hash(), "near=Irvine, CA&q=music&type=recreation&mi=25")
         self.assertEqual(self.geo_queries(), [])
         self.page.goto("about:blank")
