@@ -181,6 +181,9 @@ body.cursor-black,body.cursor-black *{cursor:url("data:image/svg+xml,%3Csvg xmln
    but the content it reveals (the docked pin card, or the full list) used to just pop in with
    no transition of its own. This fades+lifts each in, timed with --dur-base so it automatically
    collapses under prefers-reduced-motion the same way the slide already does. */
+/* The one-time "Pull up" tip fades in; the lift itself is the sheet's own transform (see usePullHint). */
+@keyframes msheet-hint-in{from{opacity:0;}to{opacity:1;}}
+.msheet-hint{animation:msheet-hint-in var(--dur-base) var(--ease-out);}
 @keyframes msheet-content-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 .msheet-content-in{animation:msheet-content-in var(--dur-base) var(--ease-out);}
 .a11y-head{display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 20px 0 20px;color:#fff;font-weight:600;font-size:var(--fs-sm);flex-shrink:0;}
@@ -1079,11 +1082,19 @@ async function migrateLegacyFavs(nums, manifest) {
   }));
   return found;
 }
+/* The phone results sheet shows how it pulls up once per device (see usePullHint). Only "seen" is stored. */
+const PULL_HINT_KEY = 'pull_hint_seen';
+function pullHintSeen() {
+  try { return localStorage.getItem(PULL_HINT_KEY) === '1'; } catch { return true; }   // can't remember it, so never show it
+}
+function markPullHintSeen() {
+  try { localStorage.setItem(PULL_HINT_KEY, '1'); } catch {}
+}
 function saveFavs(favs) {
   try { localStorage.setItem(A11Y_FAVS_KEY, JSON.stringify(favs)); } catch {}
 }
 function clearAllStoredData() {
-  try { localStorage.removeItem(A11Y_PREFS_KEY); localStorage.removeItem(A11Y_FAVS_KEY); localStorage.removeItem(LAST_LOC_KEY); } catch {}
+  try { localStorage.removeItem(A11Y_PREFS_KEY); localStorage.removeItem(A11Y_FAVS_KEY); localStorage.removeItem(LAST_LOC_KEY); localStorage.removeItem(PULL_HINT_KEY); } catch {}
 }
 
 // 50 and 100 mi exist so that widening a search doesn't have to jump straight to "Any distance", which
@@ -3343,7 +3354,7 @@ const AccessibilityPanel = ({open, onClose, prefs, setPrefs, favs, readableList,
 
         <A11ySection title="Your data">
           <p style={{fontSize:'var(--fs-xs)',color:'var(--text-secondary)',margin:'0 0 10px'}}>
-            {favs.length} saved resource{favs.length!==1?'s':''}. Your settings, saved resources and last searched town or ZIP code are stored only on this device.
+            {favs.length} saved resource{favs.length!==1?'s':''}. Your settings, saved resources and last searched town or ZIP code are stored only on this device. So is a note that you have seen the “Pull up” tip on the map.
           </p>
           <LocationPrivacy/>
           <div style={{display:'flex',flexDirection:'column',gap:8}}>
@@ -3356,7 +3367,7 @@ const AccessibilityPanel = ({open, onClose, prefs, setPrefs, favs, readableList,
               </button>
             ) : (
               <div style={{padding:10,borderRadius:'var(--r-sm)',border:'1px solid var(--error)',background:'var(--error-bg)'}}>
-                <p style={{fontSize:'var(--fs-xs)',color:'var(--error-fg)',margin:'0 0 8px'}}>This clears your settings, saved resources and last searched place on this device. This can’t be undone.</p>
+                <p style={{fontSize:'var(--fs-xs)',color:'var(--error-fg)',margin:'0 0 8px'}}>This clears your settings, saved resources, last searched place and the “Pull up” tip note on this device. This can’t be undone.</p>
                 <div style={{display:'flex',gap:8}}>
                   <button onClick={()=>{onDeleteAllData();setConfirmDelete(false);}} style={{flex:1,padding:'7px 10px',borderRadius:'var(--r-sm)',border:'none',background:'var(--error)',color:'#fff',fontSize:'var(--fs-xs)',fontWeight:700,cursor:'pointer'}}>Confirm delete</button>
                   <button onClick={()=>setConfirmDelete(false)} style={{flex:1,padding:'7px 10px',borderRadius:'var(--r-sm)',border:'1px solid var(--border)',background:'var(--surface)',color:'var(--text-secondary)',fontSize:'var(--fs-xs)',cursor:'pointer'}}>Cancel</button>
@@ -4102,6 +4113,61 @@ const NoResults = ({title, detail, actions, docked}) => (
    viewport height minus the real (measured) header height -- so the page itself never scrolls. */
 const SHEET_PEEK_DEFAULT = 200; // first-paint estimate, replaced by the measured height
 
+/* One-time tip: the handle on the collapsed sheet is easy to miss, so the first time someone rests on the
+   phone map, the sheet lifts a little, slowly, and settles back, with the words "Pull up to see the full
+   list" above it. The words then stay until the next touch or key press, so there's no time limit on reading.
+   - Once per device: remembered as soon as it starts, and also when the sheet's own control is used first.
+   - Quiet: waits for a still moment, never while a panel is open or someone is typing. Any touch, key or
+     scroll ends it. It takes no focus and no taps, and is hidden from screen readers, which already hear
+     a "Show list" button.
+   - Reduced motion (device setting or Pause Animations): the words only, nothing moves.
+   `phase`: null, 'up', 'down', 'words'. `held` keeps the sheet still under a finger that lands mid-lift. */
+const HINT_WAIT = 1500, HINT_MOVE = 700, HINT_HOLD = 1400, HINT_LIFT = 64;
+
+const usePullHint = ({off, reduceMotion, sheetRef, liveOffset}) => {
+  const [phase, setPhase] = useState(null);
+  const [held, setHeld] = useState(null);
+  useEffect(() => {
+    if (off || pullHintSeen()) return;
+    let now = null, t = 0, release = 0;
+    const go = p => { now = p; setPhase(p); };
+    const wait = () => { clearTimeout(t); t = setTimeout(start, HINT_WAIT); };
+    // One of the site's own panels. Google's map keeps dialogs of its own, sometimes hidden, inside the map.
+    const panelOpen = () => Array.from(document.querySelectorAll('[role="dialog"]')).some(d => d.getClientRects().length && !(sheetRef.current && sheetRef.current.parentElement.contains(d)));
+    const start = () => {
+      if (pullHintSeen()) return;   // the control was used while waiting
+      const el = document.activeElement;
+      if (document.hidden || panelOpen() || (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) { wait(); return; }
+      markPullHintSeen();
+      if (!pullHintSeen()) return;   // storage is full or off: once must mean once
+      if (reduceMotion) { go('words'); return; }
+      go('up');
+      t = setTimeout(() => { go('down'); t = setTimeout(() => go('words'), HINT_MOVE); }, HINT_MOVE + HINT_HOLD);
+    };
+    const onDown = e => {
+      clearTimeout(t);
+      if (now == null) return;   // not shown yet: onUp starts the wait again
+      if (now !== 'words' && sheetRef.current && sheetRef.current.contains(e.target)) setHeld(liveOffset());
+      go(null);
+    };
+    const onUp = () => {
+      if (!pullHintSeen()) { wait(); return; }
+      clearTimeout(release);
+      release = setTimeout(() => setHeld(null), 300);   // after the click, so a tapped button doesn't move away
+    };
+    const onOther = () => { if (now == null) { if (!pullHintSeen()) wait(); } else { clearTimeout(t); go(null); } };
+    const on = [['pointerdown', onDown], ['pointerup', onUp], ['pointercancel', onUp], ['keydown', onOther], ['wheel', onOther]];
+    on.forEach(([ev, f]) => window.addEventListener(ev, f, {capture:true, passive:true}));
+    wait();
+    return () => {
+      clearTimeout(t); clearTimeout(release);
+      on.forEach(([ev, f]) => window.removeEventListener(ev, f, {capture:true}));
+      setPhase(null); setHeld(null);
+    };
+  }, [off, reduceMotion]);
+  return [phase, held, setHeld];
+};
+
 const MobileMapSheet = ({groups, listContent, noResults, coords, radius, themeKey, contrast, activeId, setActiveId, sheetState, setSheetState, heading, subheading, reduceMotion, onOpen}) => {
   const shellRef = useRef(null);
   const [shellH, setShellH] = useState(0);
@@ -4138,8 +4204,15 @@ const MobileMapSheet = ({groups, listContent, noResults, coords, radius, themeKe
   const movedRef = useRef(false);
   const maxOffset = Math.max(0, shellH - peekH);
   const restOffset = sheetState === 'full' ? 0 : maxOffset;
-  const offset = dragOffset != null ? dragOffset : restOffset;
   const full = sheetState === 'full';
+  // Where the sheet is on screen right now, which mid-slide isn't the offset it's heading for.
+  const sheetRef = useRef(null);
+  const liveOffset = () => new DOMMatrixReadOnly(getComputedStyle(sheetRef.current).transform).m42;
+  const [hint, held, setHeld] = usePullHint({off: full || !groups.length, reduceMotion, sheetRef, liveOffset});
+  const hintLift = hint === 'up' ? Math.min(HINT_LIFT, maxOffset) : 0;
+  const offset = dragOffset != null ? dragOffset : held != null ? held : restOffset - hintLift;
+  // Every use of the sheet's own control: whoever has used it doesn't need the tip.
+  const moveSheet = next => { markPullHintSeen(); setSheetState(next); };
 
   // One control, two ways to use it: a drag (past a small threshold) snaps to whichever state is
   // nearer on release; anything else is a plain click -- tap, Enter or Space -- which toggles.
@@ -4149,8 +4222,9 @@ const MobileMapSheet = ({groups, listContent, noResults, coords, radius, themeKe
     e.currentTarget.setPointerCapture(e.pointerId);
     movedRef.current = false;
     dragStartY.current = e.clientY;
-    dragStartOffset.current = offset;
-    setDragOffset(offset);
+    dragStartOffset.current = liveOffset();
+    setHeld(null);   // from here the drag decides where the sheet is
+    setDragOffset(dragStartOffset.current);
   };
   const onHeaderPointerMove = e => {
     if (dragOffset == null) return;
@@ -4165,13 +4239,13 @@ const MobileMapSheet = ({groups, listContent, noResults, coords, radius, themeKe
     const next = dragOffset > maxOffset / 2 ? 'peek' : 'full';
     setDragOffset(null);
     if (wasDrag) {
-      setSheetState(next);
+      moveSheet(next);
       setTimeout(() => { movedRef.current = false; }, 0); // after the trailing click, if any
     }
   };
   const onHeaderClick = () => {
     if (movedRef.current) { movedRef.current = false; return; }
-    setSheetState(full ? 'peek' : 'full');
+    moveSheet(full ? 'peek' : 'full');
   };
 
   // Pull-to-collapse from the list itself: once the list is scrolled to its top, dragging down
@@ -4193,7 +4267,7 @@ const MobileMapSheet = ({groups, listContent, noResults, coords, radius, themeKe
     if (!p.active) return;
     p.active = false;
     setDragOffset(null);
-    if (p.off > Math.min(90, maxOffset / 3)) setSheetState('peek');
+    if (p.off > Math.min(90, maxOffset / 3)) moveSheet('peek');
   };
   const onListWheel = e => {
     const root = e.currentTarget, p = pull.current;
@@ -4202,7 +4276,7 @@ const MobileMapSheet = ({groups, listContent, noResults, coords, radius, themeKe
     if (now - p.wheelT > 400) p.wheel = 0;   // a new gesture, not a continuation
     p.wheelT = now;
     p.wheel += -e.deltaY;
-    if (p.wheel > 120) { p.wheel = 0; setSheetState('peek'); }
+    if (p.wheel > 120) { p.wheel = 0; moveSheet('peek'); }
   };
 
   const activeGroupIdx = groups.length ? groups.findIndex(g => g.some(r => r.id === activeId)) : -1;
@@ -4248,18 +4322,36 @@ const MobileMapSheet = ({groups, listContent, noResults, coords, radius, themeKe
     setActiveId(groups[(cur + delta + groups.length) % groups.length][0].id);
   };
 
+  const below = groups[activeGroupIdx + 1];   // the result after the docked one
+
   return (
     <div ref={shellRef} style={{position:'relative',height:'100%',overflow:'hidden'}}>
       <MapPanel groups={groups} active={activeId} onHover={setActiveId} center={coords} radiusMi={radius} themeKey={themeKey} contrast={contrast} mobileFull sheetState={sheetState} bottomInset={Math.max(0, peekH - 16)}/>
-      <div style={{position:'absolute',left:0,right:0,top:0,bottom:0,zIndex:5,background:'var(--surface)',borderRadius:'var(--r-md) var(--r-md) 0 0',boxShadow:'0 -6px 24px rgba(0,0,0,.18)',display:'flex',flexDirection:'column',
-          transform:`translateY(${offset}px)`, transition: (dragOffset == null && measured && !reduceMotion) ? 'transform var(--dur-base) var(--ease-out)' : 'none'}}>
+      <div ref={sheetRef} style={{position:'absolute',left:0,right:0,top:0,bottom:0,zIndex:5,background:'var(--surface)',borderRadius:'var(--r-md) var(--r-md) 0 0',boxShadow:'0 -6px 24px rgba(0,0,0,.18)',display:'flex',flexDirection:'column',
+          transform:`translateY(${offset}px)`, transition: (dragOffset == null && held == null && measured && !reduceMotion) ? (hint === 'up' || hint === 'down' ? `transform ${HINT_MOVE}ms ease-in-out` : 'transform var(--dur-base) var(--ease-out)') : 'none'}}>
+        {hint && (
+          <div aria-hidden="true" className="msheet-hint" style={{position:'absolute',left:0,right:0,bottom:'calc(100% + 10px)',display:'flex',justifyContent:'center',pointerEvents:'none'}}>
+            <span style={{display:'inline-flex',alignItems:'center',gap:8,maxWidth:'calc(100% - 130px)',padding:'9px 16px',borderRadius:'var(--r-md)',background:'var(--brand)',color:'var(--brand-on)',fontSize:'var(--fs-sm)',fontWeight:700,lineHeight:1.3,boxShadow:'var(--shadow-md)'}}>
+              <span style={{display:'inline-flex',flexShrink:0,transform:'rotate(180deg)'}}><ChevronDownIcon s={16}/></span>Pull up to see the full list
+            </span>
+          </div>
+        )}
+        {/* What the lift uncovers: the next result, so it's clear there's more below. */}
+        {(hint === 'up' || hint === 'down') && below && (
+          <div aria-hidden="true" style={{position:'absolute',top:peekH,left:12,right:12,height:HINT_LIFT,pointerEvents:'none',overflow:'hidden'}}>
+            <div style={{display:'flex',alignItems:'center',gap:10,height:HINT_LIFT + 12,padding:'0 12px 12px',border:'1px solid var(--border)',borderRadius:'var(--r-md)',fontSize:'var(--fs-md)',fontWeight:700}}>
+              <span style={{flexShrink:0,display:'inline-flex',alignItems:'center',justifyContent:'center',width:22,height:22,borderRadius:'50%',background:'var(--pin-fill)',color:'var(--pin-fill-on)',fontSize:'var(--fs-xs)'}}>{activeGroupIdx + 2}</span>
+              <span style={{minWidth:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{below.length > 1 && below[0].facility_name || below[0].name}</span>
+            </div>
+          </div>
+        )}
         <h1 id="msheet-heading" data-results-heading tabIndex={-1} className="sr-only">{heading}</h1>
         <div ref={peekRef} style={{flexShrink:0}}>
           <button type="button" onClick={onHeaderClick}
             onPointerDown={onHeaderPointerDown} onPointerMove={onHeaderPointerMove} onPointerUp={onHeaderPointerUp} onPointerCancel={onHeaderPointerUp}
             aria-label={full ? 'Show map' : 'Show list'} aria-expanded={full} aria-controls={full ? 'msheet-list' : undefined} aria-describedby="msheet-heading"
             style={{display:'flex',flexDirection:'column',alignItems:'stretch',gap:6,width:'100%',margin:0,padding:'8px 16px 10px',background:'transparent',border:'none',borderRadius:'var(--r-md) var(--r-md) 0 0',textAlign:'left',color:'var(--text)',font:'inherit',touchAction:'none',cursor:'grab'}}>
-            <span aria-hidden="true" style={{alignSelf:'center',width:40,height:4,borderRadius:'var(--r-pill)',background:'var(--border-strong)'}}/>
+            <span aria-hidden="true" style={{alignSelf:'center',width:40,height:4,borderRadius:'var(--r-pill)',background: hint ? 'var(--brand)' : 'var(--border-strong)'}}/>
             <span style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10}}>
               <span style={{minWidth:0}}>
                 <span style={{display:'block',fontWeight:700,fontSize:'var(--fs-md)',lineHeight:1.25}}>{heading}</span>

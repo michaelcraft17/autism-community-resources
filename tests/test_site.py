@@ -566,10 +566,58 @@ class Phone(SiteTest):
         sheet.get_by_role("button", name=re.compile("^Show")).tap()
         self.assertIn("within 50 mi", self.h1())
 
+    def sheet_lift(self):
+        """How many pixels above its resting place the collapsed sheet is drawn."""
+        return self.page.evaluate("""() => { const b = document.querySelector("button[aria-label='Show list']").parentElement;
+          return Math.round(b.parentElement.parentElement.getBoundingClientRect().bottom - b.getBoundingClientRect().bottom); }""")
+
+    def test_pull_up_tip_shows_once_and_stays_still_with_reduced_motion(self):
+        self.results()
+        self.page.wait_for_selector(".msheet-hint")
+        self.assertLessEqual(abs(self.sheet_lift()), 1)
+        self.assertEqual(self.page.evaluate("localStorage.getItem('pull_hint_seen')"), "1")
+        self.page.get_by_role("button", name="Next result").tap()
+        self.page.wait_for_selector(".msheet-hint", state="detached")
+        self.page.reload()
+        self.page.wait_for_selector("button[aria-label='Show list']")
+        self.page.wait_for_timeout(2500)
+        self.assertEqual(self.page.locator(".msheet-hint").count(), 0)
+        self.assertEqual(self.errors, [])
+
+    def test_no_pull_up_tip_after_using_the_bar(self):
+        self.results()
+        self.page.get_by_role("button", name="Show list").tap()
+        self.page.get_by_role("button", name="Show map").tap()
+        self.page.wait_for_timeout(2500)
+        self.assertEqual(self.page.locator(".msheet-hint").count(), 0)
+
     def test_nothing_is_wider_than_the_screen(self):
         for frag in ("", "#near=Irvine, California", "#near=Irvine, California&q=zzzz&type=medical"):
             self.results(frag) if frag else self.open()
             self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 390, frag)
+
+
+class PhoneWithMotion(SiteTest):
+    viewport = {"width": 390, "height": 780}
+    context_args = {"has_touch": True, "is_mobile": True, "reduced_motion": "no-preference"}
+    sheet_lift = Phone.sheet_lift
+
+    def test_pull_up_tip_lifts_the_bar_and_puts_it_back(self):
+        self.results()
+        self.page.wait_for_selector(".msheet-hint")
+        self.page.wait_for_timeout(1000)
+        self.assertLessEqual(abs(self.sheet_lift() - 64), 1)
+        self.page.wait_for_timeout(2300)
+        self.assertLessEqual(abs(self.sheet_lift()), 1)
+        self.assertEqual(self.page.locator(".msheet-hint").count(), 1)   # the words wait for the next touch
+        self.assertEqual(self.errors, [])
+
+    def test_tapping_the_bar_mid_lift_opens_the_list(self):
+        self.results()
+        self.page.wait_for_selector(".msheet-hint")
+        self.page.get_by_role("button", name="Show list").tap(force=True)
+        self.page.wait_for_selector("#msheet-list")
+        self.assertEqual(self.page.locator(".msheet-hint").count(), 0)
 
 
 @unittest.skipUnless(AXE, "axe-core isn't on this computer (set AXE_PATH to axe.min.js)")
