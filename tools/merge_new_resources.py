@@ -39,6 +39,9 @@ repeats inside the file, would be invisible in the app, so they are skipped and
 reported as "id collision" -- the build scripts should merge such rows (e.g. one
 entry per site with all its services) instead.
 
+Listings that were taken off the site by choice (tools/left_off.py) are skipped
+and reported as "left off".
+
 After running, rewrite the data/ shards the app loads:
     python3 tools/split_by_region.py
 """
@@ -50,6 +53,9 @@ import re
 import unicodedata
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import left_off  # noqa: E402
+
 MAIN_PATH = os.path.join(REPO, "community_resources.json")
 
 SHARED_PLATFORM_DOMAINS = {
@@ -186,7 +192,9 @@ def main():
             is_dup = False
             matched_on = None
             ident = (e.get("name") or "", e.get("address") or "", e.get("source") or "")
-            if eid and (src, eid) in seen_external_ids:
+            if left_off.is_left_off(e):
+                is_dup, matched_on = True, "left off"
+            elif eid and (src, eid) in seen_external_ids:
                 is_dup, matched_on = True, "external_id"
             elif d and d not in SHARED_PLATFORM_DOMAINS and d in seen_domains:
                 if eid:

@@ -610,8 +610,8 @@ const TYPE_META = {
   advocacy:   { label:'Rights & advocacy',            bg:'var(--type-advocacy-bg)',   fg:'var(--type-advocacy-fg)' },
   community:  { label:'Community organizations',      bg:'var(--type-general-bg)',    fg:'var(--type-general-fg)' },
 };
-/* US listings carry `cats` (main category first, then the ones they also fit). Listings elsewhere have not been
-   sorted yet, so their old type is used: four types have a direct match, while Social and General Support mixed
+/* US and European listings carry `cats` (main category first, then the ones they also fit). Listings elsewhere have
+   not been sorted yet, so their old type is used: four types have a direct match, while Social and General Support mixed
    several needs and are shown as Community organizations rather than guessed. */
 const OLD_TYPES = { social:'community', general_support:'community' };
 const catsOf = r => {

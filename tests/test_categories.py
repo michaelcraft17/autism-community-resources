@@ -19,11 +19,11 @@ def site_labels():
 
 
 class Categories(unittest.TestCase):
-    def test_every_us_row_has_known_categories(self):
+    def test_every_us_and_european_row_has_known_categories(self):
         known = set(site_labels())
         self.assertEqual(len(known), 9)
         with open(os.path.join(REPO, "data", "manifest.json"), encoding="utf-8") as f:
-            files = [i["file"] for i in json.load(f)["files"] if i["region"] == "us"]
+            files = [i["file"] for i in json.load(f)["files"] if i["region"] in ("us", "europe")]
         for name in files:
             with open(os.path.join(REPO, "data", name), encoding="utf-8") as f:
                 for r in json.load(f):

@@ -629,7 +629,7 @@ class Refresh:
             log(f"kept the stored coordinates of {kept} row(s) whose address is unchanged (fresh point <= {lim} m away)")
 
     def keep_cats(self, ids, fresh_by_id):
-        """`cats` (the site's eight categories, main one first) were sorted by hand for US rows and no fetcher
+        """`cats` (the site's eight categories, main one first) were sorted for the US and European rows and no fetcher
         knows them, so a refreshed row takes them over from the row it replaces. A row that is new in the register
         has none until someone sorts it; the site then goes by its `type`."""
         for i in ids:
